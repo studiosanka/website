@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro'
+import NotACompany from '../components/NotACompany.astro'
+import Brand from '../components/Brand.astro'
+import Arm from '../components/Arm.astro'
+import Crank from '../components/Crank.astro'
+import Stickers from '../components/Stickers.astro'
+import Exploded from '../components/Exploded.astro'
+import Doodle from '../components/Doodle.astro'
+import Receipt from '../components/Receipt.astro'
+import BuildTrack from '../components/BuildTrack.astro'
+import StatusBoard from '../components/StatusBoard.astro'
+import { sixeyes } from '../data/sixeyes'
+import { site, links, principles } from '../data/site'
+---
+<Base>
+  <!-- 1. Hero: "What is it?" -->
+  <section class="hero wrap">
+    <div class="copy">
+      <Brand name="sixeyes" height={52} />
+      <p class="partno wip">{sixeyes.partNo} · work in progress</p>
+      <h1>{sixeyes.headline}</h1>
+      <p class="lede">{site.tagline} {sixeyes.summary}</p>
+      <Stickers />
+      <div class="btnrow">
+        <a class="btn btn--accent" href="/build">Build one</a>
+        <a class="btn" href={links.repo}>See on GitHub</a>
+        <a class="btn" href="/drive">Try it: drive with your phone</a>
+      </div>
+    </div>
+    <div class="art">
+      <Arm />
+      <Crank />
+    </div>
+  </section>
+
+  <div class="wrap noco-row"><NotACompany /></div>
+
+  <!-- 2. Exploded view: "What's inside?" -->
+  <section class="wrap"><Exploded /></section>
+
+  <!-- 3. Manifesto: "Who made this and why?" -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <span class="q">Who made this and why?</span>
+      <h2>Three rules we build by.</h2>
+      <p class="lede">{site.oneLiner}</p>
+      <div class="grid grid--3">
+        {principles.map((p) => (
+          <article class="card">
+            <p class="partno">Principle {p.n}</p>
+            <Doodle name={p.doodle} />
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Cost breakdown: "Can we afford it?" -->
+  <section class="section" id="cost">
+    <div class="wrap two">
+      <div>
+        <span class="q">Can we afford it?</span>
+        <h2>About S$250. We'll show our working.</h2>
+        <p class="lede">That's the whole arm: prints, mechanics and electronics. Power supply and computer aren't in it. Nobody has built one end to end yet, so treat it as a target, not a quote.</p>
+      </div>
+      <Receipt />
+    </div>
+  </section>
+
+  <!-- 5. Build path: "Can we actually build it?" -->
+  <section class="section" id="path">
+    <div class="wrap">
+      <span class="q">Can we actually build it?</span>
+      <h2>Six stages. One at a time.</h2>
+      <BuildTrack />
+      <div class="btnrow"><a class="btn btn--accent" href="/build">Start with step one</a></div>
+    </div>
+  </section>
+
+  <!-- 6. Status: "Is it ready?" -->
+  <section class="section" id="status">
+    <div class="wrap two">
+      <div>
+        <span class="q">Is it ready?</span>
+        <h2>No. Here's exactly how not-ready.</h2>
+        <p class="lede">Don't buy parts before you've checked this board. It mirrors the SixEyes README and updates when the repo does.</p>
+      </div>
+      <StatusBoard />
+    </div>
+  </section>
+
+  <!-- 7. Community: "Who else is building?" -->
+  <section class="section" id="community">
+    <div class="wrap">
+      <span class="q">Who else is building?</span>
+      <h2>Nobody yet. Be the first club.</h2>
+      <div class="wall" aria-label="Photo wall of builds (empty)">
+        {[1, 2, 3, 4].map((n) => <div class="slot"><span class="label">Build {String(n).padStart(2, '0')}</span></div>)}
+      </div>
+      <div class="btnrow">
+        <a class="btn" href={links.issues}>GitHub Issues</a>
+        <a class="btn" href="/community">Community</a>
+        <a class="btn btn--accent" href="/schools">Bring SixEyes to your school</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; gap: 32px; padding-top: clamp(28px, 6vw, 72px); padding-bottom: clamp(36px, 7vw, 80px); align-items: center; }
+  @media (min-width: 900px) { .hero { grid-template-columns: 1fr 1fr; } }
+  .noco-row { padding-bottom: 24px; }
+  .wip { margin: 14px 0 0; }
+  .hero h1 { margin-top: 10px; }
+  .art { padding: 12px; }
+  .two { display: grid; gap: 36px; align-items: start; }
+  @media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } }
+  .wall { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 28px 0 8px; }
+  .slot { aspect-ratio: 4/3; border: 2px dashed var(--ink); border-radius: var(--radius); display: grid; place-items: center; color: var(--muted); }
+</style>

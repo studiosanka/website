@@ -1,0 +1,32 @@
+---
+// Horizontal track of build stages. Stages live in src/data/sixeyes.ts.
+import { stages, youllNeed } from '../data/sixeyes'
+import Dots from './Dots.astro'
+---
+<ol class="track">
+  {stages.map((s) => (
+    <li>
+      <a href={`/build/${s.slug}`}>
+        <span class="n">{s.n}</span>
+        <b>{s.verb}</b>
+        <span class="label meta">{s.time === 'TBC' ? 'time: tbc' : s.time}</span>
+        <Dots n={s.difficulty} />
+        <span class="label meta tools">{s.tools.slice(0, 2).join(' · ')}</span>
+      </a>
+    </li>
+  ))}
+</ol>
+<p class="need"><b>You'll need:</b> {youllNeed}</p>
+
+<style>
+  .track { list-style: none; margin: 0; padding: 4px 0 18px; display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .track li { flex: 1 0 160px; scroll-snap-align: start; position: relative; }
+  .track li:not(:last-child)::after { content: ''; position: absolute; top: 34px; right: -2px; width: 22px; border-top: 3px dashed var(--ink); z-index: 1; }
+  a { display: flex; flex-direction: column; gap: 6px; padding: 0 22px 0 0; text-decoration: none; }
+  .n { width: 40px; height: 40px; border-radius: 50%; background: var(--fill); color: var(--on-fill); border: 2px solid var(--ink); display: grid; place-items: center; font: 400 1.3rem var(--font-pixel); margin-bottom: 6px; box-shadow: 0 3px 0 var(--ink); }
+  a:hover .n { transform: translateY(1px); box-shadow: 0 2px 0 var(--ink); }
+  b { font: 400 1.7rem var(--font-pixel); }
+  .meta { color: var(--muted); }
+  .tools { max-width: 14ch; }
+  .need { margin-top: 10px; font-size: 1.15rem; }
+</style>

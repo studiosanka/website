@@ -1,0 +1,50 @@
+{
+  "syncedFrom": "https://github.com/studiosanka/sixeyes/blob/main/README.md#status",
+  "rows": [
+    {
+      "part": "Board design v1.2 (circuit, parts list)",
+      "level": "done",
+      "note": "written"
+    },
+    {
+      "part": "KiCad schematic and PCB layout",
+      "level": "done",
+      "note": "v1.2 complete (checks clean, not yet built or tested)"
+    },
+    {
+      "part": "Manufacturing files (Gerbers)",
+      "level": "done",
+      "note": "v1.2 in [`hardware/pcb/gerbers/`](hardware/pcb/gerbers/)"
+    },
+    {
+      "part": "[Budget (S$250 claim)](docs/reference/BUDGET.md)",
+      "level": "wip",
+      "note": "being verified; S$186 priced at average survey prices, S$64 left for the mechanical parts"
+    },
+    {
+      "part": "Firmware (firmware/joint_node)",
+      "level": "wip",
+      "note": "builds for all four board roles, with the host link, Bluetooth, homing and motion slots; not yet run on hardware"
+    },
+    {
+      "part": "Host software (USB, phone, ROS 2, LeRobot)",
+      "level": "wip",
+      "note": "written in [separate repositories](#software-repositories); tested against practice arms only"
+    },
+    {
+      "part": "CAN protocol",
+      "level": "wip",
+      "note": "draft"
+    },
+    {
+      "part": "3D-printable parts",
+      "level": "todo",
+      "note": "not yet published"
+    },
+    {
+      "part": "Build guides",
+      "level": "wip",
+      "note": "outlines (overview and parts list drafted)"
+    }
+  ]
+}

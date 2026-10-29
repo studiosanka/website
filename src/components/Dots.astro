@@ -1,0 +1,7 @@
+---
+// Difficulty dots, 1 to 3.
+const { n = 1, max = 3 } = Astro.props
+---
+<span class="dots" role="img" aria-label={`Difficulty ${n} of ${max}`}>
+  {Array.from({ length: max }, (_, i) => <i class={i < n ? 'on' : ''}></i>)}
+</span>

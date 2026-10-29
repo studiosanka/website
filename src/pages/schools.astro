@@ -1,0 +1,70 @@
+---
+// One page a teacher can forward to their HOD. STUB: facts below come from the repo docs; the learning
+// outcomes and contact are drafts for review (the brief lists this sheet as an open task).
+import Base from '../layouts/Base.astro'
+import NotACompany from '../components/NotACompany.astro'
+import { links } from '../data/site'
+import { sixeyes } from '../data/sixeyes'
+
+const outcomes = [
+  'Read a circuit and a silkscreen, and solder through-hole parts.',
+  'Print, fit and assemble mechanical parts (a cycloidal gearbox).',
+  'Flash firmware and check a system works, step by step.',
+  'Learn how a multi-board robot talks over a bus (CAN).',
+]
+---
+<Base title="For schools" description="One page for teachers and CCA coaches: what SixEyes costs, what's safe, what students learn.">
+  <section class="wrap head">
+    <p class="partno">For schools</p>
+    <h1>Bring SixEyes to your school.</h1>
+    <p class="lede">A robot arm a club can build itself, from parts you can buy locally and online. Free designs, no licence fees, no catch. Forward this page to your HOD.</p>
+    <p><span class="stub-note">Draft</span> Not final: check it before using it as a handout. <button class="btn btn--small no-print" type="button" onclick="print()">Print this page</button></p>
+  </section>
+
+  <section class="wrap"><NotACompany compact /></section>
+
+  <section class="section">
+    <div class="wrap grid grid--2">
+      <div class="card">
+        <p class="partno">Cost</p>
+        <h2>About S$250</h2>
+        <p>For the whole arm: prints, mechanics and electronics. The 24 V power supply and a computer are extra. This is a target, and nobody has finished a build yet. The breakdown is on <a href="/#cost">the home page</a>.</p>
+      </div>
+      <div class="card">
+        <p class="partno">Time and tools</p>
+        <h2>A term, not a lesson</h2>
+        <p>A soldering iron, a 3D printer, a multimeter, and a few weekends or CCA sessions. Exact build time to be confirmed after the first complete build.</p>
+      </div>
+      <div class="card">
+        <p class="partno">Safety</p>
+        <h2>Real hazards, written down</h2>
+        <p>Soldering needs a hot iron, ventilation and safety glasses. The arm runs from a 24 V supply, always through an inline fuse. The build guide has a safety section, and asks that a mentor watches the first power-up. <a href="/build/solder">Read the safety rules</a>.</p>
+      </div>
+      <div class="card">
+        <p class="partno">Students will learn</p>
+        <h2>Learning outcomes <span class="stub-note">draft</span></h2>
+        <ul>{outcomes.map((o) => <li>{o}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="partno">Honest status</p>
+      <h2>It isn't finished.</h2>
+      <p class="lede">The board design, firmware and some guides are written. The printable parts and the moving-arm firmware aren't. If you'd like to build it with a club, say so and we'll tell you where it really is. <a href="/sixeyes#status">Current status</a>.</p>
+      <div class="btnrow">
+        {links.contact
+          ? <a class="btn btn--accent" href={links.contact}>Get in touch</a>
+          : <a class="btn btn--accent" href={`${links.issues}/new?title=${encodeURIComponent('School enquiry: ')}`}>Ask us on GitHub</a>}
+      </div>
+      {!links.contact && <p class="muted label">A direct contact address will go here (set `links.contact` in src/data/site.ts).</p>}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: clamp(28px, 6vw, 64px); padding-bottom: 32px; }
+  ul { padding-left: 1.2rem; margin: 0; }
+  li { margin: 0.4em 0; }
+</style>

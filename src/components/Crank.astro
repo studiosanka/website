@@ -1,0 +1,57 @@
+---
+// The "crank": a draggable dial that turns the arm's shoulder (a Playdate nod).
+// Needs an <svg class="arm"> on the same page (see Arm.astro). Keyboard: arrow keys.
+---
+<div class="crank no-print">
+  <svg class="dial" viewBox="0 0 120 120" role="slider" tabindex="0" aria-label="Crank: turn the arm's shoulder" aria-valuemin="-30" aria-valuemax="90" aria-valuenow="20">
+    <circle cx="60" cy="60" r="52" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" />
+    <g class="ticks" stroke="var(--ink)" stroke-width="2">
+      {Array.from({ length: 24 }, (_, i) => (
+        <line x1="60" y1="12" x2="60" y2={i % 2 ? 17 : 22} transform={`rotate(${i * 15} 60 60)`} />
+      ))}
+    </g>
+    <g class="handle">
+      <line x1="60" y1="60" x2="60" y2="22" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" />
+      <circle cx="60" cy="20" r="11" fill="var(--accent)" stroke="var(--ink)" stroke-width="3" />
+    </g>
+    <circle cx="60" cy="60" r="7" fill="var(--ink)" />
+  </svg>
+  <p class="label">Turn me <span class="doodle">(go on)</span></p>
+</div>
+
+<style>
+  .crank { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+  .dial { width: 96px; height: 96px; touch-action: none; cursor: grab; flex: none; }
+  .dial:active { cursor: grabbing; }
+  .handle { transform-origin: 60px 60px; }
+  .crank p { margin: 0; }
+  .doodle { text-transform: none; letter-spacing: 0; font-size: 1.1rem; }
+</style>
+
+<script>
+  const dial = document.querySelector<SVGSVGElement>('.dial')
+  const arm = document.querySelector<SVGSVGElement>('.arm')
+  const handle = dial?.querySelector<SVGGElement>('.handle')
+  if (dial && arm && handle) {
+    const STEP = 5 // degrees per click, like a stepper
+    let angle = 20
+    const apply = (a: number) => {
+      angle = Math.max(-30, Math.min(90, Math.round(a / STEP) * STEP))
+      handle.style.transform = `rotate(${angle}deg)`
+      arm.classList.add('manual')
+      arm.style.setProperty('--sh', String(angle))
+      dial.setAttribute('aria-valuenow', String(angle))
+    }
+    const fromPointer = (e: PointerEvent) => {
+      const r = dial.getBoundingClientRect()
+      const deg = (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI + 90
+      apply(((deg + 540) % 360) - 180) // -180..180, 0 = up
+    }
+    dial.addEventListener('pointerdown', (e) => { dial.setPointerCapture(e.pointerId); fromPointer(e) })
+    dial.addEventListener('pointermove', (e) => { if (dial.hasPointerCapture(e.pointerId)) fromPointer(e) })
+    dial.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { apply(angle + STEP); e.preventDefault() }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { apply(angle - STEP); e.preventDefault() }
+    })
+  }
+</script>

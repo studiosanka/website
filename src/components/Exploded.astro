@@ -1,0 +1,94 @@
+---
+// Scroll-driven exploded view. A script sets --p (0 = assembled, 1 = exploded) from scroll position.
+// Without JS or with reduced motion it stays at 1: a static exploded diagram. Parts live in src/data/sixeyes.ts.
+import { parts } from '../data/sixeyes'
+
+// y of each part when assembled vs exploded, in viewBox units. Delta = exploded - assembled.
+const assembled = (i: number) => 150 + i * 42
+const exploded = (i: number) => 60 + i * 100
+---
+<div class="explode" id="exploded">
+  <div class="stick">
+    <div class="copy">
+      <span class="q">What's inside?</span>
+      <h2>Six kinds of part. All ordinary.</h2>
+      <p class="lede">Scroll, and the arm comes apart. Each joint is the same stack, built four times.</p>
+      <p class="closer"><b>Every part here is off the shelf or 3D-printed.</b></p>
+    </div>
+    <svg viewBox="0 0 640 640" role="img" aria-label="Exploded view of one SixEyes joint: gearbox, motor, joint board, ESP32 module, driver module and encoder.">
+      <line class="axis" x1="240" y1="20" x2="240" y2="630" />
+      {parts.map((p, i) => (
+        <g class="part" style={`--d:${exploded(i) - assembled(i)}px; transform: translateY(calc(${assembled(i)}px + var(--p, 1) * ${exploded(i) - assembled(i)}px))`}>
+          {p.glyph === 'gearbox' && (
+            <g class="ink">
+              <circle cx="240" cy="0" r="46" /><circle cx="240" cy="0" r="14" class="hub" />
+              {Array.from({ length: 8 }, (_, k) => <circle cx={240 + 29 * Math.cos((k * Math.PI) / 4)} cy={29 * Math.sin((k * Math.PI) / 4)} r="4.5" />)}
+            </g>
+          )}
+          {p.glyph === 'motor' && (
+            <g class="ink"><rect x="196" y="-34" width="88" height="68" rx="6" /><circle cx="240" cy="0" r="12" /><circle cx="240" cy="0" r="3" class="dot" />
+              {[[-34, -24], [34, -24], [-34, 24], [34, 24]].map(([x, y]) => <circle cx={240 + x} cy={y} r="3" />)}</g>
+          )}
+          {p.glyph === 'pcb' && (
+            <g class="ink"><rect x="170" y="-40" width="140" height="80" rx="8" />
+              {[[-60, -28], [60, -28], [-60, 28], [60, 28]].map(([x, y]) => <circle cx={240 + x} cy={y} r="4" />)}
+              <line x1="190" y1="-12" x2="290" y2="-12" stroke-dasharray="3 5" /><line x1="190" y1="0" x2="290" y2="0" stroke-dasharray="3 5" /><line x1="190" y1="12" x2="290" y2="12" stroke-dasharray="3 5" /></g>
+          )}
+          {p.glyph === 'esp' && (
+            <g class="ink"><rect x="205" y="-22" width="70" height="44" rx="4" /><rect x="268" y="-8" width="12" height="16" rx="2" class="hub" /></g>
+          )}
+          {p.glyph === 'driver' && (
+            <g class="ink"><rect x="200" y="-26" width="80" height="52" rx="4" />
+              {[0, 1, 2, 3].map((k) => <line x1={214 + k * 16} y1="-18" x2={214 + k * 16} y2="10" />)}</g>
+          )}
+          {p.glyph === 'encoder' && (
+            <g class="ink"><rect x="215" y="-20" width="50" height="40" rx="4" /><circle cx="240" cy="0" r="9" class="hub" /></g>
+          )}
+          <!-- callout: leader line + mono label, drawn in near the end of the scroll -->
+          <g class="callout">
+            <polyline points="300,0 340,0 352,-12" class="lead" />
+            <text x="360" y="-12" class="t1">{p.id} · {p.label}</text>
+            <text x="360" y="6" class="t2">{p.spec}</text>
+          </g>
+        </g>
+      ))}
+    </svg>
+  </div>
+</div>
+
+<style>
+  .explode { --p: 1; position: relative; height: 280vh; }
+  .stick { position: sticky; top: 68px; min-height: calc(100vh - 68px); display: grid; gap: 12px; align-items: center; grid-template-columns: 1fr; padding: 16px 0; }
+  @media (min-width: 900px) { .stick { grid-template-columns: 5fr 7fr; gap: 40px; } }
+  svg { width: 100%; max-height: calc(100vh - 140px); }
+  .axis { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 7; }
+  .ink { fill: var(--paper); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .hub { fill: var(--ink); }
+  .dot { fill: var(--ink); stroke: none; }
+  .lead { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .callout { opacity: clamp(0, calc((var(--p, 1) - 0.55) * 4), 1); }
+  .t1 { font: 500 13px var(--font-mono); letter-spacing: 0.08em; fill: var(--ink); text-transform: uppercase; }
+  .t2 { font: 500 11px var(--font-mono); letter-spacing: 0.08em; fill: var(--ink); opacity: 0.65; text-transform: uppercase; }
+  .closer { margin-top: 28px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 12px; display: inline-block; background: var(--fill); color: var(--on-fill); opacity: clamp(0, calc((var(--p, 1) - 0.85) * 8), 1); }
+  @media (prefers-reduced-motion: reduce) {
+    .explode { height: auto; }
+    .stick { position: static; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('exploded')
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const update = () => {
+      const r = root.getBoundingClientRect()
+      const span = root.offsetHeight - innerHeight
+      const raw = span > 0 ? -r.top / span : 1
+      // 12 hard steps, like a stepper counting clicks.
+      const p = Math.round(Math.max(0, Math.min(1, raw)) * 12) / 12
+      root.style.setProperty('--p', String(p))
+    }
+    update()
+    addEventListener('scroll', update, { passive: true })
+    addEventListener('resize', update)
+  }
+</script>

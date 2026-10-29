@@ -1,0 +1,163 @@
+---
+import Base from '../../layouts/Base.astro'
+import Dots from '../../components/Dots.astro'
+import { getCollection, render } from 'astro:content'
+import { stages } from '../../data/sixeyes'
+import { links } from '../../data/site'
+
+export function getStaticPaths() {
+  return stages.map((s, i) => ({
+    params: { slug: s.slug },
+    props: { stage: s, prev: stages[i - 1] ?? null, next: stages[i + 1] ?? null },
+  }))
+}
+
+const { stage, prev, next } = Astro.props
+const guides = await getCollection('guides')
+const guide = stage.doc ? guides.find((g) => g.id === stage.doc) : undefined
+const Content = guide ? (await render(guide)).Content : null
+
+// "Stuck?" opens a GitHub issue pre-filled for this stage.
+const issue = new URL(`${links.repo}/issues/new`)
+issue.searchParams.set('title', `[Build: ${stage.verb}] `)
+issue.searchParams.set('body', `I'm stuck on stage ${stage.n} (${stage.title}) of the build guide.\n\nPage: ${new URL(Astro.url.pathname, Astro.site)}\n\nWhat I tried:\n\nWhat happened:\n`)
+---
+<Base title={`${stage.n}. ${stage.title}`} description={`SixEyes build guide, stage ${stage.n}: ${stage.title}.`}>
+  <article class="wrap" data-stage={stage.slug}>
+    <header class="head">
+      <p class="partno"><a href="/build">Build</a> · stage {stage.n} of {stages.length}</p>
+      <h1>{stage.verb}: {stage.title}</h1>
+      {guide?.data.status && <p><span class="stub-note">Guide status: {guide.data.status}</span></p>}
+
+      <!-- Opens every stage: time, difficulty, tools, parts used. -->
+      <div class="card info">
+        <dl>
+          <div><dt class="label">Time</dt><dd>{stage.time}</dd></div>
+          <div><dt class="label">Difficulty</dt><dd><Dots n={stage.difficulty} /></dd></div>
+          <div class="wide"><dt class="label">Tools</dt><dd>{stage.tools.join(' · ')}</dd></div>
+          <div class="wide"><dt class="label">Parts used</dt><dd>{stage.parts.length ? stage.parts.join(' · ') : 'None yet'}</dd></div>
+        </dl>
+        <div class="actions no-print">
+          <button class="btn btn--small" type="button" id="print">Print this stage</button>
+          <button class="btn btn--small" type="button" id="reset" hidden>Clear ticks</button>
+        </div>
+      </div>
+    </header>
+
+    {stage.slug === 'solder' && (
+      <div class="pcbs">
+        <figure class="card"><img src="/brand/web/bare-pcb-top.webp" alt="Bare Universal Joint PCB, top side, with part labels" loading="lazy" /><figcaption class="label">Top: where each part goes</figcaption></figure>
+        <figure class="card"><img src="/brand/web/bare-pcb-bottom.webp" alt="Bare Universal Joint PCB, bottom side" loading="lazy" /><figcaption class="label">Bottom: the side you solder</figcaption></figure>
+      </div>
+    )}
+
+    <div class="prose guide" id="guide">
+      {Content ? <Content /> : (
+        <>
+          <p><span class="stub-note">Coming soon</span></p>
+          <p>{'stub' in stage ? stage.stub : 'Not written yet.'}</p>
+        </>
+      )}
+    </div>
+    {guide && <p class="label muted no-print"><a href={guide.data.source}>Edit this page on GitHub</a> (the site copies it from there)</p>}
+
+    <aside class="card stuck no-print">
+      <h2>Stuck?</h2>
+      <p>Tell us where. It opens a GitHub issue with this stage already filled in.</p>
+      <a class="btn btn--accent" href={issue.toString()}>Ask for help on GitHub</a>
+    </aside>
+
+    <nav class="pager no-print" aria-label="Stages">
+      {prev ? <a class="btn" href={`/build/${prev.slug}`}>← {prev.verb}</a> : <span></span>}
+      {next ? <a class="btn btn--accent" href={`/build/${next.slug}`}>{next.verb} →</a> : <a class="btn" href="/downloads">Downloads</a>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  article { padding-top: clamp(24px, 5vw, 56px); padding-bottom: 56px; }
+  .head h1 { margin-top: 8px; }
+  .info { margin: 20px 0 36px; max-width: 44rem; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 0 0 14px; }
+  dl .wide { grid-column: 1 / -1; }
+  dt { color: var(--muted); }
+  dd { margin: 2px 0 0; font-weight: 600; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stuck { max-width: 44rem; margin: 48px 0 28px; background: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
+  .stuck h2 { font-size: 1.6rem; margin-bottom: 6px; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; max-width: 44rem; }
+  @media print { .info dl { grid-template-columns: 1fr 1fr; } }
+  .pcbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 44rem; margin: 28px 0; }
+  .pcbs figure { margin: 0; padding: 10px; }
+  .pcbs img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .pcbs figcaption { margin-top: 8px; }
+</style>
+
+<script>
+  // Build checklist: one tick per step, saved in this browser so a club can pick up where it left off.
+  const guide = document.getElementById('guide')
+  const stage = document.querySelector<HTMLElement>('[data-stage]')?.dataset.stage
+  if (guide && stage) {
+    const key = `sixeyes-ticks-${stage}`
+    let saved: Record<string, boolean> = {}
+    try { saved = JSON.parse(localStorage.getItem(key) ?? '{}') } catch {}
+    const persist = () => { try { localStorage.setItem(key, JSON.stringify(saved)) } catch {} }
+
+    // Existing task-list items become live; every top-level numbered step gets a tick too.
+    const boxes: HTMLInputElement[] = []
+    guide.querySelectorAll<HTMLInputElement>('li > input[type=checkbox]').forEach((b) => boxes.push(b))
+    guide.querySelectorAll<HTMLOListElement>(':scope > ol').forEach((ol) => {
+      ol.classList.add('guide-steps')
+      ol.querySelectorAll<HTMLLIElement>(':scope > li').forEach((li) => {
+        const b = document.createElement('input')
+        b.type = 'checkbox'
+        b.setAttribute('aria-label', 'Done')
+        li.prepend(b)
+        boxes.push(b)
+      })
+    })
+    boxes.forEach((b, i) => {
+      b.disabled = false
+      b.classList.add('tick')
+      b.checked = !!saved[i]
+      b.addEventListener('change', () => {
+        saved[i] = b.checked
+        persist()
+        update(b.checked)
+      })
+    })
+
+    const reset = document.getElementById('reset') as HTMLButtonElement | null
+    const update = (celebrate = false) => {
+      const done = boxes.filter((b) => b.checked).length
+      if (reset) reset.hidden = done === 0
+      if (celebrate && boxes.length && done === boxes.length) confetti()
+    }
+    reset?.addEventListener('click', () => {
+      saved = {}
+      persist()
+      boxes.forEach((b) => (b.checked = false))
+      update()
+    })
+    update()
+
+    document.getElementById('print')?.addEventListener('click', () => print())
+
+    // Finishing a stage: a small confetti of screws and gears.
+    function confetti() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const bits = ['⚙', '🔩', '⚙', '🔩', '⚙', '🔩', '⚙', '🔩']
+      bits.forEach((c, i) => {
+        const el = document.createElement('span')
+        el.textContent = c
+        el.setAttribute('aria-hidden', 'true')
+        el.style.cssText = `position:fixed;top:-30px;left:${8 + i * 12}%;font-size:28px;z-index:200;pointer-events:none;`
+        document.body.append(el)
+        el.animate(
+          [{ transform: 'translateY(0) rotate(0)' }, { transform: `translateY(${innerHeight + 60}px) rotate(${i % 2 ? 360 : -360}deg)` }],
+          { duration: 1400 + i * 80, easing: 'steps(14)', fill: 'forwards' },
+        ).onfinish = () => el.remove()
+      })
+    }
+  }
+</script>

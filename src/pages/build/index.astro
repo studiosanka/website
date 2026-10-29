@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro'
+import BuildTrack from '../../components/BuildTrack.astro'
+import Dots from '../../components/Dots.astro'
+import { getCollection, render } from 'astro:content'
+import { stages, youllNeed } from '../../data/sixeyes'
+
+const guides = await getCollection('guides')
+const byId = Object.fromEntries(guides.map((g) => [g.id, g]))
+const overview = byId['overview']
+const { Content } = await render(overview)
+---
+<Base title="Build" description="Build SixEyes one stage at a time: order, print, solder, flash, assemble, move.">
+  <section class="wrap head">
+    <p class="partno">Build guides</p>
+    <h1>Build it, one stage at a time.</h1>
+    <p class="lede">You'll need {youllNeed} The guides are written for a phone on the workbench, and every page has a printable version.</p>
+    <BuildTrack />
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>The stages</h2>
+      <div class="grid grid--3">
+        {stages.map((s) => {
+          const g = s.doc ? byId[s.doc] : null
+          return (
+            <a class="card stage" href={`/build/${s.slug}`}>
+              <span class="partno">Stage {s.n} of 6</span>
+              <h3>{s.verb}: {s.title}</h3>
+              <p class="meta"><Dots n={s.difficulty} /> <span class="label">time: {s.time}</span></p>
+              <p class="label state">{g ? (g.data.status || 'draft') : 'coming soon'}</p>
+            </a>
+          )
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="partno">Start here</p>
+      <article class="prose"><Content /></article>
+      <p class="label muted"><a href={overview.data.source}>Source of this page on GitHub</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: clamp(28px, 6vw, 64px); padding-bottom: 32px; }
+  .stage { display: block; text-decoration: none; }
+  .stage:hover { background: color-mix(in srgb, var(--ink) 7%, var(--paper)); }
+  .stage h3 { margin: 6px 0 10px; }
+  .meta { display: flex; gap: 12px; align-items: center; margin: 0 0 10px; }
+  .state { margin: 0; color: var(--muted); }
+</style>

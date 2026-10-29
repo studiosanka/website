@@ -1,0 +1,24 @@
+---
+// Highlight banner: we are not a company and receive no profit. Copy lives in src/data/site.ts (notCompany).
+import { notCompany } from '../data/site'
+const { compact = false } = Astro.props
+---
+<aside class={`noco ${compact ? 'noco--compact' : ''}`} aria-label={notCompany.stamp}>
+  <span class="stamp">{notCompany.stamp}</span>
+  <div>
+    <p class="head">{notCompany.headline}</p>
+    {!compact && <p class="body">{notCompany.body}</p>}
+    {!compact && <p class="body credit"><b>{notCompany.credit}</b></p>}
+  </div>
+</aside>
+
+<style>
+  .noco { display: flex; gap: 18px; align-items: center; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); padding: 18px 22px; box-shadow: var(--shadow); }
+  .stamp { font: 400 1.1rem/1.1 var(--font-pixel); text-transform: uppercase; border: 2px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 8px 10px 6px; transform: rotate(-4deg); flex: none; text-align: center; white-space: nowrap; }
+  .head { font: 700 1.35rem/1.2 var(--font-display); margin: 0; }
+  .body { margin: 8px 0 0; max-width: 46rem; }
+  .credit { margin-top: 10px; padding-top: 10px; border-top: 2px dashed var(--line-strong); }
+  .noco--compact { padding: 12px 16px; }
+  .noco--compact .head { font-size: 1.1rem; }
+  @media (max-width: 560px) { .noco { flex-direction: column; align-items: flex-start; } }
+</style>

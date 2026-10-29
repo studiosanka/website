@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base title="Page not found">
+  <section class="wrap nf">
+    <p class="partno">Error 404</p>
+    <h1>This part isn't in the bin.</h1>
+    <p class="lede">The page you wanted doesn't exist (or hasn't been built yet).</p>
+    <div class="btnrow"><a class="btn btn--accent" href="/">Back to the start</a><a class="btn" href="/build">Build guides</a></div>
+  </section>
+</Base>
+
+<style>
+  .nf { padding-top: clamp(40px, 10vw, 120px); padding-bottom: 80px; }
+</style>

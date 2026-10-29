@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro'
+import { links } from '../data/site'
+import { licencePlain } from '../data/sixeyes'
+import Notices from '../components/Notices.astro'
+---
+<Base title="Community" description="Who else is building SixEyes, how to get help, and the licences in plain English.">
+  <section class="wrap head">
+    <p class="partno">Community</p>
+    <h1>Show and tell. Help wanted, help given.</h1>
+    <p class="lede">GitHub is where the work lives. This page is the friendly way in.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q">Who else is building?</span>
+      <h2>Show-and-tell</h2>
+      <div class="wall">
+        {[1, 2, 3, 4, 5, 6].map((n) => <div class="slot"><span class="label">Build {String(n).padStart(2, '0')}</span></div>)}
+      </div>
+      <p class="lede">Be the first club to build one. Built something? Open an issue with photos and we'll put them here. <span class="stub-note">Stub</span> A proper submission flow comes later.</p>
+      <div class="btnrow">
+        <a class="btn btn--accent" href={`${links.issues}/new?title=${encodeURIComponent('Show and tell: ')}`}>Share your build</a>
+        <a class="btn" href={links.issues}>All issues</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid--2">
+      <div class="card">
+        <p class="partno">Get help</p>
+        <h2>Stuck? Say so.</h2>
+        <p>Every build page has a Stuck? box that opens a GitHub issue pre-filled for that step. We read everything, though we can't promise an answer to every message.</p>
+        {links.discussions
+          ? <a class="btn btn--small" href={links.discussions}>Discussions</a>
+          : <p class="label muted">GitHub Discussions isn't switched on yet. Issues for now.</p>}
+      </div>
+      <div class="card">
+        <p class="partno">Contribute</p>
+        <h2>Not open for pull requests yet.</h2>
+        <p>The repo is maintained by Studio Sanka members for now. Feedback, bug reports and ideas are welcome as issues. Forks and builds are very welcome; that's what the licences are for.</p>
+        <a class="btn btn--small" href={links.repo}>Open the repo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="licences">
+    <div class="wrap">
+      <p class="partno">Licences</p>
+      <h2>In plain English.</h2>
+      <Notices />
+      <p class="muted">Not legal advice. The real texts are in the repo.</p>
+      <div class="grid grid--3">
+        {licencePlain.map((l) => (
+          <div class="card"><p class="partno">{l.covers}</p><h3>{l.name}</h3><p>{l.plain}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: clamp(28px, 6vw, 64px); padding-bottom: 32px; }
+  .wall { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 24px 0; }
+  .slot { aspect-ratio: 4/3; border: 2px dashed var(--ink); border-radius: var(--radius); display: grid; place-items: center; color: var(--muted); }
+</style>

@@ -1,0 +1,252 @@
+@font-face {
+  font-family: 'Etna';
+  src: url('/fonts/Etna-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Studio Sanka: "engineering drawing, drawn by a kid who loves it."
+   Paper + ink + ONE accent. Do not add a second colour. */
+
+:root {
+  --paper: #f4f1ea;
+  --ink: #1a1a1a;
+  --accent: #ff5a1f; /* safety orange: small highlights and icons only */
+  --on-accent: #1a1a1a;
+  --fill: var(--ink); /* big filled shapes are ink on paper; orange is reserved for tiny highlights */
+  --on-fill: var(--paper);
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 70%, transparent);
+  --muted: color-mix(in srgb, var(--ink) 62%, var(--paper));
+  --grid: color-mix(in srgb, var(--ink) 7%, transparent);
+
+  --font-display: 'Space Grotesk Variable', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Headings: Etna if its licensed file is in public/fonts/ (see the README there), else Montserrat (closest free match). */
+  --font-heading: 'Etna', 'Montserrat Variable', var(--font-display);
+  --font-pixel: 'Tiny5', 'Courier New', monospace; /* pixel accent: buttons, stickers, step numbers, small headings */
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+
+  --gutter: 20px;
+  --maxw: 1120px;
+  --radius: 14px;
+  --shadow: 4px 4px 0 var(--ink);
+  color-scheme: light;
+}
+
+/* Dark mode inverts paper and ink, keeps the accent. Follows the OS unless the toggle set data-theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #1a1a1a;
+    --ink: #f4f1ea;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --paper: #1a1a1a;
+  --ink: #f4f1ea;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font-body);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+img, svg { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--accent); }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2 { font-family: var(--font-heading); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 0.5em; font-weight: 800; }
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1em; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding: clamp(48px, 9vw, 104px) 0; border-top: 1px dashed var(--line-strong); }
+.section--tight { padding: clamp(32px, 6vw, 56px) 0; }
+.lede { font-size: 1.2rem; max-width: 40rem; }
+.muted { color: var(--muted); }
+
+/* Tiny uppercase mono labels, part numbers on everything. */
+.label {
+  font: 500 0.72rem/1.3 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.partno, .q {
+  font: 500 0.72rem/1.3 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.q { display: block; margin-bottom: 10px; color: var(--ink); }
+.q::before { content: '? '; color: var(--accent); background: var(--ink); padding: 0 5px; margin-right: 4px; }
+
+/* Buttons: press down 2px with a hard shadow, like a physical key. */
+.btn {
+  display: inline-block;
+  font: 700 1rem/1 var(--font-display);
+  padding: 14px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--ink);
+  transform: translateY(0);
+  cursor: pointer;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+}
+.btn:hover { text-decoration: none; }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+.btn--accent { background: var(--fill); color: var(--on-fill); border-color: var(--ink); box-shadow: 0 4px 0 var(--accent); }
+.btn--accent:active { box-shadow: 0 2px 0 #1a1a1a; }
+.btn--small { padding: 9px 14px; font-size: 0.9rem; }
+.btn[aria-disabled='true'] { opacity: 0.45; pointer-events: none; box-shadow: none; border-style: dashed; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+
+/* Spec stickers: rounded rectangles with a number and a unit, like labels on a gadget. */
+.stickers { display: flex; flex-wrap: wrap; gap: 12px; }
+.sticker {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 10px 16px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
+  min-width: 118px;
+}
+.sticker b { font: 700 1.9rem/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.sticker > span { font: 500 0.8rem/1.4 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+.sticker:nth-child(odd) { transform: rotate(-1.5deg); }
+.sticker:nth-child(even) { transform: rotate(1.2deg); }
+.sticker--accent { background: var(--fill); color: var(--on-fill); border-color: var(--ink); }
+
+.card { border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); padding: 22px; }
+.grid { display: grid; gap: 18px; }
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+/* Status LEDs */
+.led { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); vertical-align: -2px; margin-right: 8px; flex: none; }
+.led--done { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.led--wip { background: linear-gradient(90deg, var(--accent) 50%, var(--paper) 50%); }
+.led--todo { background: transparent; }
+
+/* Difficulty dots (1 to 3) */
+.dots { display: inline-flex; gap: 4px; vertical-align: middle; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); }
+.dots i.on { background: var(--ink); }
+
+/* Doodle annotation: hand-drawn bits over clean drawings */
+.doodle { font-family: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive; color: var(--ink); }
+
+/* Dimension lines */
+.dim { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+
+.stub-note {
+  display: inline-block;
+  font: 500 0.72rem/1.3 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px dashed var(--ink);
+  border-radius: 8px;
+  padding: 3px 8px;
+  background: var(--paper);
+}
+
+/* Prose: build guides and long text. Phone-at-the-workbench readable. */
+.prose { max-width: 44rem; font-size: 1.125rem; line-height: 1.7; }
+.prose h2 { margin-top: 2.2em; padding-top: 0.6em; border-top: 2px solid var(--ink); font-size: 1.7rem; }
+.prose h3 { margin-top: 1.8em; }
+.prose img { border: 2px solid var(--ink); border-radius: 10px; background: #fff; display: block; margin: 1.2em 0 0.4em; }
+.prose img + em { font-size: 0.9rem; color: var(--muted); display: block; margin-bottom: 1.4em; }
+.prose code { font: 500 0.88em var(--font-mono); background: color-mix(in srgb, var(--ink) 9%, transparent); padding: 1px 6px; border-radius: 5px; }
+.prose pre { background: var(--ink); color: var(--paper); padding: 16px; border-radius: 10px; overflow-x: auto; }
+.prose pre code { background: none; padding: 0; color: inherit; }
+.prose blockquote { margin: 1.4em 0; padding: 12px 18px; border-left: 6px solid var(--accent); background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 0 10px 10px 0; }
+.prose blockquote p:last-child { margin: 0; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 0.95rem; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1.5px solid var(--line-strong); padding: 8px 10px; text-align: left; vertical-align: top; }
+.prose th { font: 500 0.72rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.prose li { margin: 0.4em 0; }
+.prose li > ul, .prose li > ol { margin-top: 0.4em; }
+
+/* Build checklist: a box per step, saved in the browser. Hand-drawn check when ticked. */
+.prose ol.guide-steps { list-style: none; counter-reset: step; padding-left: 0; }
+.prose ol.guide-steps > li { counter-increment: step; position: relative; padding-left: 3.1rem; }
+.prose ol.guide-steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0.15em; width: 2.2rem; text-align: right; padding-right: 0.5rem;
+  font: 700 1rem var(--font-display); color: var(--muted);
+}
+.prose li.task-list-item { list-style: none; }
+.prose ul.contains-task-list { padding-left: 0.2rem; }
+.tick {
+  appearance: none; -webkit-appearance: none; margin: 0 10px 0 0; flex: none;
+  width: 1.5rem; height: 1.5rem; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper);
+  cursor: pointer; vertical-align: -0.3em;
+}
+.tick:checked {
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 12.5 L9.5 18.5 L20.5 5' fill='none' stroke='%231a1a1a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat;
+}
+.prose ol.guide-steps > li > .tick { position: absolute; left: 0; top: 0.28em; opacity: 0; }
+.prose ol.guide-steps > li > .tick + * { }
+.prose ol.guide-steps > li:has(> .tick:checked) { color: var(--muted); }
+.tick:disabled { cursor: not-allowed; opacity: 0.5; }
+
+/* Reduced motion: no animation, no transitions. Scroll scenes become static. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Page transition: a quick wipe in the accent colour (200 ms, stepped). Browsers without support just navigate. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: wipe 200ms steps(6) both; }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+}
+
+/* Print: the build guides print cleanly for the workbench. */
+@media print {
+  body { background: #fff !important; color: #000; font-size: 11pt; }
+  .no-print, .site-nav, .site-footer, .skip { display: none !important; }
+  .section { border: 0; padding: 12pt 0; }
+  .prose { max-width: none; font-size: 11pt; }
+  .prose img { max-width: 60%; break-inside: avoid; }
+  .card { break-inside: avoid; }
+  a { text-decoration: none; }
+  .prose a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 8pt; word-break: break-all; }
+}
+
+[hidden] { display: none !important; }
+
+/* Tiny5 pixel font: the Playdate-ish accent. Single weight, so no faux bold. */
+.btn, .sticker b, .q, h3, .n, .track b, .toast, .dl h2, .stub-note, .tick-count {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0.02em;
+}
+.btn { font-size: 1.15rem; padding-block: 13px 11px; }
+.btn--small { font-size: 1rem; }
+.sticker b { font-size: 2.3rem; }
+h3 { font-size: 1.55rem; letter-spacing: 0; }
+.logo-h1 { margin: 6px 0 14px; line-height: 0; }
+
+/* Phones: let grid children shrink instead of stretching the page sideways. */
+.hero > *, .two > *, .top > *, .grid > *, .stick > * { min-width: 0; }
+body { overflow-x: clip; }
+.hero, .two, .top, .stick { grid-template-columns: minmax(0, 1fr); }

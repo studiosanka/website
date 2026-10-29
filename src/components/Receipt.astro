@@ -1,0 +1,46 @@
+---
+// Receipt-style cost card with a torn-paper edge. Lines live in src/data/sixeyes.ts (cost).
+import { cost } from '../data/sixeyes'
+---
+<div class="receipt" role="group" aria-label="Where the money goes">
+  <p class="label head">SixEyes · whole arm</p>
+  <ul>
+    {cost.lines.map((l) => (
+      <li>
+        <span>{l.item}{l.note && <small>{l.note}</small>}</span>
+        <i aria-hidden="true"></i>
+        <b>{l.amount ?? 'tbc'}</b>
+      </li>
+    ))}
+  </ul>
+  <p class="total"><span>Target, all-in</span><i aria-hidden="true"></i><b>{cost.target}</b></p>
+  <p class="label foot">{cost.footnote}</p>
+  <p class="draft"><span class="stub-note">Draft</span> {cost.draft}</p>
+</div>
+
+<style>
+  .receipt {
+    font-family: var(--font-mono);
+    background: #fffdf7;
+    color: #1a1a1a;
+    max-width: 440px;
+    padding: 24px 22px 40px;
+    border: 2px solid var(--ink);
+    border-bottom: 0;
+    /* torn-paper bottom edge */
+    --tear: 10px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--tear)), 95% 100%, 90% calc(100% - var(--tear)), 85% 100%, 80% calc(100% - var(--tear)), 75% 100%, 70% calc(100% - var(--tear)), 65% 100%, 60% calc(100% - var(--tear)), 55% 100%, 50% calc(100% - var(--tear)), 45% 100%, 40% calc(100% - var(--tear)), 35% 100%, 30% calc(100% - var(--tear)), 25% 100%, 20% calc(100% - var(--tear)), 15% 100%, 10% calc(100% - var(--tear)), 5% 100%, 0 calc(100% - var(--tear)));
+    transform: rotate(-0.8deg);
+  }
+  .head { text-align: center; margin: 0 0 14px; border-bottom: 2px dashed #1a1a1a; padding-bottom: 12px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li, .total { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; font-size: 0.82rem; }
+  li span { max-width: 62%; }
+  small { display: block; font-size: 0.68rem; opacity: 0.6; }
+  i { flex: 1; border-bottom: 2px dotted #1a1a1a; transform: translateY(-3px); min-width: 10px; }
+  b { font-weight: 700; white-space: nowrap; }
+  .total { border-top: 2px dashed #1a1a1a; padding-top: 12px; margin-top: 16px; font-size: 1.05rem; font-weight: 700; }
+  .foot { margin: 14px 0 0; opacity: 0.7; }
+  .draft { font-family: var(--font-body); font-size: 0.8rem; margin: 14px 0 0; line-height: 1.4; }
+  .draft .stub-note { color: #1a1a1a; background: #fffdf7; border-color: #1a1a1a; }
+</style>

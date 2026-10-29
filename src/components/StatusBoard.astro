@@ -1,0 +1,36 @@
+---
+// LED-panel status board. Rows come from the README status table, synced into src/data/status.json.
+import { status } from '../data/sixeyes'
+const labels = { done: 'Done', wip: 'In progress', todo: 'Not yet' } as const
+---
+<div class="board">
+  <ul>
+    {status.rows.map((r) => (
+      <li>
+        <span class={`led led--${r.level}`} role="img" aria-label={labels[r.level as keyof typeof labels]}></span>
+        <span class="part">{r.part}</span>
+        <span class="note label">{r.note}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="label legend">
+    <span class="led led--done"></span>done
+    <span class="led led--wip"></span>in progress
+    <span class="led led--todo"></span>not yet ·
+    <a href={status.syncedFrom}>mirrors the README</a>
+  </p>
+</div>
+
+<style>
+  .board { background: var(--ink); color: var(--paper); border-radius: var(--radius); padding: 20px 22px; border: 2px solid var(--ink); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; padding: 11px 0; border-bottom: 1px dashed color-mix(in srgb, var(--paper) 35%, transparent); }
+  li:last-child { border: 0; }
+  .led { border-color: var(--paper); }
+  .led--done { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent); }
+  .led--wip { background: linear-gradient(90deg, var(--accent) 50%, var(--ink) 50%); }
+  .part { font-weight: 600; }
+  .note { grid-column: 2; opacity: 0.7; text-transform: none; letter-spacing: 0.02em; font-size: 0.78rem; }
+  .legend { margin: 16px 0 0; opacity: 0.8; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+  .legend .led { margin-right: 2px; }
+</style>

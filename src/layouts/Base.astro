@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/montserrat'
+import '@fontsource-variable/jetbrains-mono'
+import '@fontsource-variable/inter'
+import '@fontsource/tiny5'
+import '../styles/global.css'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+import { site } from '../data/site'
+
+interface Props {
+  title?: string
+  description?: string
+}
+const { title, description = site.oneLiner } = Astro.props
+const full = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline}`
+const canonical = new URL(Astro.url.pathname, Astro.site)
+---
+<!doctype html>
+<html lang="en-SG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <!-- Apply a saved theme before first paint so there is no flash. -->
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('theme')
+        if (t) document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip label" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--on-accent); padding: 8px 12px; z-index: 100; }
+  .skip:focus { left: 8px; }
+</style>

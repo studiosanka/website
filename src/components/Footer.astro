@@ -1,0 +1,72 @@
+---
+import { site, links, licences, notCompany } from '../data/site'
+import Brand from './Brand.astro'
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <button class="logo-egg" type="button" aria-label="Studio Sanka logo"><Brand name="sanka" height={34} /></button>
+      <div><p class="tag">{site.tagline}</p><p class="one">{site.oneLiner}</p></div>
+    </div>
+    <ul class="badges" aria-label="Licences">
+      {licences.map((l) => (
+        <li><a class="label" href={l.href} title={l.what}>{l.label}</a></li>
+      ))}
+    </ul>
+    <p class="label meta">
+      <a href={links.github}>GitHub</a> · {site.madeAt} · {notCompany.short}
+    </p>
+    <p class="egg-hint label no-print">Psst. Try typing 666.</p>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<style>
+  .site-footer { border-top: 2px solid var(--ink); background: var(--paper); padding: 40px 0 56px; margin-top: 40px; }
+  .top { display: flex; gap: 20px; align-items: flex-start; }
+  .logo-egg { background: none; border: 0; color: var(--ink); cursor: pointer; padding: 0; flex: none; }
+  .tag { font: 700 1.2rem/1.2 var(--font-display); margin: 0 0 6px; }
+  .one { max-width: 40rem; margin: 0; }
+  .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 24px 0 14px; }
+  .badges a { display: inline-block; border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; text-decoration: none; }
+  .meta { margin: 0 0 8px; }
+  .egg-hint { margin: 0; opacity: 0.55; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); font: 400 1.2rem var(--font-pixel); padding: 12px 20px; border-radius: 12px; display: none; z-index: 100; }
+  .toast.show { display: block; }
+</style>
+
+<script>
+  // Easter egg: type "666" or click the footer logo six times to make the arm wave.
+  const toast = document.querySelector('.toast')
+  function wave() {
+    document.documentElement.classList.add('wave')
+    if (toast) {
+      toast.textContent = '*waves*'
+      toast.classList.add('show')
+    }
+    setTimeout(() => {
+      document.documentElement.classList.remove('wave')
+      toast?.classList.remove('show')
+    }, 2400)
+  }
+  let clicks = 0
+  let timer: number | undefined
+  document.querySelector('.logo-egg')?.addEventListener('click', () => {
+    clicks++
+    clearTimeout(timer)
+    timer = window.setTimeout(() => (clicks = 0), 2000)
+    if (clicks >= 6) {
+      clicks = 0
+      wave()
+    }
+  })
+  let typed = ''
+  addEventListener('keydown', (e) => {
+    if (e.target instanceof HTMLElement && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return
+    typed = (typed + e.key).slice(-3)
+    if (typed === '666') {
+      typed = ''
+      wave()
+    }
+  })
+</script>

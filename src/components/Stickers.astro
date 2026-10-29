@@ -1,0 +1,42 @@
+---
+// Spec stickers. Numbers count up in steps (odometer) when they scroll into view.
+import { sixeyes } from '../data/sixeyes'
+---
+<div class="stickers">
+  {sixeyes.stickers.map((s, i) => (
+    <div class={`sticker ${i === 0 ? 'sticker--accent' : ''}`} title={s.hint}>
+      <b>
+        {'prefix' in s && <small class="pre">{s.prefix}</small>}<span data-count={typeof s.value === 'number' ? s.value : undefined}>{s.value}</span>
+      </b>
+      <span>{s.unit}</span>
+    </div>
+  ))}
+</div>
+
+<script>
+  // Count up in ~12 hard steps, not a smooth tween. Reduced motion: leave the final number.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const els = document.querySelectorAll<HTMLElement>('[data-count]')
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue
+        io.unobserve(en.target)
+        const el = en.target as HTMLElement
+        const to = Number(el.dataset.count)
+        let n = 0
+        const id = setInterval(() => {
+          n++
+          el.textContent = String(Math.round((to * n) / 12))
+          if (n >= 12) clearInterval(id)
+        }, 70)
+      }
+    })
+    els.forEach((el) => io.observe(el))
+  }
+</script>
+
+<style>
+  /* The pixel font draws ~ and $ badly, so the prefix uses the clean display font and only the digits stay pixel. */
+  .pre { font: 700 0.6em/1 var(--font-display); letter-spacing: 0; margin-right: 0.12em; vertical-align: 0.18em; }
+</style>

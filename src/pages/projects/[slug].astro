@@ -1,0 +1,29 @@
+---
+// Every project besides SixEyes gets a page here, from a Markdown file in src/content/projects/.
+import Base from '../../layouts/Base.astro'
+import { getCollection, render } from 'astro:content'
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects')
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }))
+}
+
+const { project } = Astro.props
+const { Content } = await render(project)
+const states = { idea: 'Just an idea', 'in-progress': 'In progress', ready: 'Ready to build' }
+---
+<Base title={project.data.title} description={project.data.summary}>
+  <article class="wrap">
+    <p class="partno">{project.data.partNo} · project</p>
+    <h1>{project.data.title}</h1>
+    <p class="lede">{project.data.summary}</p>
+    <p><span class="stub-note">{states[project.data.state]}</span></p>
+    <div class="prose"><Content /></div>
+    {project.data.repo && <p><a class="btn" href={project.data.repo}>See on GitHub</a></p>}
+    <p><a href="/sixeyes">← Back to SixEyes</a></p>
+  </article>
+</Base>
+
+<style>
+  article { padding-top: clamp(28px, 6vw, 64px); padding-bottom: 56px; }
+</style>

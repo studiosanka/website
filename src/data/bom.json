@@ -1,0 +1,167 @@
+{
+  "syncedFrom": "https://github.com/studiosanka/sixeyes/blob/main/hardware/pcb/bom/v1.2_BOM_LCSC.csv",
+  "rawUrl": "https://raw.githubusercontent.com/studiosanka/sixeyes/main/hardware/pcb/bom/v1.2_BOM_LCSC.csv",
+  "version": "v1.2",
+  "bytes": 4678,
+  "lineCount": 26,
+  "partCount": 154,
+  "totalUsd": 44.13,
+  "lines": [
+    {
+      "lcsc": "C55881",
+      "qty": 4,
+      "unitUsd": 1.095,
+      "comment": "XL4016E1 buck regulator"
+    },
+    {
+      "lcsc": "C2041465",
+      "qty": 4,
+      "unitUsd": 1.1784,
+      "comment": "Bourns SRP1265A-220M 22uH (Isat 12A, Irms 9A, 32.5mohm)"
+    },
+    {
+      "lcsc": "C260256",
+      "qty": 4,
+      "unitUsd": 0.4238,
+      "comment": "MBR1060 60V 10A Schottky"
+    },
+    {
+      "lcsc": "C165672",
+      "qty": 4,
+      "unitUsd": 0.4575,
+      "comment": "470uF 50V electrolytic 105C 27mohm 2.05A@100kHz"
+    },
+    {
+      "lcsc": "C3002380",
+      "qty": 4,
+      "unitUsd": 0.2263,
+      "comment": "1000uF 16V electrolytic 105C 28mohm 1.76A@100kHz"
+    },
+    {
+      "lcsc": "C409823",
+      "qty": 12,
+      "unitUsd": 0.068,
+      "comment": "1uF 50V X7R ceramic"
+    },
+    {
+      "lcsc": "C401238",
+      "qty": 4,
+      "unitUsd": 0.0609,
+      "comment": "33nF 63V film"
+    },
+    {
+      "lcsc": "C410594",
+      "qty": 4,
+      "unitUsd": 0.0121,
+      "comment": "6.2k 1% 1/4W"
+    },
+    {
+      "lcsc": "C119328",
+      "qty": 4,
+      "unitUsd": 0.0112,
+      "comment": "1.5k 1% 1/4W"
+    },
+    {
+      "lcsc": "C223958",
+      "qty": 4,
+      "unitUsd": 0.1847,
+      "comment": "P6KE30A TVS 25.6Vwm / 41.4Vc"
+    },
+    {
+      "lcsc": "C474952",
+      "qty": 8,
+      "unitUsd": 0.1933,
+      "comment": "Screw terminal 2P 5.08mm"
+    },
+    {
+      "lcsc": "C474892",
+      "qty": 8,
+      "unitUsd": 0.1196,
+      "comment": "Screw terminal 2P 3.5mm"
+    },
+    {
+      "lcsc": "C9413",
+      "qty": 4,
+      "unitUsd": 2.6036,
+      "comment": "LM2940CT-5.0/NOPB LDO"
+    },
+    {
+      "lcsc": "C342794",
+      "qty": 12,
+      "unitUsd": 0.0924,
+      "comment": "100nF 50V X7R ceramic"
+    },
+    {
+      "lcsc": "C346942",
+      "qty": 4,
+      "unitUsd": 0.0832,
+      "comment": "47uF 25V electrolytic, low impedance"
+    },
+    {
+      "lcsc": "C2474",
+      "qty": 4,
+      "unitUsd": 0.0378,
+      "comment": "1N5819 Schottky 40V 1A"
+    },
+    {
+      "lcsc": "C640345",
+      "qty": 4,
+      "unitUsd": 2.3438,
+      "comment": "MCP2562-E/P CAN transceiver"
+    },
+    {
+      "lcsc": "C714282",
+      "qty": 4,
+      "unitUsd": 0.0068,
+      "comment": "120R 5% 1/4W"
+    },
+    {
+      "lcsc": "C52461",
+      "qty": 1,
+      "unitUsd": 0.231,
+      "comment": "Male header 1x40 strip (cut): JCN3 2-pin termination jumper on every board, 3x 1x3 servo headers on Elbow"
+    },
+    {
+      "lcsc": "C100114",
+      "qty": 2,
+      "unitUsd": 0.0094,
+      "comment": "Jumper cap 2.54mm"
+    },
+    {
+      "lcsc": "C2932676",
+      "qty": 16,
+      "unitUsd": 0.1872,
+      "comment": "Female header 1x15 2.54mm (cut to fit)"
+    },
+    {
+      "lcsc": "C157925",
+      "qty": 4,
+      "unitUsd": 0.0911,
+      "comment": "JST S4B-XH-A(LF)(SN) XH 4-pin header, right angle (side entry)"
+    },
+    {
+      "lcsc": "C1580926",
+      "qty": 4,
+      "unitUsd": 0.1111,
+      "comment": "100uF 50V electrolytic"
+    },
+    {
+      "lcsc": "C119324",
+      "qty": 7,
+      "unitUsd": 0.0111,
+      "comment": "1k 1% 1/4W"
+    },
+    {
+      "lcsc": "C119347",
+      "qty": 8,
+      "unitUsd": 0.0113,
+      "comment": "10k 1% 1/4W"
+    },
+    {
+      "lcsc": "C551328",
+      "qty": 16,
+      "unitUsd": 0.0361,
+      "comment": "M3x8 brass hex standoff female-female (Shuntian; 4.7 mm across flats)"
+    }
+  ]
+}

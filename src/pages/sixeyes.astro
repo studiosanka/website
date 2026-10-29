@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro'
+import Brand from '../components/Brand.astro'
+import Arm from '../components/Arm.astro'
+import Crank from '../components/Crank.astro'
+import Stickers from '../components/Stickers.astro'
+import StatusBoard from '../components/StatusBoard.astro'
+import { sixeyes, specs, chain, audiences, comparison, teleop } from '../data/sixeyes'
+import { links } from '../data/site'
+---
+<Base title="SixEyes" description="SixEyes: an open-source robot arm built from 3D-printed cycloidal gearboxes, NEMA17 steppers and a hand-solderable PCB.">
+  <section class="wrap top">
+    <div>
+      <p class="partno">{sixeyes.partNo} · product page</p>
+      <h1 class="logo-h1"><Brand name="sixeyes" height={72} /></h1>
+      <p class="lede">{sixeyes.headline} {sixeyes.summary}</p>
+      <Stickers />
+      <div class="btnrow">
+        <a class="btn btn--accent" href="/build">Build one</a>
+        <a class="btn" href="/downloads">Downloads</a>
+        <a class="btn" href="/drive">Drive it with your phone</a>
+      </div>
+    </div>
+    <div>
+      <!-- STUB: interactive 3D model (orbit, click a joint). Needs a GLB export; see README. Until then, the line drawing. -->
+      <Arm callouts={false} />
+      <p class="label stub"><span class="stub-note">Stub</span> Interactive 3D model coming. Needs a render or GLB of the arm.</p>
+      <Crank />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="partno">Spec sheet</p>
+      <h2>The numbers.</h2>
+      <table class="specs">
+        <tbody>
+          {specs.map((s) => (
+            <tr>
+              <th scope="row">{s.k}</th>
+              <td><b>{s.v}</b>{s.note && <span class="muted"> · {s.note}</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="partno">Joint system</p>
+      <h2>One board. Built four times.</h2>
+      <p class="lede">Every joint uses the same Universal Joint PCB. Four of them sit in a chain on a two-wire CAN bus. The Base board talks to your computer over USB.</p>
+      <ol class="chain" aria-label="Four joint boards chained on CAN">
+        {chain.map((c, i) => (
+          <li>
+            <div class="board card">
+              <span class="partno">{c.partNo}</span>
+              <h3>{c.name}</h3>
+              <p>{c.role}</p>
+            </div>
+            {i < chain.length - 1 && <span class="wire label" aria-hidden="true">CAN</span>}
+          </li>
+        ))}
+      </ol>
+      <p class="label muted">USB-C → Base · CAN 1 Mbps · linear chain</p>
+      <div class="boards">
+        <figure class="card"><img src="/brand/web/joint-board-top-iso.webp" alt="Universal Joint PCB, populated, mounted on a NEMA17 stepper, seen from above" loading="lazy" /><figcaption class="label">Universal Joint PCB, top, on a NEMA17</figcaption></figure>
+        <figure class="card"><img src="/brand/web/joint-board-bottom-iso.webp" alt="Universal Joint PCB, populated, seen from below" loading="lazy" /><figcaption class="label">Underside</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="partno">Who it's for</p>
+      <h2>Clubs, CCAs, uni teams, makers.</h2>
+      <div class="grid grid--3">
+        {audiences.map((a) => (
+          <div class="card"><h3>{a.who}</h3><p>{a.why}</p></div>
+        ))}
+      </div>
+      <h3 class="cmp-h">SixEyes vs buying an arm</h3>
+      <div class="scroll">
+        <table class="cmp">
+          <thead><tr>{comparison.cols.map((c) => <th>{c}</th>)}</tr></thead>
+          <tbody>
+            {comparison.rows.map((r) => <tr>{r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <p class="partno">Status</p>
+        <h2>Where it's at.</h2>
+        <StatusBoard />
+      </div>
+      <div class="card teaser">
+        <p class="partno">SK-02 · what's next</p>
+        <h3>{teleop.title}</h3>
+        <p>{teleop.body}</p>
+        <a class="btn btn--small" href="/projects/teleop-gripper">Peek at the placeholder</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top { display: grid; gap: 32px; padding-top: clamp(28px, 6vw, 64px); padding-bottom: 48px; align-items: center; }
+  @media (min-width: 900px) { .top { grid-template-columns: 1fr 1fr; } }
+  .stub { margin-top: 8px; }
+  .specs { border-collapse: collapse; width: 100%; max-width: 760px; }
+  .specs th, .specs td { text-align: left; padding: 12px 8px; border-bottom: 1.5px solid var(--line-strong); vertical-align: top; }
+  .specs th { font: 500 0.72rem/1.5 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; width: 34%; }
+  .chain { list-style: none; padding: 0; margin: 28px 0 12px; display: grid; gap: 8px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .chain { grid-template-columns: repeat(4, 1fr); gap: 0; } }
+  .chain li { display: flex; align-items: center; flex-direction: column; }
+  @media (min-width: 900px) { .chain li { flex-direction: row; } }
+  .board { flex: 1; height: 100%; }
+  .board h3 { margin: 6px 0; }
+  .board p { margin: 0; font-size: 0.95rem; }
+  .wire { padding: 4px 8px; background: var(--fill); color: var(--on-fill); border: 2px solid var(--ink); border-radius: 6px; margin: 4px 0; }
+  @media (min-width: 900px) { .wire { margin: 0 -2px; z-index: 1; } }
+  .cmp-h { margin-top: 40px; }
+  .scroll { overflow-x: auto; }
+  .cmp { border-collapse: collapse; width: 100%; min-width: 520px; }
+  .cmp th, .cmp td { border: 2px solid var(--ink); padding: 10px 12px; text-align: left; vertical-align: top; background: var(--paper); }
+  .cmp thead th { background: var(--ink); color: var(--paper); font: 500 0.72rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+  .two { display: grid; gap: 32px; align-items: start; }
+  @media (min-width: 900px) { .two { grid-template-columns: 1.3fr 1fr; } }
+  .teaser { border-style: dashed; }
+  .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+  .boards figure { margin: 0; padding: 12px; }
+  .boards img { display: block; width: 100%; height: auto; }
+  .boards figcaption { margin-top: 8px; }
+</style>

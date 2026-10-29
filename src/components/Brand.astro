@@ -1,0 +1,21 @@
+---
+// The real logos (public/brand/*.png), drawn as a mask so they take the current text colour and
+// flip correctly in dark mode. Source PNGs are black-on-white originals, cropped and made transparent.
+interface Props {
+  name: 'sanka' | 'sixeyes'
+  height?: number
+  label?: string
+}
+const marks = {
+  sanka: { src: '/brand/sanka-logo.png', ratio: 1000 / 219, alt: 'Studio Sanka' },
+  sixeyes: { src: '/brand/sixeyes-logo.png', ratio: 1000 / 273, alt: 'SixEyes' },
+}
+const { name, height = 28, label } = Astro.props
+const m = marks[name]
+const style = `height:${height}px;aspect-ratio:${m.ratio};-webkit-mask:url(${m.src}) center/contain no-repeat;mask:url(${m.src}) center/contain no-repeat;`
+---
+<span class="brand-mark" role="img" aria-label={label ?? m.alt} style={style}></span>
+
+<style>
+  .brand-mark { display: inline-block; background: currentColor; vertical-align: middle; flex: none; }
+</style>

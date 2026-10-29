@@ -1,0 +1,26 @@
+---
+// Two plain-language notices used on Downloads, Community and About. Wording lives here only.
+const { show = 'both' } = Astro.props
+---
+<div class="notices">
+  {(show === 'both' || show === 'credit') && (
+    <aside class="notice" aria-label="Credit">
+      <span class="tag">Free, with credit</span>
+      <p><b>The designs are free to use. If you sell something made from them, you must credit Studio Sanka for the design</b> on the product or its listing, and share your design files under the same licence.</p>
+    </aside>
+  )}
+  {(show === 'both' || show === 'ai') && (
+    <aside class="notice" aria-label="How AI was used">
+      <span class="tag">How AI was used</span>
+      <p><b>The hardware designs are human-made</b> by the Studio Sanka team. <b>The firmware and the documentation were made with AI help</b> (Claude and GitHub Copilot) and reviewed by the team.</p>
+    </aside>
+  )}
+</div>
+
+<style>
+  .notices { display: grid; gap: 14px; margin: 24px 0; }
+  @media (min-width: 900px) { .notices:has(.notice + .notice) { grid-template-columns: 1fr 1fr; } }
+  .notice { border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); padding: 16px 20px; box-shadow: var(--shadow); }
+  .notice p { margin: 8px 0 0; }
+  .tag { display: inline-block; font: 400 1rem/1 var(--font-pixel); text-transform: uppercase; border: 2px solid var(--accent); color: var(--accent); border-radius: 6px; padding: 5px 8px 3px; }
+</style>
