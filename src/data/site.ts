@@ -27,10 +27,11 @@ export const links = {
   contact: null as string | null,
 }
 
-// Six top-level pages, in nav order (the brief's sitemap). Home is the logo.
+// Seven top-level pages, in nav order (the brief's sitemap). Home is the logo.
 export const nav = [
   { label: 'SixEyes', href: '/sixeyes' },
   { label: 'Build', href: '/build' },
+  { label: 'Drive', href: '/drive' },
   { label: 'Downloads', href: '/downloads' },
   { label: 'For schools', href: '/schools' },
   { label: 'Community', href: '/community' },
