@@ -250,3 +250,9 @@ h3 { font-size: 1.55rem; letter-spacing: 0; }
 .hero > *, .two > *, .top > *, .grid > *, .stick > * { min-width: 0; }
 body { overflow-x: clip; }
 .hero, .two, .top, .stick { grid-template-columns: minmax(0, 1fr); }
+
+/* Framed render (home and SixEyes pages): ink border, offset shadow, faint grid. */
+.shot { margin: 0; border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; padding: clamp(12px, 3vw, 24px); }
+.shot img { display: block; width: 100%; max-height: 520px; object-fit: contain; height: auto; }
+.shot figcaption { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.shot .partno { margin: 0; }

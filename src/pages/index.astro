@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro'
 import NotACompany from '../components/NotACompany.astro'
 import Brand from '../components/Brand.astro'
-import Arm from '../components/Arm.astro'
-import Crank from '../components/Crank.astro'
+import { Image } from 'astro:assets'
+import jointBoard from '../assets/renders/joint-board-top.png'
 import Stickers from '../components/Stickers.astro'
 import Exploded from '../components/Exploded.astro'
-import Doodle from '../components/Doodle.astro'
+import PrincipleArt from '../components/PrincipleArt.astro'
 import Receipt from '../components/Receipt.astro'
 import BuildTrack from '../components/BuildTrack.astro'
 import StatusBoard from '../components/StatusBoard.astro'
@@ -29,8 +29,10 @@ import { site, links, principles } from '../data/site'
       </div>
     </div>
     <div class="art">
-      <Arm />
-      <Crank />
+      <figure class="shot">
+        <Image src={jointBoard} alt="3D render of a SixEyes joint board mounted on a NEMA 17 stepper motor (the motor is drawn transparent)." widths={[480, 720, 960]} sizes="(min-width: 900px) 520px, 90vw" format="webp" loading="eager" />
+        <figcaption><span class="partno">SK-J1 · joint board on NEMA17 · 40 mm</span> <span class="doodle">(one of four)</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -49,7 +51,7 @@ import { site, links, principles } from '../data/site'
         {principles.map((p) => (
           <article class="card">
             <p class="partno">Principle {p.n}</p>
-            <Doodle name={p.doodle} />
+            <PrincipleArt name={p.doodle} />
             <h3>{p.title}</h3>
             <p>{p.body}</p>
           </article>

@@ -25,6 +25,9 @@ export const links = {
   discussions: null as string | null,
   // No public contact address yet. Set to e.g. 'mailto:hello@...' when there is one.
   contact: null as string | null,
+  sutd: 'https://www.sutd.edu.sg',
+  // Page for the Innovation Maker Breaker Space (IMBS) at the SUTD Hostel. No public page found yet: set the URL and the About page links to it.
+  imbs: null as string | null,
 }
 
 // Seven top-level pages, in nav order (the brief's sitemap). Home is the logo.
@@ -66,7 +69,8 @@ export const principles = [
   },
 ] as const
 
-// From the README credits table.
+// From the README credits table. NOT shown on the site for now: waiting for the team to confirm names and roles.
+// To bring the credits back, import `team` in src/pages/about.astro and list it again.
 export const team = [
   { name: 'Vincent Santosa', handle: 'markantosa', role: 'Project lead. Firmware, system architecture, joint PCB design.' },
   { name: 'Chai', handle: 'sevenovaa', role: 'Mechanical design: continuing the cycloidal drive.' },

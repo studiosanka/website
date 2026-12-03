@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro'
 import Brand from '../components/Brand.astro'
-import Arm from '../components/Arm.astro'
-import Crank from '../components/Crank.astro'
+import { Image } from 'astro:assets'
+import jointBoardBack from '../assets/renders/joint-board-back.png'
 import Stickers from '../components/Stickers.astro'
 import StatusBoard from '../components/StatusBoard.astro'
 import { sixeyes, specs, chain, audiences, comparison, teleop } from '../data/sixeyes'
@@ -22,10 +22,10 @@ import { links } from '../data/site'
       </div>
     </div>
     <div>
-      <!-- STUB: interactive 3D model (orbit, click a joint). Needs a GLB export; see README. Until then, the line drawing. -->
-      <Arm callouts={false} />
-      <p class="label stub"><span class="stub-note">Stub</span> Interactive 3D model coming. Needs a render or GLB of the arm.</p>
-      <Crank />
+      <figure class="shot">
+        <Image src={jointBoardBack} alt="3D render of the back of a SixEyes joint board, with the AS5600 encoder module in the middle and the NEMA 17 motor drawn transparent behind it." widths={[480, 720, 960]} sizes="(min-width: 900px) 520px, 90vw" format="webp" loading="eager" />
+        <figcaption><span class="partno">SK-J1 · back of the joint board · AS5600 encoder</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -112,7 +112,6 @@ import { links } from '../data/site'
 <style>
   .top { display: grid; gap: 32px; padding-top: clamp(28px, 6vw, 64px); padding-bottom: 48px; align-items: center; }
   @media (min-width: 900px) { .top { grid-template-columns: 1fr 1fr; } }
-  .stub { margin-top: 8px; }
   .specs { border-collapse: collapse; width: 100%; max-width: 760px; }
   .specs th, .specs td { text-align: left; padding: 12px 8px; border-bottom: 1.5px solid var(--line-strong); vertical-align: top; }
   .specs th { font: 500 0.72rem/1.5 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; width: 34%; }

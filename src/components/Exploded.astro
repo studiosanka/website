@@ -1,7 +1,24 @@
 ---
 // Scroll-driven exploded view. A script sets --p (0 = assembled, 1 = exploded) from scroll position.
 // Without JS or with reduced motion it stays at 1: a static exploded diagram. Parts live in src/data/sixeyes.ts.
+import { getImage } from 'astro:assets'
 import { parts } from '../data/sixeyes'
+import gearboxSrc from '../assets/parts/cycloidal-gearbox.png'
+import nemaSrc from '../assets/parts/nema17.png'
+import pcbSrc from '../assets/parts/joint-pcb.png'
+import espSrc from '../assets/parts/esp32-c6-supermini.png'
+import driverSrc from '../assets/parts/tmc2209.png'
+import encoderSrc from '../assets/parts/as5600.png'
+
+// One picture per part, keyed by the `glyph` field in src/data/sixeyes.ts. The motor, board and encoder are renders made from the
+// SixEyes repo's models; the gearbox, ESP32 and driver are the photos and image added to src/assets/parts/.
+// Each is centred on the axis (x = 240). Size is the picture's height in viewBox units; the width follows its shape.
+const shot = async (src: ImageMetadata) => ({ url: (await getImage({ src, width: Math.min(360, src.width), format: 'webp' })).src, ratio: src.width / src.height })
+const art: Record<string, { url: string; ratio: number }> = {
+  gearbox: await shot(gearboxSrc), motor: await shot(nemaSrc), pcb: await shot(pcbSrc),
+  esp: await shot(espSrc), driver: await shot(driverSrc), encoder: await shot(encoderSrc),
+}
+const H: Record<string, number> = { gearbox: 108, motor: 96, pcb: 100, esp: 90, driver: 84, encoder: 76 }
 
 // y of each part when assembled vs exploded, in viewBox units. Delta = exploded - assembled.
 const assembled = (i: number) => 150 + i * 42
@@ -19,31 +36,7 @@ const exploded = (i: number) => 60 + i * 100
       <line class="axis" x1="240" y1="20" x2="240" y2="630" />
       {parts.map((p, i) => (
         <g class="part" style={`--d:${exploded(i) - assembled(i)}px; transform: translateY(calc(${assembled(i)}px + var(--p, 1) * ${exploded(i) - assembled(i)}px))`}>
-          {p.glyph === 'gearbox' && (
-            <g class="ink">
-              <circle cx="240" cy="0" r="46" /><circle cx="240" cy="0" r="14" class="hub" />
-              {Array.from({ length: 8 }, (_, k) => <circle cx={240 + 29 * Math.cos((k * Math.PI) / 4)} cy={29 * Math.sin((k * Math.PI) / 4)} r="4.5" />)}
-            </g>
-          )}
-          {p.glyph === 'motor' && (
-            <g class="ink"><rect x="196" y="-34" width="88" height="68" rx="6" /><circle cx="240" cy="0" r="12" /><circle cx="240" cy="0" r="3" class="dot" />
-              {[[-34, -24], [34, -24], [-34, 24], [34, 24]].map(([x, y]) => <circle cx={240 + x} cy={y} r="3" />)}</g>
-          )}
-          {p.glyph === 'pcb' && (
-            <g class="ink"><rect x="170" y="-40" width="140" height="80" rx="8" />
-              {[[-60, -28], [60, -28], [-60, 28], [60, 28]].map(([x, y]) => <circle cx={240 + x} cy={y} r="4" />)}
-              <line x1="190" y1="-12" x2="290" y2="-12" stroke-dasharray="3 5" /><line x1="190" y1="0" x2="290" y2="0" stroke-dasharray="3 5" /><line x1="190" y1="12" x2="290" y2="12" stroke-dasharray="3 5" /></g>
-          )}
-          {p.glyph === 'esp' && (
-            <g class="ink"><rect x="205" y="-22" width="70" height="44" rx="4" /><rect x="268" y="-8" width="12" height="16" rx="2" class="hub" /></g>
-          )}
-          {p.glyph === 'driver' && (
-            <g class="ink"><rect x="200" y="-26" width="80" height="52" rx="4" />
-              {[0, 1, 2, 3].map((k) => <line x1={214 + k * 16} y1="-18" x2={214 + k * 16} y2="10" />)}</g>
-          )}
-          {p.glyph === 'encoder' && (
-            <g class="ink"><rect x="215" y="-20" width="50" height="40" rx="4" /><circle cx="240" cy="0" r="9" class="hub" /></g>
-          )}
+          <image href={art[p.glyph].url} x={240 - (H[p.glyph] * art[p.glyph].ratio) / 2} y={-H[p.glyph] / 2} width={H[p.glyph] * art[p.glyph].ratio} height={H[p.glyph]} preserveAspectRatio="xMidYMid meet" />
           <!-- callout: leader line + mono label, drawn in near the end of the scroll -->
           <g class="callout">
             <polyline points="300,0 340,0 352,-12" class="lead" />
@@ -62,9 +55,6 @@ const exploded = (i: number) => 60 + i * 100
   @media (min-width: 900px) { .stick { grid-template-columns: 5fr 7fr; gap: 40px; } }
   svg { width: 100%; max-height: calc(100vh - 140px); }
   .axis { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 7; }
-  .ink { fill: var(--paper); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
-  .hub { fill: var(--ink); }
-  .dot { fill: var(--ink); stroke: none; }
   .lead { fill: none; stroke: var(--ink); stroke-width: 1.5; }
   .callout { opacity: clamp(0, calc((var(--p, 1) - 0.55) * 4), 1); }
   .t1 { font: 500 13px var(--font-mono); letter-spacing: 0.08em; fill: var(--ink); text-transform: uppercase; }

@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro'
 import NotACompany from '../components/NotACompany.astro'
 import Brand from '../components/Brand.astro'
-import Doodle from '../components/Doodle.astro'
+import PrincipleArt from '../components/PrincipleArt.astro'
 import Notices from '../components/Notices.astro'
-import { site, links, principles, team } from '../data/site'
+import { site, links, principles } from '../data/site'
 ---
 <Base title="About" description="Who Studio Sanka is, what we believe, and who built what.">
   <section class="wrap head">
@@ -21,9 +21,12 @@ import { site, links, principles, team } from '../data/site'
     <div class="wrap">
       <p class="partno">The workshop</p>
       <h2>Where it gets made.</h2>
+      <p class="lede imbs">
+        This is the {links.imbs ? <a href={links.imbs}><b>Innovation Maker Breaker Space (IMBS)</b></a> : <b>Innovation Maker Breaker Space (IMBS)</b>} at the <a href={links.sutd}><b>SUTD</b></a> Hostel: racks of 3D printers, a laser cutter area and a lot of filament. The SixEyes parts are printed and built here.
+      </p>
       <div class="photos">
-        <figure class="card"><img src="/brand/web/IMG20261022223531.jpg" alt="The makerspace: racks of 3D printers, a laser cutter area and a workbench with vices" loading="lazy" width="1500" height="2000" /><figcaption class="label">Printing area</figcaption></figure>
-        <figure class="card"><img src="/brand/web/IMG20261022223556.jpg" alt="Shelves of filament spools and a half-assembled printer on the floor" loading="lazy" width="1500" height="2000" /><figcaption class="label">Filament, and a lot of it</figcaption></figure>
+        <figure class="card"><img src="/brand/web/IMG20261022223531.jpg" alt="The makerspace: racks of 3D printers, a laser cutter area and a workbench with vices" loading="lazy" width="1500" height="2000" /><figcaption class="label">IMBS, SUTD Hostel · printing area</figcaption></figure>
+        <figure class="card"><img src="/brand/web/IMG20261022223556.jpg" alt="Shelves of filament spools and a half-assembled printer on the floor" loading="lazy" width="1500" height="2000" /><figcaption class="label">IMBS, SUTD Hostel · filament, and a lot of it</figcaption></figure>
       </div>
     </div>
   </section>
@@ -33,26 +36,9 @@ import { site, links, principles, team } from '../data/site'
       <h2>What we believe</h2>
       <div class="grid grid--3">
         {principles.map((p) => (
-          <article class="card"><p class="partno">Principle {p.n}</p><Doodle name={p.doodle} /><h3>{p.title}</h3><p>{p.body}</p></article>
+          <article class="card"><p class="partno">Principle {p.n}</p><PrincipleArt name={p.doodle} /><h3>{p.title}</h3><p>{p.body}</p></article>
         ))}
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <p class="partno">Credits</p>
-      <h2>The people</h2>
-      <ul class="team">
-        {team.map((t) => (
-          <li class="card">
-            <h3>{t.name}</h3>
-            <p>{t.role}</p>
-            <a class="label" href={`https://github.com/${t.handle}`}>@{t.handle}</a>
-          </li>
-        ))}
-      </ul>
-      <p class="muted"><span class="stub-note">Stub</span> Team photos and one-line bios to come.</p>
     </div>
   </section>
 
@@ -62,7 +48,6 @@ import { site, links, principles, team } from '../data/site'
       <div>
         <p class="partno">SUTD</p>
         <h2>{site.madeAt}.</h2>
-        <p><span class="stub-note">Stub</span> What SUTD's part is gets written once it's agreed with them. We'd rather leave it blank than guess.</p>
       </div>
     </div>
   </section>
@@ -71,8 +56,8 @@ import { site, links, principles, team } from '../data/site'
 <style>
   .head { padding-top: clamp(28px, 6vw, 64px); padding-bottom: 32px; }
   .noco-row { margin-top: 24px; }
-  .team { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
-  .team h3 { margin-bottom: 6px; }
+  .imbs { margin: 6px 0 0; max-width: 60ch; }
+  .imbs b { font-weight: 700; }
   .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
   .photos figure { margin: 0; padding: 10px; }
   .photos img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; }

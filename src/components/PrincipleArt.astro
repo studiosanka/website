@@ -1,0 +1,21 @@
+---
+// The picture on each "principle" card (home and About). Keyed by the `doodle` field in src/data/site.ts.
+// To change one, swap the file in src/assets/parts/ or point a key at another image.
+import { Image } from 'astro:assets'
+import nema17 from '../assets/parts/nema17.png'
+import jointPcb from '../assets/parts/joint-pcb.png'
+import gearbox from '../assets/parts/cycloidal-gearbox.png'
+
+const { name } = Astro.props
+const art: Record<string, { src: ImageMetadata; alt: string }> = {
+  bolt: { src: nema17, alt: 'A NEMA 17 stepper motor, a standard off-the-shelf part.' },
+  iron: { src: jointPcb, alt: 'The Universal Joint PCB: a through-hole board you solder by hand.' },
+  gear: { src: gearbox, alt: 'Cutaway of the 3D-printed cycloidal gearbox.' },
+}
+const a = art[name]
+---
+{a && <Image class="principle-art" src={a.src} alt={a.alt} width={Math.min(360, a.src.width)} format="webp" loading="lazy" />}
+
+<style>
+  .principle-art { display: block; height: 120px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; margin: 10px 0 14px; }
+</style>
