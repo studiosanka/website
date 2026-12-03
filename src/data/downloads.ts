@@ -21,13 +21,13 @@ export const downloads: Download[] = [
   {
     id: 'gerbers',
     file: 'Gerbers (zip)',
-    version: 'v1.2',
-    size: '591 KB',
+    version: 'v1.3',
+    size: kb(908532),
     forWhat: 'PCB fabrication',
     sendTo: 'JLCPCB',
     state: 'ready',
-    href: `${links.repo}/raw/main/hardware/pcb/gerbers/SXE-PCB-v1.2-FAB.zip`,
-    note: 'Upload the zip as it is. 4 layers, 1.6 mm, HASL. Layout checks are clean, but the board has not been built or tested yet.',
+    href: `${links.repo}/raw/main/hardware/pcb/gerbers/SXE-PCB-v1.3-FAB.zip`,
+    note: 'Upload the zip as it is. 4 layers, 1.6 mm, HASL. Layout checks are clean. The first board has been built and its electronics tested on the bench, but not yet on a full arm.',
   },
   {
     id: 'bom-lcsc',

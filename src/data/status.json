@@ -2,19 +2,19 @@
   "syncedFrom": "https://github.com/studiosanka/sixeyes/blob/main/README.md#status",
   "rows": [
     {
-      "part": "Board design v1.2 (circuit, parts list)",
+      "part": "Board design v1.3 (circuit, parts list)",
       "level": "done",
       "note": "written"
     },
     {
       "part": "KiCad schematic and PCB layout",
       "level": "done",
-      "note": "v1.2 complete (checks clean, not yet built or tested)"
+      "note": "v1.3 complete (checks clean, not yet built or tested)"
     },
     {
       "part": "Manufacturing files (Gerbers)",
       "level": "done",
-      "note": "v1.2 in [`hardware/pcb/gerbers/`](hardware/pcb/gerbers/)"
+      "note": "v1.3 in [`hardware/pcb/gerbers/`](hardware/pcb/gerbers/)"
     },
     {
       "part": "[Budget (S$250 claim)](docs/reference/BUDGET.md)",

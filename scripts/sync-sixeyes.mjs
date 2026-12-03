@@ -10,7 +10,7 @@
 //   src/data/bom.json         the LCSC BOM as rows + totals
 // All three are committed, so the site always builds even offline.
 
-import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -30,7 +30,8 @@ const GUIDES = [
   { file: '05-flash-the-firmware.md', slug: 'flash' },
   { file: '06-assemble-and-test.md', slug: 'assemble' },
 ]
-const BOM_PATH = 'hardware/pcb/bom/v1.2_BOM_LCSC.csv'
+const BOM_DIR = 'hardware/pcb/bom'
+const BOM_NAME = /^v(\d+(?:\.\d+)*)_BOM_LCSC\.csv$/ // e.g. v1.3_BOM_LCSC.csv; the newest version wins, so a board revision never breaks the link
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
@@ -134,7 +135,26 @@ function parseCsv(text) {
   return rows
 }
 
+/** Finds the newest LCSC BOM in the repo: { path, version } (version like "v1.3"). */
+async function findBom() {
+  let names
+  if (localDir) names = await readdir(path.join(localDir, BOM_DIR))
+  else {
+    const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'studio-sanka-website' }
+    if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${BOM_DIR}?ref=${BRANCH}`, { headers })
+    if (!res.ok) throw new Error(`${res.status} listing ${BOM_DIR}`)
+    names = (await res.json()).map((f) => f.name)
+  }
+  const key = (n) => BOM_NAME.exec(n)[1].split('.').map(Number)
+  const newer = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] ?? 0) - (b[i] ?? 0); if (d) return d } return 0 }
+  const best = names.filter((n) => BOM_NAME.test(n)).sort((a, b) => newer(key(b), key(a)))[0]
+  if (!best) throw new Error(`no vX_BOM_LCSC.csv in ${BOM_DIR}`)
+  return { path: `${BOM_DIR}/${best}`, version: `v${BOM_NAME.exec(best)[1]}` }
+}
+
 async function syncBom() {
+  const { path: BOM_PATH, version } = await findBom()
   const csv = await read(BOM_PATH)
   const [header, ...body] = parseCsv(csv)
   const idx = (name) => header.findIndex((h) => h.toLowerCase().startsWith(name))
@@ -149,7 +169,7 @@ async function syncBom() {
   const data = {
     syncedFrom: `${BLOB}/${BOM_PATH}`,
     rawUrl: `${RAW}/${BOM_PATH}`,
-    version: 'v1.2',
+    version,
     bytes: Buffer.byteLength(csv),
     lineCount: lines.length,
     partCount: lines.reduce((s, l) => s + l.qty, 0),

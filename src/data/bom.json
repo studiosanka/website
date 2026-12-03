@@ -1,11 +1,11 @@
 {
-  "syncedFrom": "https://github.com/studiosanka/sixeyes/blob/main/hardware/pcb/bom/v1.2_BOM_LCSC.csv",
-  "rawUrl": "https://raw.githubusercontent.com/studiosanka/sixeyes/main/hardware/pcb/bom/v1.2_BOM_LCSC.csv",
-  "version": "v1.2",
-  "bytes": 5140,
-  "lineCount": 26,
-  "partCount": 146,
-  "totalUsd": 43.39,
+  "syncedFrom": "https://github.com/studiosanka/sixeyes/blob/main/hardware/pcb/bom/v1.3_BOM_LCSC.csv",
+  "rawUrl": "https://raw.githubusercontent.com/studiosanka/sixeyes/main/hardware/pcb/bom/v1.3_BOM_LCSC.csv",
+  "version": "v1.3",
+  "bytes": 4728,
+  "lineCount": 25,
+  "partCount": 138,
+  "totalUsd": 43.76,
   "lines": [
     {
       "lcsc": "C55881",
@@ -111,7 +111,7 @@
     },
     {
       "lcsc": "C714282",
-      "qty": 4,
+      "qty": 2,
       "unitUsd": 0.0068,
       "comment": "120R 5% 1/4W"
     },
@@ -119,13 +119,7 @@
       "lcsc": "C52461",
       "qty": 1,
       "unitUsd": 0.231,
-      "comment": "Male header 1x40 strip (cut): JCN3 2-pin termination jumper on every board, 3x 1x3 servo headers on Elbow"
-    },
-    {
-      "lcsc": "C100114",
-      "qty": 2,
-      "unitUsd": 0.0094,
-      "comment": "Jumper cap 2.54mm"
+      "comment": "Male header 1x40 strip (cut): 3x 1x3 servo headers on Elbow"
     },
     {
       "lcsc": "C2932676",
@@ -140,10 +134,10 @@
       "comment": "JST S4B-XH-A(LF)(SN) XH 4-pin header, right angle (side entry)"
     },
     {
-      "lcsc": "C45100",
+      "lcsc": "C1580926",
       "qty": 4,
-      "unitUsd": 0,
-      "comment": "47uF 50V electrolytic 105C, Chengx KS476M050E07RR0VH2FP0"
+      "unitUsd": 0.1111,
+      "comment": "100uF 50V electrolytic"
     },
     {
       "lcsc": "C119324",
@@ -153,7 +147,7 @@
     },
     {
       "lcsc": "C119347",
-      "qty": 8,
+      "qty": 4,
       "unitUsd": 0.0113,
       "comment": "10k 1% 1/4W"
     },
