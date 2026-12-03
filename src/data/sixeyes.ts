@@ -42,7 +42,7 @@ export const specs = [
 // Exploded view: part callouts (brief, homepage beat 2).
 export const parts = [
   { id: 'P1', label: 'Cycloidal gearbox', spec: '1:25 · printed', glyph: 'gearbox' },
-  { id: 'P2', label: 'NEMA17', spec: '× 4 · 40 mm', glyph: 'motor' },
+  { id: 'P2', label: 'Motors', spec: 'NEMA17 × 4 · MG996R servo × 3', glyph: 'motor' },
   { id: 'P3', label: 'Universal Joint PCB', spec: '× 4 · through-hole', glyph: 'pcb' },
   { id: 'P4', label: 'ESP32-C6', spec: 'Super Mini module', glyph: 'esp' },
   { id: 'P5', label: 'TMC2209', spec: 'stepper driver module', glyph: 'driver' },

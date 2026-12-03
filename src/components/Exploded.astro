@@ -9,6 +9,7 @@ import pcbSrc from '../assets/parts/joint-pcb.png'
 import espSrc from '../assets/parts/esp32-c6-supermini.png'
 import driverSrc from '../assets/parts/tmc2209.png'
 import encoderSrc from '../assets/parts/as5600.png'
+import servoSrc from '../assets/parts/mg996r-servo.png'
 
 // One picture per part, keyed by the `glyph` field in src/data/sixeyes.ts. The motor, board and encoder are renders made from the
 // SixEyes repo's models; the gearbox, ESP32 and driver are the photos and image added to src/assets/parts/.
@@ -16,9 +17,21 @@ import encoderSrc from '../assets/parts/as5600.png'
 const shot = async (src: ImageMetadata) => ({ url: (await getImage({ src, width: Math.min(360, src.width), format: 'webp' })).src, ratio: src.width / src.height })
 const art: Record<string, { url: string; ratio: number }> = {
   gearbox: await shot(gearboxSrc), motor: await shot(nemaSrc), pcb: await shot(pcbSrc),
-  esp: await shot(espSrc), driver: await shot(driverSrc), encoder: await shot(encoderSrc),
+  esp: await shot(espSrc), driver: await shot(driverSrc), encoder: await shot(encoderSrc), servo: await shot(servoSrc),
 }
-const H: Record<string, number> = { gearbox: 108, motor: 96, pcb: 100, esp: 90, driver: 84, encoder: 76 }
+const H: Record<string, number> = { gearbox: 108, motor: 84, servo: 62, pcb: 100, esp: 90, driver: 84, encoder: 76 }
+
+// A part can be shown as several pictures side by side (the motors row: a NEMA17 stepper and an MG996R servo).
+const groups: Record<string, string[]> = { motor: ['motor', 'servo'] }
+const GAP = 10
+function layout(glyph: string) {
+  const keys = groups[glyph] ?? [glyph]
+  const widths = keys.map((k) => H[k] * art[k].ratio)
+  const total = widths.reduce((a, b) => a + b, 0) + GAP * (keys.length - 1)
+  let x = 240 - total / 2
+  const items = keys.map((k, n) => { const it = { key: k, x, w: widths[n] }; x += widths[n] + GAP; return it })
+  return { items, shift: Math.max(0, 240 + total / 2 - 296) } // shift: how far the callout moves right to clear a wide row
+}
 
 // y of each part when assembled vs exploded, in viewBox units. Delta = exploded - assembled.
 const assembled = (i: number) => 150 + i * 42
@@ -32,13 +45,15 @@ const exploded = (i: number) => 60 + i * 100
       <p class="lede">Scroll, and the arm comes apart. Each joint is the same stack, built four times.</p>
       <p class="closer"><b>Every part here is off the shelf or 3D-printed.</b></p>
     </div>
-    <svg viewBox="0 0 640 640" role="img" aria-label="Exploded view of one SixEyes joint: gearbox, motor, joint board, ESP32 module, driver module and encoder.">
+    <svg viewBox="0 0 640 640" role="img" aria-label="Exploded view of the SixEyes parts: gearbox, motors (NEMA17 stepper and MG996R servo), joint board, ESP32 module, driver module and encoder.">
       <line class="axis" x1="240" y1="20" x2="240" y2="630" />
       {parts.map((p, i) => (
         <g class="part" style={`--d:${exploded(i) - assembled(i)}px; transform: translateY(calc(${assembled(i)}px + var(--p, 1) * ${exploded(i) - assembled(i)}px))`}>
-          <image href={art[p.glyph].url} x={240 - (H[p.glyph] * art[p.glyph].ratio) / 2} y={-H[p.glyph] / 2} width={H[p.glyph] * art[p.glyph].ratio} height={H[p.glyph]} preserveAspectRatio="xMidYMid meet" />
+          {layout(p.glyph).items.map((it) => (
+            <image href={art[it.key].url} x={it.x} y={-H[it.key] / 2} width={it.w} height={H[it.key]} preserveAspectRatio="xMidYMid meet" />
+          ))}
           <!-- callout: leader line + mono label, drawn in near the end of the scroll -->
-          <g class="callout">
+          <g class="callout" transform={`translate(${layout(p.glyph).shift} 0)`}>
             <polyline points="300,0 340,0 352,-12" class="lead" />
             <text x="360" y="-12" class="t1">{p.id} · {p.label}</text>
             <text x="360" y="6" class="t2">{p.spec}</text>
