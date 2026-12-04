@@ -11,9 +11,9 @@
 :root {
   --paper: #f4f1ea;
   --ink: #1a1a1a;
-  --accent: #ff5a1f; /* safety orange: small highlights and icons only */
+  --accent: #f1d52a; /* yellow: small highlights and icons only */
   --on-accent: #1a1a1a;
-  --fill: var(--ink); /* big filled shapes are ink on paper; orange is reserved for tiny highlights */
+  --fill: var(--ink); /* big filled shapes are ink on paper; the accent is reserved for tiny highlights */
   --on-fill: var(--paper);
   --line: color-mix(in srgb, var(--ink) 16%, transparent);
   --line-strong: color-mix(in srgb, var(--ink) 70%, transparent);

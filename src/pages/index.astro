@@ -2,8 +2,6 @@
 import Base from '../layouts/Base.astro'
 import NotACompany from '../components/NotACompany.astro'
 import Brand from '../components/Brand.astro'
-import { Image } from 'astro:assets'
-import jointBoard from '../assets/renders/joint-board-top.png'
 import Stickers from '../components/Stickers.astro'
 import Exploded from '../components/Exploded.astro'
 import PrincipleArt from '../components/PrincipleArt.astro'
@@ -15,8 +13,9 @@ import { site, links, principles } from '../data/site'
 ---
 <Base>
   <!-- 1. Hero: "What is it?" -->
-  <section class="hero wrap">
-    <div class="copy">
+  <section class="hero">
+    <div class="hero-img" aria-hidden="true"></div>
+    <div class="wrap copy">
       <Brand name="sixeyes" height={52} />
       <p class="partno wip">{sixeyes.partNo} · work in progress</p>
       <h1>{sixeyes.headline}</h1>
@@ -27,12 +26,6 @@ import { site, links, principles } from '../data/site'
         <a class="btn" href={links.repo}>See on GitHub</a>
         <a class="btn" href="/drive">Try it: drive with your phone</a>
       </div>
-    </div>
-    <div class="art">
-      <figure class="shot">
-        <Image src={jointBoard} alt="3D render of a SixEyes joint board mounted on a NEMA 17 stepper motor (the motor is drawn transparent)." widths={[480, 720, 960]} sizes="(min-width: 900px) 520px, 90vw" format="webp" loading="eager" />
-        <figcaption><span class="partno">SK-J1 · joint board on NEMA17 · 40 mm</span> <span class="doodle">(one of four)</span></figcaption>
-      </figure>
     </div>
   </section>
 
@@ -112,12 +105,24 @@ import { site, links, principles } from '../data/site'
 </Base>
 
 <style>
-  .hero { display: grid; gap: 32px; padding-top: clamp(28px, 6vw, 72px); padding-bottom: clamp(36px, 7vw, 80px); align-items: center; }
-  @media (min-width: 900px) { .hero { grid-template-columns: 1fr 1fr; } }
+  /* Full-bleed hero: big photo behind, dark scrim, light text. The photo is public/hero.jpg: the board shot, upscaled and padded on the left so the text sits on the blurred part.
+     Without it the hero is plain ink. The hero is always dark, so it flips the colour variables locally. */
+  .hero {
+    --ink: #f4f1ea; --paper: #1a1a1a; --fill: #f4f1ea; --on-fill: #1a1a1a; --muted: color-mix(in srgb, #f4f1ea 70%, transparent);
+    --line: color-mix(in srgb, #f4f1ea 25%, transparent); --line-strong: color-mix(in srgb, #f4f1ea 70%, transparent);
+    position: relative; isolation: isolate; overflow: clip; background: #1a1a1a; color: #f4f1ea;
+    min-height: min(860px, calc(100svh - 68px)); display: flex; align-items: flex-end;
+    padding-block: clamp(40px, 8vw, 96px);
+  }
+  .hero-img { position: absolute; inset: 0; z-index: -1; background: url('/hero.jpg') 70% center / cover no-repeat; }
+  @media (min-width: 900px) { .hero-img { background-position: right center; } }
+  .hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(26 26 26 / 0.8) 0%, rgb(26 26 26 / 0.45) 50%, rgb(26 26 26 / 0.05) 100%), linear-gradient(0deg, rgb(26 26 26 / 0.75) 0%, transparent 45%); }
+  .hero .copy { width: 100%; }
+  .hero .copy > :not(.stickers):not(.btnrow) { max-width: 44rem; }
+  .hero .stickers { margin-top: 24px; }
   .noco-row { padding-bottom: 24px; }
   .wip { margin: 14px 0 0; }
   .hero h1 { margin-top: 10px; }
-  .art { padding: 12px; }
   .two { display: grid; gap: 36px; align-items: start; }
   @media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } }
   .wall { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 28px 0 8px; }
