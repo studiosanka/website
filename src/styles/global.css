@@ -11,8 +11,8 @@
 :root {
   --paper: #f4f1ea;
   --ink: #1a1a1a;
-  --accent: #f1d52a; /* yellow: small highlights and icons only */
-  --on-accent: #1a1a1a;
+  --accent: #2a8a65; /* green: small highlights and icons only */
+  --on-accent: #f4f1ea;
   --fill: var(--ink); /* big filled shapes are ink on paper; the accent is reserved for tiny highlights */
   --on-fill: var(--paper);
   --line: color-mix(in srgb, var(--ink) 16%, transparent);
@@ -199,7 +199,7 @@ p { margin: 0 0 1em; }
   cursor: pointer; vertical-align: -0.3em;
 }
 .tick:checked {
-  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 12.5 L9.5 18.5 L20.5 5' fill='none' stroke='%231a1a1a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 12.5 L9.5 18.5 L20.5 5' fill='none' stroke='%23f4f1ea' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat;
 }
 .prose ol.guide-steps > li > .tick { position: absolute; left: 0; top: 0.28em; opacity: 0; }
 .prose ol.guide-steps > li > .tick + * { }
