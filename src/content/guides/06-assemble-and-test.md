@@ -14,7 +14,7 @@ Read the safety rules in [Build the PCB](/build/solder) first. They apply here t
 
 | Front | Back |
 |:-:|:-:|
-| <img src="images/joint-board-top-iso.png" alt="Joint board front on a NEMA 17 motor" width="100%"> | <img src="images/joint-board-bottom-iso.png" alt="Joint board back on a NEMA 17 motor" width="100%"> |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/joint-board-top-iso.png" alt="Joint board front on a NEMA 17 motor" width="100%"> | <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/joint-board-bottom-iso.png" alt="Joint board back on a NEMA 17 motor" width="100%"> |
 
 *3D renders of the joint board on a NEMA 17 motor (the motor is drawn transparent). Left: the front. Right: the back, with the AS5600 encoder module and the two standoffs that carry the motor. The Super Mini and TMC2209 modules are not shown in their sockets.*
 

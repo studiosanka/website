@@ -10,7 +10,7 @@ source: "https://github.com/studiosanka/sixeyes/blob/main/docs/04-build-the-pcb.
 
 | Front | Back |
 |:-:|:-:|
-| <img src="images/joint-board-top-iso.png" alt="Joint board front on a NEMA 17 motor" width="100%"> | <img src="images/joint-board-bottom-iso.png" alt="Joint board back on a NEMA 17 motor" width="100%"> |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/joint-board-top-iso.png" alt="Joint board front on a NEMA 17 motor" width="100%"> | <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/joint-board-bottom-iso.png" alt="Joint board back on a NEMA 17 motor" width="100%"> |
 
 *3D renders of the joint board on a NEMA 17 motor (the motor is drawn transparent). Left: the front. Right: the back, with the AS5600 encoder module and the two standoffs that carry the motor. The Super Mini and TMC2209 modules are not shown in their sockets.*
 
@@ -40,7 +40,7 @@ source: "https://github.com/studiosanka/sixeyes/blob/main/docs/04-build-the-pcb.
 
 | | |
 |:-:|:-:|
-| <img src="images/assembly/bare-pcb-front-photo.jpg" alt="Bare PCB, front, photo" width="100%"><br>**Front** of a real bare board. | <img src="images/assembly/bare-pcb-back-photo.jpg" alt="Bare PCB, back, photo" width="100%"><br>**Back** of a real bare board. |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/bare-pcb-front-photo.jpg" alt="Bare PCB, front, photo" width="100%"><br>**Front** of a real bare board. | <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/bare-pcb-back-photo.jpg" alt="Bare PCB, back, photo" width="100%"><br>**Back** of a real bare board. |
 
 
 ## What you need
@@ -53,7 +53,7 @@ source: "https://github.com/studiosanka/sixeyes/blob/main/docs/04-build-the-pcb.
 
 | | |
 |:-:|:-:|
-| <img src="images/assembly/parts-in-esd-bags.jpg" alt="Components from LCSC in ESD bags" width="100%"><br>Parts as they arrive from LCSC, in ESD bags. Keep each part in its bag until you need it. | <img src="images/assembly/bare-pcb-on-clamp.jpg" alt="Bare PCB held in a clamp" width="100%"><br>A PCB holder or clamp keeps the board steady while you solder. |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/parts-in-esd-bags.jpg" alt="Components from LCSC in ESD bags" width="100%"><br>Parts as they arrive from LCSC, in ESD bags. Keep each part in its bag until you need it. | <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/bare-pcb-on-clamp.jpg" alt="Bare PCB held in a clamp" width="100%"><br>A PCB holder or clamp keeps the board steady while you solder. |
 
 
 ## Rules for every part
@@ -74,7 +74,7 @@ It is the only surface-mount part, and it needs space, so it goes **first**.
 
 | |
 |:-:|
-| <img src="images/assembly/s1-solder-inductor.jpg" alt="Soldering the inductor" width="100%"><br>Soldering the inductor (L1 / LBK1). |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s1-solder-inductor.jpg" alt="Soldering the inductor" width="100%"><br>Soldering the inductor (L1 / LBK1). |
 
 ## Step 2: the back side, small parts and the encoder's header pins
 
@@ -88,9 +88,9 @@ Turn the board over. Follow the **back silkscreen** exactly.
 
 | | |
 |:-:|:-:|
-| <img src="images/assembly/s2-encoder-module.jpg" alt="The AS5600 encoder module with its header pins" width="100%"><br>The AS5600 module comes with a strip of header pins, **not soldered**. | <img src="images/assembly/s2-cut-pins.jpg" alt="Cutting the 7-pin strip into a 3-pin and a 4-pin row" width="100%"><br>Cut the 7-pin strip into a **3-pin** row and a **4-pin** row. |
-| <img src="images/assembly/s2-tape-pins.jpg" alt="Taping the 3-pin and 4-pin rows in place" width="100%"><br>Tape the two rows in their slotted holes so they stay straight. | <img src="images/assembly/s2-flip-solder-1.jpg" alt="Flip the board and solder the header pins" width="100%"><br>Flip the board and solder the pins. |
-| <img src="images/assembly/s2-flip-solder-2.jpg" alt="Header pins soldered, seen from the front" width="100%"><br>Pins soldered. Check they are straight and square. |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s2-encoder-module.jpg" alt="The AS5600 encoder module with its header pins" width="100%"><br>The AS5600 module comes with a strip of header pins, **not soldered**. | <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s2-cut-pins.jpg" alt="Cutting the 7-pin strip into a 3-pin and a 4-pin row" width="100%"><br>Cut the 7-pin strip into a **3-pin** row and a **4-pin** row. |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s2-tape-pins.jpg" alt="Taping the 3-pin and 4-pin rows in place" width="100%"><br>Tape the two rows in their slotted holes so they stay straight. | <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s2-flip-solder-1.jpg" alt="Flip the board and solder the header pins" width="100%"><br>Flip the board and solder the pins. |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s2-flip-solder-2.jpg" alt="Header pins soldered, seen from the front" width="100%"><br>Pins soldered. Check they are straight and square. |
 
 ## Step 3: the front side, small to tall
 
@@ -105,23 +105,23 @@ Work in this order. Tick each group when it is done.
 
 | | |
 |:-:|:-:|
-| <img src="images/assembly/s3-place-passives.jpg" alt="Placing the small passives and diodes" width="100%"><br>Place the small passives and diodes. **Match each one to its label on the PCB.** | <img src="images/assembly/s3-diode-orientation.jpg" alt="Diode orientation matches the PCB label" width="100%"><br>**Diode stripe = stripe on the silkscreen.** |
-| <img src="images/assembly/s3-tape-passives.jpg" alt="Taping the passives from the front side" width="100%"><br>Tape the parts to the board from the front so they stay put. | <img src="images/assembly/s3-flip-solder.jpg" alt="Flip the board and solder the legs" width="100%"><br>Flip the board and solder the legs. |
-| <img src="images/assembly/s3-cut-excess.jpg" alt="Cutting the excess legs" width="100%"><br>Cut the excess legs with flush cutters. | <img src="images/assembly/s3-passives-done.jpg" alt="All small passives and diodes soldered" width="100%"><br>All small passives and diodes soldered. |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s3-place-passives.jpg" alt="Placing the small passives and diodes" width="100%"><br>Place the small passives and diodes. **Match each one to its label on the PCB.** | <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s3-diode-orientation.jpg" alt="Diode orientation matches the PCB label" width="100%"><br>**Diode stripe = stripe on the silkscreen.** |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s3-tape-passives.jpg" alt="Taping the passives from the front side" width="100%"><br>Tape the parts to the board from the front so they stay put. | <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s3-flip-solder.jpg" alt="Flip the board and solder the legs" width="100%"><br>Flip the board and solder the legs. |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s3-cut-excess.jpg" alt="Cutting the excess legs" width="100%"><br>Cut the excess legs with flush cutters. | <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s3-passives-done.jpg" alt="All small passives and diodes soldered" width="100%"><br>All small passives and diodes soldered. |
 2. **The larger parts: the buck converter, the LDO and the big diode.**
    - **UBK1 (XL4016E1, the buck converter)** and **ULD1 (LM2940, the 5 V regulator):** the **metal tab goes on the side marked on the silkscreen**. UBK1's tab is a live switching node: **never connect its heatsink to ground.**
    - **DBK1 (MBR1060, the big diode):** **the stripe on the part must match the stripe on the silkscreen.** Test first: the lead that **beeps to the metal tab** is the cathode, and it goes in the **square pad**.
 
 | |
 |:-:|
-| <img src="images/assembly/s4-larger-ics.jpg" alt="Larger parts soldered with the same tape and solder method" width="100%"><br>Same tape-and-solder method for the larger parts (UBK1, ULD1, DBK1). |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s4-larger-ics.jpg" alt="Larger parts soldered with the same tape and solder method" width="100%"><br>Same tape-and-solder method for the larger parts (UBK1, ULD1, DBK1). |
 
 3. **Electrolytic capacitors (COUT_LD1, CDR1, COUT1, CIN1):** the **stripe is the minus side**. Match it to the marked side on the silkscreen. A backwards capacitor can burst.
    - **CDR1 is the 100 µF 50 V capacitor.** It sits **beside the driver module**, not under it. Keep it upright and flat to the board so the module clears it.
 
 | |
 |:-:|
-| <img src="images/assembly/s5-electrolytics.jpg" alt="Soldering an electrolytic capacitor, following the orientation" width="100%"><br>Same method for the electrolytic capacitors. **Follow the stripe orientation.** |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s5-electrolytics.jpg" alt="Soldering an electrolytic capacitor, following the orientation" width="100%"><br>Same method for the electrolytic capacitors. **Follow the stripe orientation.** |
 
 4. **Headers and sockets:**
    - JMC1, JMC2 (the Super Mini) and JDR1, JDR2 (the driver module). **Tip:** plug the sockets onto the module first and solder them with the module in place, so they stay parallel.
@@ -129,8 +129,8 @@ Work in this order. Tick each group when it is done.
 
 | | |
 |:-:|:-:|
-| <img src="images/assembly/s6-cut-servo-header.jpg" alt="Cutting the servo header to 3 pins" width="100%"><br>Servo header (J1 to J3): cut to **3 pins**. | <img src="images/assembly/s6-cut-esp32-header.jpg" alt="Cutting the ESP32 socket header to 10 pins" width="100%"><br>ESP32 sockets (JMC1, JMC2): cut to **10 pins**. Cut at the gap, so you give up one pin of the strip. |
-| <img src="images/assembly/s6-cut-driver-header.jpg" alt="Cutting the driver socket header to 8 pins" width="100%"><br>Driver sockets (JDR1, JDR2): cut to **8 pins**. Cut at the gap, so you give up one pin of the strip. | <img src="images/assembly/s6-headers-cut.jpg" alt="The four socket headers cut to length" width="100%"><br>The four socket headers, cut and ready. |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s6-cut-servo-header.jpg" alt="Cutting the servo header to 3 pins" width="100%"><br>Servo header (J1 to J3): cut to **3 pins**. | <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s6-cut-esp32-header.jpg" alt="Cutting the ESP32 socket header to 10 pins" width="100%"><br>ESP32 sockets (JMC1, JMC2): cut to **10 pins**. Cut at the gap, so you give up one pin of the strip. |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s6-cut-driver-header.jpg" alt="Cutting the driver socket header to 8 pins" width="100%"><br>Driver sockets (JDR1, JDR2): cut to **8 pins**. Cut at the gap, so you give up one pin of the strip. | <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/s6-headers-cut.jpg" alt="The four socket headers cut to length" width="100%"><br>The four socket headers, cut and ready. |
 
 5. **Terminals:** the screw terminals JPW1, JPW2, JCN1, JCN2 with the wire openings facing the board edge. The JST motor connector JDR3 with its opening facing the edge. The silkscreen labels each terminal: ⊖ and ⊕ on JPW1/JPW2, H and L (also CANH, CANL) on JCN1/JCN2, +24V and GND at the board edge. Check them before wiring.
 6. **Last of all: the AS5600 encoder module (U1).** Turn the board over and solder the module onto the header pins you fitted in Step 2.
@@ -140,7 +140,7 @@ Work in this order. Tick each group when it is done.
 
 | |
 |:-:|
-| <img src="images/assembly/elbow-board-finished.jpg" alt="A finished Elbow board" width="100%"><br>A finished **Elbow** board: RCN1 (120 Ω) fitted, and only one input connector pair. |
+| <img src="https://raw.githubusercontent.com/studiosanka/sixeyes/main/docs/images/assembly/elbow-board-finished.jpg" alt="A finished Elbow board" width="100%"><br>A finished **Elbow** board: RCN1 (120 Ω) fitted, and only one input connector pair. |
 
 ## Step 4: double-check everything
 

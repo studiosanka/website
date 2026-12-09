@@ -62,7 +62,9 @@ function rewriteTarget(target) {
 
 function rewriteLinks(md) {
   // [text](target) and ![alt](target); targets with spaces or parentheses are not used in the docs.
-  return md.replace(/(!?\[[^\]]*\])\(([^)\s]+)\)/g, (_, label, target) => `${label}(${rewriteTarget(target)})`)
+  md = md.replace(/(!?\[[^\]]*\])\(([^)\s]+)\)/g, (_, label, target) => `${label}(${rewriteTarget(target)})`)
+  // HTML <img src="..."> (used in image tables)
+  return md.replace(/(<img[^>]*?\ssrc=)"([^"]+)"/g, (_, pre, target) => `${pre}"${rewriteTarget(target)}"`)
 }
 
 async function syncGuides() {
