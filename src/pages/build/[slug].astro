@@ -77,20 +77,24 @@ issue.searchParams.set('body', `I'm stuck on stage ${stage.n} (${stage.title}) o
 <style>
   article { padding-top: clamp(24px, 5vw, 56px); padding-bottom: 56px; }
   .head h1 { margin-top: 8px; }
-  .info { margin: 20px 0 36px; max-width: 44rem; }
+  .info { margin: 20px 0 36px; max-width: 62rem; }
   dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 0 0 14px; }
   dl .wide { grid-column: 1 / -1; }
   dt { color: var(--muted); }
   dd { margin: 2px 0 0; font-weight: 600; }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .stuck { max-width: 44rem; margin: 48px 0 28px; background: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
+  .stuck { max-width: 62rem; margin: 48px 0 28px; background: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
   .stuck h2 { font-size: 1.6rem; margin-bottom: 6px; }
-  .pager { display: flex; justify-content: space-between; gap: 12px; max-width: 44rem; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; max-width: 62rem; }
   @media print { .info dl { grid-template-columns: 1fr 1fr; } }
-  .pcbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 44rem; margin: 28px 0; }
+  .pcbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 62rem; margin: 28px 0; }
   .pcbs figure { margin: 0; padding: 10px; }
   .pcbs img { display: block; width: 100%; height: auto; border-radius: 6px; }
   .pcbs figcaption { margin-top: 8px; }
+  .guide { max-width: 62rem; }
+  :global(.prose.guide table) { display: table; }
+  :global(.prose.guide table img) { margin: 0 0 0.6em; width: 100%; height: auto; }
+  @media (max-width: 800px) { :global(.prose.guide table) { display: block; overflow-x: auto; } }
 </style>
 
 <script>
