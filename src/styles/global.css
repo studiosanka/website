@@ -204,6 +204,8 @@ p { margin: 0 0 1em; }
 .prose ol.guide-steps > li > .tick { position: absolute; left: 0; top: 0.28em; opacity: 0; }
 .prose ol.guide-steps > li > .tick + * { }
 .prose ol.guide-steps > li:has(> .tick:checked) { color: var(--muted); }
+.prose td.tick-cell { text-align: center; vertical-align: middle; }
+.prose td.tick-cell .tick { margin: 0; }
 .tick:disabled { cursor: not-allowed; opacity: 0.5; }
 
 /* Reduced motion: no animation, no transitions. Scroll scenes become static. */

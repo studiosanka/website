@@ -120,6 +120,16 @@ issue.searchParams.set('body', `I'm stuck on stage ${stage.n} (${stage.title}) o
         boxes.push(b)
       })
     })
+    // Done columns in tables are written as a plain "☐" in the guide; swap each for a live tick.
+    guide.querySelectorAll<HTMLTableCellElement>('td').forEach((td) => {
+      if (td.textContent?.trim() !== '☐') return
+      const b = document.createElement('input')
+      b.type = 'checkbox'
+      b.setAttribute('aria-label', 'Done')
+      td.replaceChildren(b)
+      td.classList.add('tick-cell')
+      boxes.push(b)
+    })
     boxes.forEach((b, i) => {
       b.disabled = false
       b.classList.add('tick')
