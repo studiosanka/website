@@ -1,33 +1,31 @@
 ---
-// Horizontal track of build stages. Stages live in src/data/sixeyes.ts.
+// Build stages as one ruled row. Stages live in src/data/sixeyes.ts.
 import { stages, youllNeed } from '../data/sixeyes'
-import Dots from './Dots.astro'
 ---
 <ol class="track">
   {stages.map((s) => (
     <li>
-      <a href={`/build/${s.slug}`}>
-        <span class="n">{s.n}</span>
+      <a href={`/sixeyes/build/${s.slug}`}>
+        <span class="n">{String(s.n).padStart(2, '0')}</span>
         <b>{s.verb}</b>
-        <span class="label meta">{s.time === 'TBC' ? 'time: tbc' : s.time}</span>
-        <Dots n={s.difficulty} />
-        <span class="label meta tools">{s.tools.slice(0, 2).join(' · ')}</span>
+        <span class="label meta">{s.tools.slice(0, 2).join(' · ')}</span>
+        <span class="go" aria-hidden="true">→</span>
       </a>
     </li>
   ))}
 </ol>
-<p class="need"><b>You'll need:</b> {youllNeed}</p>
+<p class="need"><span class="label">You'll need</span> {youllNeed}</p>
 
 <style>
-  .track { list-style: none; margin: 0; padding: 4px 0 18px; display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .track li { flex: 1 0 160px; scroll-snap-align: start; position: relative; }
-  /* Connector: from the right edge of this circle to the left edge of the next one, at the circle's centre height (4px padding + half of the 40px circle). */
-  .track li:not(:last-child)::after { content: ''; position: absolute; top: 24px; left: 50px; right: 8px; height: 0; border-top: 3px dashed var(--ink); transform: translateY(-1.5px); }
-  a { display: flex; flex-direction: column; gap: 6px; padding: 0 22px 0 0; text-decoration: none; }
-  .n { width: 40px; height: 40px; border-radius: 50%; background: var(--fill); color: var(--on-fill); border: 2px solid var(--ink); display: grid; place-items: center; font: 400 1.3rem var(--font-pixel); margin-bottom: 6px; box-shadow: 0 3px 0 var(--ink); }
-  a:hover .n { transform: translateY(1px); box-shadow: 0 2px 0 var(--ink); }
-  b { font: 400 1.7rem var(--font-pixel); }
-  .meta { color: var(--muted); }
-  .tools { max-width: 14ch; }
-  .need { margin-top: 10px; font-size: 1.15rem; }
+  .track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 1px solid var(--line-strong); }
+  .track li { border-bottom: 1px solid var(--line); }
+  a { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 22px 0; min-height: 170px; text-decoration: none; transition: background-color 160ms ease; }
+  @media (min-width: 900px) { .track li:not(:first-child) a { padding-left: 18px; border-left: 1px solid var(--line); } }
+  .n { font: 500 0.78rem var(--font-mono); letter-spacing: 0.06em; color: var(--muted); }
+  b { font: 600 clamp(1.6rem, 2.6vw, 2.2rem)/1.05 var(--font-display); letter-spacing: -0.035em; margin-top: 36px; }
+  .meta { color: var(--muted); max-width: 16ch; }
+  .go { position: absolute; top: 16px; right: 18px; font: 400 1.1rem var(--font-display); opacity: 0; transform: translateX(-6px); transition: opacity 160ms ease, transform 160ms ease; }
+  a:hover .go { opacity: 1; transform: none; }
+  .need { margin-top: 20px; color: var(--muted); }
+  .need .label { color: var(--ink); margin-right: 10px; }
 </style>

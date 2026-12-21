@@ -1,14 +1,15 @@
 ---
-import Base from '../layouts/Base.astro'
-import Brand from '../components/Brand.astro'
+import Base from '../../layouts/Base.astro'
+import Brand from '../../components/Brand.astro'
 import { Image } from 'astro:assets'
-import jointBoardBack from '../assets/renders/joint-board-back.png'
-import Stickers from '../components/Stickers.astro'
-import StatusBoard from '../components/StatusBoard.astro'
-import { sixeyes, specs, chain, audiences, comparison, teleop } from '../data/sixeyes'
-import { links } from '../data/site'
+import jointBoardBack from '../../assets/renders/joint-board-back.png'
+import Stickers from '../../components/Stickers.astro'
+import StatusBoard from '../../components/StatusBoard.astro'
+import Disclaimer from '../../components/Disclaimer.astro'
+import { sixeyes, specs, chain, audiences, comparison, teleop } from '../../data/sixeyes'
+import { links } from '../../data/site'
 ---
-<Base title="SixEyes" description="SixEyes: an open-source robot arm built from 3D-printed cycloidal gearboxes, NEMA17 steppers and a hand-solderable PCB.">
+<Base product="sixeyes" title="SixEyes" description="SixEyes: an open-source robot arm built from 3D-printed cycloidal gearboxes, NEMA17 steppers and a hand-solderable PCB.">
   <section class="wrap top">
     <div>
       <p class="partno">{sixeyes.partNo} · product page</p>
@@ -16,9 +17,9 @@ import { links } from '../data/site'
       <p class="lede">{sixeyes.headline} {sixeyes.summary}</p>
       <Stickers />
       <div class="btnrow">
-        <a class="btn btn--accent" href="/build">Build one</a>
-        <a class="btn" href="/downloads">Downloads</a>
-        <a class="btn" href="/drive">Drive it with your phone</a>
+        <a class="btn btn--accent" href="/sixeyes/build">Build one</a>
+        <a class="btn" href="/sixeyes/downloads">Downloads</a>
+        <a class="btn" href="/sixeyes/drive">Drive it with your phone</a>
       </div>
     </div>
     <div>
@@ -31,7 +32,7 @@ import { links } from '../data/site'
 
   <section class="section">
     <div class="wrap">
-      <p class="partno">Spec sheet</p>
+      <span class="q"><i>01</i>Spec sheet</span>
       <h2>The numbers.</h2>
       <table class="specs">
         <tbody>
@@ -48,7 +49,7 @@ import { links } from '../data/site'
 
   <section class="section">
     <div class="wrap">
-      <p class="partno">Joint system</p>
+      <span class="q"><i>02</i>Joint system</span>
       <h2>One board. Built four times.</h2>
       <p class="lede">Every joint uses the same Universal Joint PCB. Four of them sit in a chain on a two-wire CAN bus. The Base board talks to your computer over USB.</p>
       <ol class="chain" aria-label="Four joint boards chained on CAN">
@@ -73,7 +74,7 @@ import { links } from '../data/site'
 
   <section class="section">
     <div class="wrap">
-      <p class="partno">Who it's for</p>
+      <span class="q"><i>03</i>Who it's for</span>
       <h2>Clubs, CCAs, uni teams, makers.</h2>
       <div class="grid grid--3">
         {audiences.map((a) => (
@@ -95,7 +96,7 @@ import { links } from '../data/site'
   <section class="section">
     <div class="wrap two">
       <div>
-        <p class="partno">Status</p>
+        <span class="q"><i>04</i>Status</span>
         <h2>Where it's at.</h2>
         <StatusBoard />
       </div>
@@ -107,6 +108,7 @@ import { links } from '../data/site'
       </div>
     </div>
   </section>
+  <div class="wrap"><Disclaimer product="sixeyes" compact /></div>
 </Base>
 
 <style>

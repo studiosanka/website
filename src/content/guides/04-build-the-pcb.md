@@ -251,6 +251,6 @@ Do this before any power. Use the magnifying glass.
 
 ## Step 7: next
 
-[Flash the firmware](/build/flash) and check the boot message says **"TMC2209 on UART: ok"**, then [assemble and test](/build/assemble).
+[Flash the firmware](/sixeyes/build/flash) and check the boot message says **"TMC2209 on UART: ok"**, then [assemble and test](/sixeyes/build/assemble).
 
 **What is on the board:** the circuit and pin details are in the [PCB design reference](https://github.com/studiosanka/sixeyes/blob/main/docs/reference/v1.3_PCB_Design_Reference.md). The module schematics are in [TMC2209 module schematics](https://github.com/studiosanka/sixeyes/blob/main/docs/reference/tmc2209-module-schematics.md).

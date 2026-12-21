@@ -1,0 +1,52 @@
+---
+// The product hero: always dark, everything centred both ways, one headline in Tiny5 (the site's one signature
+// moment), one or two actions, a strip of numbers. With an image it sits darkened behind the text; without one it is plain ink.
+interface Stat { label: string; value: string; prefix?: string; suffix?: string }
+interface Cta { label: string; href: string; solid?: boolean }
+interface Props { title: string; image?: string; imageAlt?: string; ctas?: Cta[]; stats?: Stat[]; note?: string }
+const { title, image, imageAlt = '', ctas = [], stats = [], note } = Astro.props
+---
+<section class="hero">
+  {image && <img class="hero-img" src={image} alt={imageAlt} fetchpriority="high" />}
+  <div class="wrap stack">
+    <h1>{title}</h1>
+    {ctas.length > 0 && (
+      <div class="btnrow">
+        {ctas.map((c) => <a class={`btn ${c.solid === false ? '' : 'btn--light'}`} href={c.href}>{c.label}</a>)}
+      </div>
+    )}
+    {stats.length > 0 && (
+      <dl class="strip">
+        {stats.map((s) => (
+          <div><dt class="label">{s.label}</dt><dd>{s.prefix && <small>{s.prefix}</small>}{s.value}{s.suffix && <small>{s.suffix}</small>}</dd></div>
+        ))}
+      </dl>
+    )}
+    {note && <p class="note label">{note}</p>}
+  </div>
+</section>
+
+<style>
+  .hero {
+    --ink: #f2f0ea; --paper: #121212; --muted: color-mix(in srgb, #f2f0ea 72%, transparent);
+    --line: color-mix(in srgb, #f2f0ea 22%, transparent); --line-strong: color-mix(in srgb, #f2f0ea 55%, transparent);
+    position: relative; isolation: isolate; overflow: clip; background: #0d0d0d; color: #f2f0ea;
+    min-height: min(1000px, calc(100svh - var(--chrome, 56px))); display: grid; place-items: center; text-align: center;
+  }
+  .hero-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 60% 40%; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgb(10 10 10 / 0.72) 0%, rgb(10 10 10 / 0.86) 100%); }
+  .stack { display: flex; flex-direction: column; align-items: center; padding-block: clamp(48px, 9vh, 120px); }
+  h1 { font-family: 'Tiny5', var(--font-display); font-weight: 400; font-synthesis: none; letter-spacing: 0.01em; line-height: 1.08; font-size: clamp(2.1rem, 6.4vw, 5.6rem); max-width: 17ch; margin: 0; text-wrap: balance; }
+  .btnrow { justify-content: center; margin-top: clamp(28px, 5vh, 48px); }
+  .btn { border-color: rgb(242 240 234 / 0.7); color: #f2f0ea; }
+  .btn:hover { background: #f2f0ea; color: #121212; }
+  .btn--light { background: #f2f0ea; color: #121212; border-color: #f2f0ea; padding-inline: 34px; }
+  .btn--light:hover { background: transparent; color: #f2f0ea; }
+  .strip { display: flex; justify-content: center; flex-wrap: wrap; margin: clamp(48px, 9vh, 96px) 0 0; gap: 0; }
+  .strip > div { padding: 4px clamp(20px, 5vw, 64px); }
+  .strip > div + div { border-left: 1px solid var(--line); }
+  .strip dt { color: var(--muted); }
+  .strip dd { margin: 8px 0 0; font: 500 clamp(1.7rem, 4vw, 3rem)/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .strip small { font-size: 0.5em; letter-spacing: 0; color: var(--muted); }
+  .note { color: var(--muted); margin: 28px 0 0; max-width: 40rem; }
+</style>

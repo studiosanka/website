@@ -20,7 +20,7 @@ const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}`
 const BLOB = `https://github.com/${REPO}/blob/${BRANCH}`
 const TREE = `https://github.com/${REPO}/tree/${BRANCH}`
 
-// repo doc file -> build-guide slug. The slug is what shows up in /build/<slug>.
+// repo doc file -> build-guide slug. The slug is what shows up in /sixeyes/build/<slug>.
 // Keep in sync with `stages` in src/data/sixeyes.ts.
 const GUIDES = [
   { file: '01-overview.md', slug: 'overview' },
@@ -53,8 +53,8 @@ function rewriteTarget(target) {
   const suffix = hash ? `#${hash}` : ''
   const resolved = path.posix.normalize(path.posix.join('docs', pathPart))
   const guide = GUIDES.find((g) => resolved === `docs/${g.file}`)
-  if (guide) return `/build/${guide.slug}${suffix}`
-  if (resolved === 'docs/README.md') return `/build${suffix}`
+  if (guide) return `/sixeyes/build/${guide.slug}${suffix}`
+  if (resolved === 'docs/README.md') return `/sixeyes/build${suffix}`
   if (/\.(png|jpe?g|gif|svg|webp)$/i.test(resolved)) return `${RAW}/${resolved}`
   const isDir = resolved.endsWith('/') || !path.posix.extname(resolved)
   return `${isDir ? TREE : BLOB}/${resolved.replace(/\/$/, '')}${suffix}`

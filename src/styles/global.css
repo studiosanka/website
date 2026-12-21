@@ -1,64 +1,54 @@
-@font-face {
-  font-family: 'Etna';
-  src: url('/fonts/Etna-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
-
-/* Studio Sanka: "engineering drawing, drawn by a kid who loves it."
-   Paper + ink + ONE accent. Do not add a second colour. */
+/* Studio Sanka, refresh: the product is the design. Quiet paper, near-black ink, hairline rules,
+   one grotesk plus one mono, almost no radius, no shadows. One accent, used as a signal. */
 
 :root {
-  --paper: #f4f1ea;
-  --ink: #1a1a1a;
-  --accent: #2a8a65; /* green: small highlights and icons only */
-  --on-accent: #f4f1ea;
-  --fill: var(--ink); /* big filled shapes are ink on paper; the accent is reserved for tiny highlights */
+  --paper: #f2f0ea;
+  --ink: #121212;
+  --accent: #1d7a55; /* signal green: status dots and tiny marks only */
+  --on-accent: #f2f0ea;
+  --fill: var(--ink);
   --on-fill: var(--paper);
-  --line: color-mix(in srgb, var(--ink) 16%, transparent);
-  --line-strong: color-mix(in srgb, var(--ink) 70%, transparent);
-  --muted: color-mix(in srgb, var(--ink) 62%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 55%, transparent);
+  --muted: color-mix(in srgb, var(--ink) 60%, var(--paper));
+  --stage: color-mix(in srgb, var(--ink) 6%, var(--paper)); /* the "photo studio" grey behind product shots */
   --grid: color-mix(in srgb, var(--ink) 7%, transparent);
 
-  --font-display: 'Space Grotesk Variable', 'Arial Black', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Headings: Etna if its licensed file is in public/fonts/ (see the README there), else Montserrat (closest free match). */
-  --font-heading: 'Etna', 'Montserrat Variable', var(--font-display);
-  --font-pixel: 'Tiny5', 'Courier New', monospace; /* pixel accent: buttons, stickers, step numbers, small headings */
+  --font-heading: var(--font-display);
+  --font-pixel: var(--font-display); /* the pixel font is retired; old references fall back to the grotesk */
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
 
-  --gutter: 20px;
-  --maxw: 1120px;
-  --radius: 14px;
-  --shadow: 4px 4px 0 var(--ink);
+  --gutter: clamp(20px, 4vw, 40px);
+  --maxw: 1280px;
+  --radius: 2px;
+  --shadow: none;
   color-scheme: light;
 }
 
 /* Dark mode inverts paper and ink, keeps the accent. Follows the OS unless the toggle set data-theme. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #1a1a1a;
-    --ink: #f4f1ea;
+    --paper: #121212;
+    --ink: #f2f0ea;
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --paper: #1a1a1a;
-  --ink: #f4f1ea;
+  --paper: #121212;
+  --ink: #f2f0ea;
   color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { min-width: 320px; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+html { min-width: 320px; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font: 400 1.0625rem/1.6 var(--font-body);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
+  -webkit-font-smoothing: antialiased;
 }
 img, svg { max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
@@ -66,75 +56,85 @@ a:hover { text-decoration-color: var(--accent); }
 ::selection { background: var(--accent); color: var(--on-accent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-h1, h2 { font-family: var(--font-heading); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 0.5em; font-weight: 800; }
-h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
-h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
-h3 { font-size: 1.3rem; }
+h1, h2 { font-family: var(--font-heading); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 0.5em; font-weight: 600; }
+h1 { font-size: clamp(2.4rem, 7vw, 5.6rem); }
+h2 { font-size: clamp(1.9rem, 4.4vw, 3.4rem); }
+h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
 p { margin: 0 0 1em; }
 
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
-.section { padding: clamp(48px, 9vw, 104px) 0; border-top: 1px dashed var(--line-strong); }
+.section { padding: clamp(64px, 11vw, 144px) 0; }
 .section--tight { padding: clamp(32px, 6vw, 56px) 0; }
-.lede { font-size: 1.2rem; max-width: 40rem; }
+.lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; max-width: 38rem; color: var(--muted); }
 .muted { color: var(--muted); }
 
-/* Tiny uppercase mono labels, part numbers on everything. */
+/* Small mono labels. Part numbers and section indexes. Large enough to read, quiet enough to stay out of the way. */
 .label {
-  font: 500 0.72rem/1.3 var(--font-mono);
-  letter-spacing: 0.1em;
+  font: 500 0.75rem/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .partno, .q {
-  font: 500 0.72rem/1.3 var(--font-mono);
-  letter-spacing: 0.1em;
+  font: 500 0.78rem/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.q { display: block; margin-bottom: 10px; color: var(--ink); }
-.q::before { content: '? '; color: var(--accent); background: var(--ink); padding: 0 5px; margin-right: 4px; }
+.q { display: flex; gap: 14px; align-items: baseline; margin-bottom: clamp(20px, 3vw, 36px); padding-top: 14px; border-top: 1px solid var(--line-strong); color: var(--ink); }
+.q i { font-style: normal; color: var(--muted); min-width: 2.2em; }
 
-/* Buttons: press down 2px with a hard shadow, like a physical key. */
+/* Buttons: rectangular, flat. Fill inverts on hover. */
 .btn {
-  display: inline-block;
-  font: 700 1rem/1 var(--font-display);
-  padding: 14px 22px;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  background: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 0.95rem/1 var(--font-display);
+  letter-spacing: -0.005em;
+  padding: 15px 24px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
   color: var(--ink);
   text-decoration: none;
-  box-shadow: 0 4px 0 var(--ink);
-  transform: translateY(0);
   cursor: pointer;
-  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
-.btn:hover { text-decoration: none; }
-.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
-.btn--accent { background: var(--fill); color: var(--on-fill); border-color: var(--ink); box-shadow: 0 4px 0 var(--accent); }
-.btn--accent:active { box-shadow: 0 2px 0 #1a1a1a; }
-.btn--small { padding: 9px 14px; font-size: 0.9rem; }
-.btn[aria-disabled='true'] { opacity: 0.45; pointer-events: none; box-shadow: none; border-style: dashed; }
-.btnrow { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.btn:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+.btn--accent { background: var(--fill); color: var(--on-fill); }
+.btn--accent:hover { background: transparent; color: var(--ink); }
+.btn--small { padding: 9px 14px; font-size: 0.85rem; }
+.btn[aria-disabled='true'] { opacity: 0.4; pointer-events: none; border-style: dashed; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
-/* Spec stickers: rounded rectangles with a number and a unit, like labels on a gadget. */
-.stickers { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Spec cells (still used on /sixeyes): a number, a unit, hairlines, nothing else. */
+.stickers { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--line-strong); }
 .sticker {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
-  padding: 10px 16px 9px;
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  background: var(--paper);
-  min-width: 118px;
+  flex: 1 1 140px;
+  padding: 14px 20px 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
 }
-.sticker b { font: 700 1.9rem/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.sticker > span { font: 500 0.8rem/1.4 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
-.sticker:nth-child(odd) { transform: rotate(-1.5deg); }
-.sticker:nth-child(even) { transform: rotate(1.2deg); }
-.sticker--accent { background: var(--fill); color: var(--on-fill); border-color: var(--ink); }
+.sticker b { font: 500 clamp(1.8rem, 3vw, 2.6rem)/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.sticker > span { font: 500 0.75rem/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 8px; color: var(--muted); }
+.sticker--accent { background: none; color: inherit; }
 
-.card { border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); padding: 22px; }
-.grid { display: grid; gap: 18px; }
+/* Inner page head: kicker, a calm headline, a lede. Same on every page that is not a product overview. */
+.pagehead { padding-block: clamp(40px, 7vw, 88px) clamp(20px, 3vw, 36px); }
+.pagehead h1 { font-size: clamp(2.2rem, 5.4vw, 4.2rem); max-width: 20ch; text-wrap: balance; margin: 10px 0 0.4em; }
+
+/* Headings inside a card or a grid cell are not section headings: keep them at one size. */
+.card h2, .grid h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: -0.025em; }
+
+/* Notices: a hairline, a mono label, plain text. No box. */
+.note-rule { border-top: 1px solid var(--line-strong); padding-top: 14px; }
+.note-rule .label { color: var(--muted); }
+
+/* Cards lose the box: a hairline on top and breathing room is enough. */
+.card { border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; background: none; padding: 18px 0 0; }
+.grid { display: grid; gap: 32px 28px; }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .grid--2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 
@@ -160,17 +160,17 @@ p { margin: 0 0 1em; }
   font: 500 0.72rem/1.3 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  border: 2px dashed var(--ink);
-  border-radius: 8px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
   padding: 3px 8px;
   background: var(--paper);
 }
 
 /* Prose: build guides and long text. Phone-at-the-workbench readable. */
 .prose { max-width: 44rem; font-size: 1.125rem; line-height: 1.7; }
-.prose h2 { margin-top: 2.2em; padding-top: 0.6em; border-top: 2px solid var(--ink); font-size: 1.7rem; }
+.prose h2 { margin-top: 2.2em; padding-top: 0.6em; border-top: 1px solid var(--line-strong); font-size: 1.7rem; }
 .prose h3 { margin-top: 1.8em; }
-.prose img { border: 2px solid var(--ink); border-radius: 10px; background: #fff; display: block; margin: 1.2em 0 0.4em; }
+.prose img { border: 1px solid var(--line); border-radius: 2px; background: #fff; display: block; margin: 1.2em 0 0.4em; }
 .prose img + em { font-size: 0.9rem; color: var(--muted); display: block; margin-bottom: 1.4em; }
 .prose code { font: 500 0.88em var(--font-mono); background: color-mix(in srgb, var(--ink) 9%, transparent); padding: 1px 6px; border-radius: 5px; }
 .prose pre { background: var(--ink); color: var(--paper); padding: 16px; border-radius: 10px; overflow-x: auto; }
@@ -213,12 +213,10 @@ p { margin: 0 0 1em; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Page transition: a quick wipe in the accent colour (200 ms, stepped). Browsers without support just navigate. */
+/* Page transition: a plain, quick cross-fade. Browsers without support just navigate. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: none; }
-  ::view-transition-new(root) { animation: wipe 200ms steps(6) both; }
-  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
 }
 
 /* Print: the build guides print cleanly for the workbench. */
@@ -235,17 +233,7 @@ p { margin: 0 0 1em; }
 
 [hidden] { display: none !important; }
 
-/* Tiny5 pixel font: the Playdate-ish accent. Single weight, so no faux bold. */
-.btn, .sticker b, .q, h3, .n, .track b, .toast, .dl h2, .stub-note, .tick-count {
-  font-family: var(--font-pixel);
-  font-weight: 400;
-  font-synthesis: none;
-  letter-spacing: 0.02em;
-}
-.btn { font-size: 1.15rem; padding-block: 13px 11px; }
-.btn--small { font-size: 1rem; }
-.sticker b { font-size: 2.3rem; }
-h3 { font-size: 1.55rem; letter-spacing: 0; }
+.btn, .toast, .stub-note, .tick-count { font-synthesis: none; }
 .logo-h1 { margin: 6px 0 14px; line-height: 0; }
 
 /* Phones: let grid children shrink instead of stretching the page sideways. */
@@ -253,8 +241,41 @@ h3 { font-size: 1.55rem; letter-spacing: 0; }
 body { overflow-x: clip; }
 .hero, .two, .top, .stick { grid-template-columns: minmax(0, 1fr); }
 
-/* Framed render (home and SixEyes pages): ink border, offset shadow, faint grid. */
-.shot { margin: 0; border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; padding: clamp(12px, 3vw, 24px); }
+/* Product shot: sits on a flat studio grey. No frame, no shadow. */
+.shot { margin: 0; border: 0; border-radius: var(--radius); background: var(--stage); padding: clamp(16px, 3vw, 32px); }
 .shot img { display: block; width: 100%; max-height: 520px; object-fit: contain; height: auto; }
 .shot figcaption { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .shot .partno { margin: 0; }
+
+/* ---- Shared product-page building blocks (used by SixEyes, OpenESC and the studio home) ---- */
+.two { display: grid; gap: clamp(32px, 6vw, 80px); align-items: start; }
+@media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } }
+
+/* Product shot on a flat studio grey. */
+.stage { margin: 0; background: var(--stage); border-radius: var(--radius); padding: clamp(20px, 4vw, 48px) clamp(20px, 4vw, 48px) 18px; display: grid; gap: 18px; }
+.stage img, .stage svg { width: 100%; height: auto; max-height: 560px; object-fit: contain; display: block; }
+.stage figcaption { color: var(--muted); }
+
+/* Ruled spec list: label left, value right. */
+.specs { margin: 28px 0 0; border-top: 1px solid var(--line-strong); }
+.specs > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.specs dt { color: var(--muted); }
+.specs dd { margin: 0; font-size: 1rem; line-height: 1.4; }
+.specs small { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+
+/* Big numeral + ruled ledger. */
+.numeral { font: 500 clamp(5rem, 16vw, 12rem)/0.9 var(--font-display); letter-spacing: -0.06em; margin: 0 0 24px; font-variant-numeric: tabular-nums; }
+.numeral small { font-size: 0.3em; letter-spacing: -0.02em; color: var(--muted); margin-right: 0.08em; vertical-align: 0.9em; }
+.ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); font-size: 1rem; }
+.ledger li { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ledger b { font: 500 1rem var(--font-mono); white-space: nowrap; }
+.foot { color: var(--muted); margin: 16px 0 0; }
+
+/* Statement sentence and a dark band that changes the page's pace. */
+.statement { padding-bottom: clamp(24px, 4vw, 48px); }
+.big { font: 500 clamp(1.6rem, 3.6vw, 3rem)/1.18 var(--font-display); letter-spacing: -0.03em; max-width: 26ch; margin: 0 0 32px; text-wrap: balance; }
+.big .brand-mark { vertical-align: -0.04em; margin-right: 0.08em; }
+.aside { color: var(--muted); display: flex; gap: 24px; flex-wrap: wrap; }
+.aside a { color: var(--ink); }
+.dark { --ink: #f2f0ea; --paper: #121212; --muted: color-mix(in srgb, #f2f0ea 65%, transparent); --line: color-mix(in srgb, #f2f0ea 18%, transparent); --line-strong: color-mix(in srgb, #f2f0ea 50%, transparent); background: #121212; color: #f2f0ea; }
+.close h2 { font-size: clamp(2.4rem, 7vw, 5.6rem); }

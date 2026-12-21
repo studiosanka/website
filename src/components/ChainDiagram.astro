@@ -1,0 +1,40 @@
+---
+// Three OpenACTR boards on one bus. A power line runs along the top, two CAN wires run between the boards, and
+// small packets travel along the wires. Still readable without motion. See DiagramPause.astro for the shared look.
+import DiagramPause from './DiagramPause.astro'
+const { caption = 'Three boards on one bus · schematic, not a wiring diagram' } = Astro.props
+---
+<figure class="stage anim">
+  <svg class="diagram" viewBox="0 0 640 250" role="img" aria-label="Three OpenACTR boards in a row. A 12 to 24 volt power line and a two-wire CAN bus run through all three. The two boards at the ends carry a 120 ohm termination resistor. Each board drives one stepper and can also drive servos.">
+    <line class="rail flow" x1="20" y1="34" x2="620" y2="34" />
+    <text x="20" y="22" class="t dim">12–24 V</text>
+    {[115, 320, 525].map((x) => <line class="rail flow" x1={x} y1="34" x2={x} y2="78" />)}
+
+    {[40, 245, 450].map((x) => <rect class="box" x={x} y="78" width="150" height="76" />)}
+    <text x="115" y="112" class="t" text-anchor="middle">BOARD 1</text>
+    <text x="320" y="112" class="t" text-anchor="middle">BOARD 2</text>
+    <text x="525" y="112" class="t" text-anchor="middle">BOARD 3</text>
+    <text x="115" y="132" class="t dim" text-anchor="middle">120 Ω · END</text>
+    <text x="525" y="132" class="t dim" text-anchor="middle">120 Ω · END</text>
+
+    <!-- CAN wires -->
+    <line x1="190" y1="106" x2="245" y2="106" /><line x1="190" y1="124" x2="245" y2="124" />
+    <line x1="395" y1="106" x2="450" y2="106" /><line x1="395" y1="124" x2="450" y2="124" />
+    <text x="217" y="98" class="t dim" text-anchor="middle">CAN</text><text x="422" y="98" class="t dim" text-anchor="middle">CAN</text>
+    <rect class="pkt" x="188" y="103" width="7" height="7" style="--delay:0s" />
+    <rect class="pkt" x="393" y="103" width="7" height="7" style="--delay:0.8s" />
+    <rect class="pkt" x="188" y="121" width="7" height="7" style="--delay:1.6s" />
+
+    <!-- one stepper per board -->
+    {[115, 320, 525].map((x) => (
+      <g>
+        <line x1={x} y1="154" x2={x} y2="186" />
+        <rect class="box" x={x - 42} y="186" width="84" height="30" />
+        <text x={x} y="205" class="t" text-anchor="middle">STEPPER</text>
+        <text x={x} y="172" class="t dim" text-anchor="middle">+ SERVOS</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption class="label">{caption}</figcaption>
+  <DiagramPause />
+</figure>

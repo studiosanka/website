@@ -1,0 +1,41 @@
+---
+// Catalogue rows: part number, name, one line, honest status. Reads src/data/products.ts.
+import { products } from '../data/products'
+const { exclude = [], index = '06', heading = 'More from the studio.' } = Astro.props
+const list = products.filter((p) => !exclude.includes(p.slug))
+---
+{list.length > 0 && (
+  <section class="section" id="products">
+    <div class="wrap">
+      <span class="q"><i>{index}</i>Products</span>
+      <h2>{heading}</h2>
+      <ul class="rows">
+        {list.map((p) => (
+          <li>
+            <a href={p.href}>
+              <span class="pn label">{p.partNo}</span>
+              <span class="nm">{p.name}</span>
+              <span class="ln">{p.line}</span>
+              <span class="st label">{p.status}</span>
+              <span class="go" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .rows { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  li { border-bottom: 1px solid var(--line); }
+  a { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; gap: 6px 24px; align-items: baseline; padding: 26px 0; text-decoration: none; transition: padding-left 160ms ease; }
+  a:hover { padding-left: 10px; }
+  .pn { color: var(--muted); }
+  .nm { font: 600 clamp(1.8rem, 4vw, 3rem)/1.05 var(--font-display); letter-spacing: -0.035em; }
+  .ln { grid-column: 2; color: var(--muted); max-width: 36rem; }
+  .st { grid-column: 3; grid-row: 1; justify-self: end; border: 1px solid var(--line-strong); padding: 3px 8px; border-radius: 2px; }
+  .go { grid-column: 3; grid-row: 2; justify-self: end; font-size: 1.4rem; opacity: 0.5; transition: opacity 160ms ease, transform 160ms ease; }
+  a:hover .go { opacity: 1; transform: translateX(4px); }
+  @media (max-width: 640px) { a { grid-template-columns: 1fr auto; } .pn { grid-column: 1; } .nm, .ln { grid-column: 1 / -1; } .st { grid-column: 2; grid-row: 1; } .go { display: none; } }
+</style>

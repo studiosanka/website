@@ -1,0 +1,87 @@
+---
+// Build-at-your-own-risk notice for all three products. One wording per product, used on every product's overview and build pages.
+// Wording lives here only. It has NOT been reviewed by a lawyer: have it checked before any kit is sold or shipped.
+const { compact = false, product = 'openactr' } = Astro.props
+
+const common = {
+  soldering: { h: 'Soldering is dangerous.', t: 'A hot iron, hot solder and fumes cause burns and eye injuries. Wear safety glasses and work with ventilation.' },
+  safety: { h: 'Not for safety-critical use.', t: 'Do not use it in medical, vehicle, aircraft or life-safety systems, or anywhere a failure could hurt someone.' },
+  check: { h: 'You check it.', t: 'The pages are written to help, but they can be wrong or out of date. Read the design files, measure before you power on, and check any figure that matters to you. Parts bought from third parties (including modules and clones) can differ from what is described.' },
+}
+const stop = { h: 'Supply power carefully.', t: 'The board runs from 12–24 V and has <b>no reverse-polarity protection</b>. Wiring the supply backwards can destroy it, and a fault can start a fire. Fuse the supply, check the polarity twice, and never leave a powered build unattended.' }
+const content = {
+  openactr: {
+    name: 'OpenACTR',
+    lead: 'OpenACTR is open-source hardware, shared as is, with no warranty of any kind.',
+    items: [
+      stop,
+      { h: 'Moving machines can hurt.', t: 'Motors and servos can pinch, crush and throw things. Keep hands and faces clear. The BOOT button is a software stop only: put a real power switch or plug within reach.' },
+      common.soldering, common.safety, common.check,
+    ],
+    licence: 'The hardware designs are licensed under CERN-OHL-S-2.0 and the firmware under Apache 2.0, both of which carry their own disclaimers of warranty and liability.',
+  },
+  sixeyes: {
+    name: 'SixEyes',
+    lead: 'SixEyes is an open-source robot arm, shared as is, with no warranty of any kind.',
+    items: [
+      { h: 'The arm can hurt you.', t: 'Stepper motors are strong. The arm can pinch fingers, swing into people and things, and drop when the power is cut or a motor is disabled. Keep clear while it is powered, test with nothing fragile nearby, and put a real power switch or plug within reach. A software stop is not an emergency stop.' },
+      { h: 'Supply power carefully.', t: 'The joint boards run from up to 24 V and have <b>no reverse-polarity protection</b>. Wiring the supply backwards can destroy them, and a fault can start a fire. Fuse the supply, check the polarity twice, and never leave a powered arm unattended.' },
+      { h: '3D printing and tools.', t: 'A hotend, a heated bed and cutting tools burn and cut. Follow your printer maker\'s safety guidance. Print in a ventilated space.' },
+      common.soldering, common.safety, common.check,
+    ],
+    licence: 'The hardware designs are licensed under CERN-OHL-S-2.0, the firmware and software under Apache 2.0 and the documentation under CC-BY-4.0, each of which carries its own disclaimer of warranty and liability.',
+  },
+  studio: {
+    name: 'Studio Sanka',
+    lead: 'Everything Studio Sanka shares, including SixEyes, OpenACTR and OpenESC, is open-source and shared as is, with no warranty of any kind.',
+    items: [
+      { h: 'Power carefully.', t: 'Several of our boards run from 12–24 V or from LiPo batteries and have <b>no reverse-polarity protection</b>. Wiring errors can destroy a board and a fault can start a fire. Fuse the supply, check polarity twice and never leave a powered build unattended.' },
+      { h: 'Moving machines can hurt.', t: 'Motors, servos and robot arms pinch, crush and throw things. Keep hands and faces clear, and put a real power switch or plug within reach. A software stop is not an emergency stop.' },
+      common.soldering, common.safety, common.check,
+    ],
+    licence: 'Each project\'s hardware, firmware and documentation carry open licences (for example CERN-OHL-S-2.0, Apache 2.0 and CC-BY-4.0), each of which has its own disclaimer of warranty and liability.',
+  },
+  schools: {
+    name: 'Studio Sanka',
+    lead: 'Everything Studio Sanka shares is open-source and shared as is, with no warranty of any kind. Teachers and coaches use it at their own risk.',
+    items: [
+      { h: 'Supervise students.', t: 'Soldering irons, 3D printers, 12–24 V supplies and moving motors can burn, cut and pinch. Students should be supervised by a responsible adult at all times, wear safety glasses when soldering, and follow your school\'s own safety rules. Those rules come before anything on this site.' },
+      { h: 'Power carefully.', t: 'The boards have <b>no reverse-polarity protection</b>. Wiring the supply backwards can destroy a board and a fault can start a fire. Fuse the supply and check the polarity twice before power-up.' },
+      { h: 'Moving machines can hurt.', t: 'Keep hands and faces clear of motors, servos and arms, and put a real power switch or plug within reach. A software stop is not an emergency stop.' },
+      common.safety, common.check,
+    ],
+    licence: 'Each project\'s hardware, firmware and documentation carry open licences, each of which has its own disclaimer of warranty and liability.',
+  },
+  openesc: {
+    name: 'OpenESC',
+    lead: 'OpenESC is an open-source speed controller design, shared as is, with no warranty of any kind. It has not been built or tested yet.',
+    items: [
+      { h: 'LiPo batteries can burn.', t: 'This design is meant for 3S–6S LiPo packs and tens of amps. A short circuit, a wiring mistake or a failed part can cause fire or an explosion. Use fusing or a smoke stopper for first power-up, never charge or test unattended, and follow your battery maker\'s safety guidance.' },
+      { h: 'Spinning parts can hurt.', t: 'Motors, propellers and wheels cause serious injury. Test with nothing attached to the shaft, restrain the motor, and keep everyone clear. A new, untested controller can start or run away without warning.' },
+      { h: 'Nothing here is proven.', t: 'The design is a set of targets. The hardware and firmware have not been built, tested or reviewed. Expect mistakes, and verify every circuit yourself before you power it.' },
+      common.soldering, common.safety, common.check,
+    ],
+    licence: 'The designs will carry open licences, each of which comes with its own disclaimer of warranty and liability.',
+  },
+}[product]
+---
+<aside class:list={['disclaimer', { compact }]} aria-labelledby="disc-h">
+  <p id="disc-h" class="label">Build at your own risk</p>
+  <p class="lead"><b>{content.lead}</b> You build, wire, power and use it at your own risk. Studio Sanka and its contributors are not responsible for damage, injury or loss that comes from building or using it.</p>
+  {!compact && (
+    <ul>
+      {content.items.map((i) => <li><b>{i.h}</b> <Fragment set:html={i.t} /></li>)}
+    </ul>
+    <p class="legal">To the fullest extent the law allows, Studio Sanka and its contributors disclaim all warranties, express or implied, including fitness for a particular purpose, and accept no liability for any direct or indirect loss from building or using these designs, any kit or part we supply, or this documentation. {content.licence} By building one you accept this.</p>
+  )}
+</aside>
+
+<style>
+  .disclaimer { margin: clamp(24px, 4vw, 40px) 0; padding: 18px 0 20px; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--line-strong); max-width: 52rem; }
+  .disclaimer .label { margin: 0 0 8px; color: var(--ink); font-weight: 700; }
+  .disclaimer .lead { margin: 0; font-size: 1.1rem; line-height: 1.5; }
+  .disclaimer ul { margin: 14px 0 0; padding-left: 1.2em; display: grid; gap: 8px; line-height: 1.5; }
+  .disclaimer .legal { margin: 14px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .disclaimer.compact { padding: 12px 0 14px; }
+  .disclaimer.compact .lead { font-size: 1rem; }
+</style>

@@ -1,0 +1,24 @@
+---
+// A phone reaching each board on its own over Bluetooth LE. The board being addressed highlights in turn and a ring
+// pulses from it. Still readable without motion. See DiagramPause.astro for the shared look.
+import DiagramPause from './DiagramPause.astro'
+const boards = [{ y: 20, d: '0s' }, { y: 100, d: '2s' }, { y: 180, d: '4s' }]
+---
+<figure class="stage anim">
+  <svg class="diagram" viewBox="0 0 640 260" role="img" aria-label="A phone on the left with a Bluetooth link to each of three boards on the right. Each board is reached on its own, one at a time.">
+    <rect class="box" x="30" y="60" width="80" height="140" rx="6" />
+    <text x="70" y="136" class="t" text-anchor="middle">PHONE</text>
+    <text x="70" y="152" class="t dim" text-anchor="middle">BLE</text>
+    {boards.map((b, i) => (
+      <g>
+        <line x1="110" y1="130" x2="410" y2={b.y + 30} stroke-dasharray="2 6" />
+        <circle class="ring" cx="410" cy={b.y + 30} r="18" style={`--delay:${b.d}`} />
+        <rect class="pick box" x="410" y={b.y} width="190" height="60" style={`--delay:${b.d}`} />
+        <text x="505" y={b.y + 27} class="t" text-anchor="middle">BOARD {i + 1}</text>
+        <text x="505" y={b.y + 44} class="t dim" text-anchor="middle">own Bluetooth radio</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption class="label">Each board is reached on its own · schematic</figcaption>
+  <DiagramPause />
+</figure>

@@ -4,6 +4,7 @@ import NotACompany from '../components/NotACompany.astro'
 import Brand from '../components/Brand.astro'
 import PrincipleArt from '../components/PrincipleArt.astro'
 import Notices from '../components/Notices.astro'
+import Disclaimer from '../components/Disclaimer.astro'
 import { site, links, principles } from '../data/site'
 ---
 <Base title="About" description="Who Studio Sanka is, what we believe, and who built what.">
@@ -23,7 +24,33 @@ import { site, links, principles } from '../data/site'
 
   <section class="section">
     <div class="wrap">
-      <p class="partno">The workshop</p>
+      <span class="q"><i>01</i>What we believe</span>
+      <h2>Three rules.</h2>
+      <div class="grid grid--3">
+        {principles.map((p) => (
+          <article class="card"><p class="partno">Principle {p.n}</p><PrincipleArt name={p.doodle} /><h3>{p.title}</h3><p>{p.body}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>02</i>The fine print</span>
+      <Notices />
+      <Disclaimer product="studio" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>03</i>SUTD</span>
+      <h2>{site.madeAt}.</h2>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>04</i>The workshop</span>
       <h2>Where it gets made.</h2>
       <p class="lede imbs">
         This is the {links.imbs ? <a href={links.imbs}><b>Innovation Maker Breaker Space (IMBS)</b></a> : <b>Innovation Maker Breaker Space (IMBS)</b>} at the <a href={links.sutd}><b>SUTD</b></a> Hostel: racks of 3D printers, a laser cutter area and a lot of filament. The SixEyes parts are printed and built here.
@@ -35,26 +62,6 @@ import { site, links, principles } from '../data/site'
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <h2>What we believe</h2>
-      <div class="grid grid--3">
-        {principles.map((p) => (
-          <article class="card"><p class="partno">Principle {p.n}</p><PrincipleArt name={p.doodle} /><h3>{p.title}</h3><p>{p.body}</p></article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap"><Notices /></div>
-    <div class="wrap">
-      <div>
-        <p class="partno">SUTD</p>
-        <h2>{site.madeAt}.</h2>
-      </div>
-    </div>
-  </section>
 </Base>
 
 <style>

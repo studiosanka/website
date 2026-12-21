@@ -3,7 +3,7 @@
 // flip correctly in dark mode. Source PNGs are black-on-white originals, cropped and made transparent.
 interface Props {
   name: 'sanka' | 'sixeyes'
-  height?: number
+  height?: number | string
   label?: string
 }
 const marks = {
@@ -12,7 +12,8 @@ const marks = {
 }
 const { name, height = 28, label } = Astro.props
 const m = marks[name]
-const style = `height:${height}px;aspect-ratio:${m.ratio};-webkit-mask:url(${m.src}) center/contain no-repeat;mask:url(${m.src}) center/contain no-repeat;`
+const h = typeof height === 'number' ? `${height}px` : height
+const style = `height:${h};aspect-ratio:${m.ratio};-webkit-mask:url(${m.src}) center/contain no-repeat;mask:url(${m.src}) center/contain no-repeat;`
 ---
 <span class="brand-mark" role="img" aria-label={label ?? m.alt} style={style}></span>
 

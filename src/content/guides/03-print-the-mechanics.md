@@ -19,4 +19,4 @@ how much torque each joint needs, and the [power budget](https://github.com/stud
 The bearing, insert and screw lists written for this guide will also fix the last unpriced lines of the
 [cost budget](https://github.com/studiosanka/sixeyes/blob/main/docs/reference/BUDGET.md).
 
-Next: [Build the PCB](/build/solder).
+Next: [Build the PCB](/sixeyes/build/solder).

@@ -1,0 +1,32 @@
+---
+// Thin bar under the main nav, on product pages only: which product you are in, and its sections.
+import { products } from '../data/products'
+const { product } = Astro.props
+const p = products.find((x) => x.slug === product)
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const on = (href: string) => (href === p?.href ? path === href : path === href || path.startsWith(href + '/'))
+---
+{p && (
+  <div class="subnav">
+    <div class="wrap bar">
+      <a class="who" href={p.href}><span class="label">{p.partNo}</span><b>{p.name}</b></a>
+      <nav aria-label={`${p.name} sections`}>
+        <ul>
+          {p.tabs.map((t) => <li><a href={t.href} aria-current={on(t.href) ? 'page' : undefined}>{t.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </div>
+)}
+
+<style>
+  .subnav { border-bottom: 1px solid var(--line); height: 45px; background: var(--paper); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 44px; }
+  .who { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+  .who .label { color: var(--muted); }
+  .who b { font: 600 0.95rem var(--font-display); letter-spacing: -0.01em; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(14px, 3vw, 28px); overflow-x: auto; }
+  nav a { position: relative; display: block; padding: 6px 0; text-decoration: none; font: 500 0.85rem var(--font-display); color: var(--muted); white-space: nowrap; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--ink); }
+  nav a[aria-current='page']::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink); }
+</style>

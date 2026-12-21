@@ -1,6 +1,8 @@
 ---
-// Scroll-driven exploded view. A script sets --p (0 = assembled, 1 = exploded) from scroll position.
-// Without JS or with reduced motion it stays at 1: a static exploded diagram. Parts live in src/data/sixeyes.ts.
+// Scroll-driven exploded view, full width. The parts start bunched in the middle and fly apart along a
+// diagonal axis, bottom-left to top-right. Each part has its own delay, duration, easing and spin, so the
+// motion is not uniform. The script sets positions from scroll; without JS the CSS shows the exploded state.
+// Parts live in src/data/sixeyes.ts.
 import { getImage } from 'astro:assets'
 import { parts } from '../data/sixeyes'
 import gearboxSrc from '../assets/parts/cycloidal-gearbox.png'
@@ -11,89 +13,160 @@ import driverSrc from '../assets/parts/tmc2209.png'
 import encoderSrc from '../assets/parts/as5600.png'
 import servoSrc from '../assets/parts/mg996r-servo.png'
 
-// One picture per part, keyed by the `glyph` field in src/data/sixeyes.ts. The motor, board and encoder are renders made from the
-// SixEyes repo's models; the gearbox, ESP32 and driver are the photos and image added to src/assets/parts/.
-// Each is centred on the axis (x = 240). Size is the picture's height in viewBox units; the width follows its shape.
-const shot = async (src: ImageMetadata) => ({ url: (await getImage({ src, width: Math.min(360, src.width), format: 'webp' })).src, ratio: src.width / src.height })
+const shot = async (src: ImageMetadata) => ({ url: (await getImage({ src, width: Math.min(640, src.width), format: 'webp' })).src, ratio: src.width / src.height })
 const art: Record<string, { url: string; ratio: number }> = {
   gearbox: await shot(gearboxSrc), motor: await shot(nemaSrc), pcb: await shot(pcbSrc),
   esp: await shot(espSrc), driver: await shot(driverSrc), encoder: await shot(encoderSrc), servo: await shot(servoSrc),
 }
-const H: Record<string, number> = { gearbox: 108, motor: 84, servo: 62, pcb: 100, esp: 90, driver: 84, encoder: 76 }
-
-// A part can be shown as several pictures side by side (the motors row: a NEMA17 stepper and an MG996R servo).
+// Picture height, in stage units (--u). Bigger than before: the parts are the point of this section.
+// The layout below was solved numerically so that no part, label, headline or caption overlaps at 1024x768 up to 2000 px wide.
+// If you change a size or a position, re-check that. Sizes are the solver's, times 0.9 for margin.
+const H: Record<string, number> = { gearbox: 16.2, motor: 12.6, servo: 9, pcb: 14.4, esp: 10.8, driver: 10.8, encoder: 9.9 }
 const groups: Record<string, string[]> = { motor: ['motor', 'servo'] }
-const GAP = 10
-function layout(glyph: string) {
-  const keys = groups[glyph] ?? [glyph]
-  const widths = keys.map((k) => H[k] * art[k].ratio)
-  const total = widths.reduce((a, b) => a + b, 0) + GAP * (keys.length - 1)
-  let x = 240 - total / 2
-  const items = keys.map((k, n) => { const it = { key: k, x, w: widths[n] }; x += widths[n] + GAP; return it })
-  return { items, shift: Math.max(0, 240 + total / 2 - 296) } // shift: how far the callout moves right to clear a wide row
-}
 
-// y of each part when assembled vs exploded, in viewBox units. Delta = exploded - assembled.
-const assembled = (i: number) => 150 + i * 42
-const exploded = (i: number) => 60 + i * 100
+// Where each part sits on the axis (t: 0 = bottom-left, 1 = top-right) and a sideways nudge (zig, in % of stage height).
+// mt / mz are the same for phones, which use a taller, narrower axis. Timing: d = delay, sp = how much of the scroll
+// the part takes, ease = its curve, rot = its starting spin (deg). Every part differs on purpose.
+const plan = [
+  { t: 0.013, zig: -9.7, mt: 0.042, mz: 5.6, d: 0.0, sp: 0.62, ease: 'out', rot: -16 },
+  { t: 0.239, zig: -6.1, mt: 0.238, mz: -0.2, d: 0.1, sp: 0.5, ease: 'back', rot: 11 },
+  { t: 0.434, zig: 5.5, mt: 0.4, mz: -5.5, d: 0.2, sp: 0.55, ease: 'inout', rot: -9 },
+  { t: 0.595, zig: 0.9, mt: 0.6, mz: 0.7, d: 0.05, sp: 0.72, ease: 'out', rot: 14 },
+  { t: 0.808, zig: -3.3, mt: 0.802, mz: 0.5, d: 0.25, sp: 0.5, ease: 'back', rot: -12 },
+  { t: 0.966, zig: 9.4, mt: 0.958, mz: -2.8, d: 0.12, sp: 0.62, ease: 'inout', rot: 8 },
+]
+// Desktop axis, used as the no-JS fallback (the script holds both axes and picks one by screen width).
+const ax = { sx: 9.2, sy: 82.9, ex: 91.8, ey: 20.4 }
+const pos = (t: number, zig: number) => ({ x: ax.sx + (ax.ex - ax.sx) * t, y: ax.sy + (ax.ey - ax.sy) * t + zig })
 ---
 <div class="explode" id="exploded">
   <div class="stick">
-    <div class="copy">
-      <span class="q">What's inside?</span>
-      <h2>Six kinds of part. All ordinary.</h2>
-      <p class="lede">Scroll, and the arm comes apart. Each joint is the same stack, built four times. The elbow board also drives three servos.</p>
-      <p class="closer"><b>Every part here is off the shelf or 3D-printed.</b></p>
-    </div>
-    <svg viewBox="0 0 640 640" role="img" aria-label="Exploded view of the SixEyes parts: gearbox, motors (NEMA17 stepper and MG996R servo), joint board, ESP32 module, driver module and encoder.">
-      <line class="axis" x1="240" y1="20" x2="240" y2="630" />
-      {parts.map((p, i) => (
-        <g class="part" style={`--d:${exploded(i) - assembled(i)}px; transform: translateY(calc(${assembled(i)}px + var(--p, 1) * ${exploded(i) - assembled(i)}px))`}>
-          {layout(p.glyph).items.map((it) => (
-            <image href={art[it.key].url} x={it.x} y={-H[it.key] / 2} width={it.w} height={H[it.key]} preserveAspectRatio="xMidYMid meet" />
-          ))}
-          <!-- callout: leader line + mono label, drawn in near the end of the scroll -->
-          <g class="callout" transform={`translate(${layout(p.glyph).shift} 0)`}>
-            <polyline points="300,0 340,0 352,-12" class="lead" />
-            <text x="360" y="-12" class="t1">{p.id} · {p.label}</text>
-            <text x="360" y="6" class="t2">{p.spec}</text>
-          </g>
-        </g>
-      ))}
+    <svg class="axis" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1={ax.sx} y1={ax.sy} x2={ax.ex} y2={ax.ey} />
     </svg>
+
+    <div class="wrap overlay">
+      <div class="copy">
+        <span class="q"><i>01</i>Inside</span>
+        <h2>Six kinds of part.<br />All ordinary.</h2>
+        <p class="lede">Scroll, and the arm comes apart. Each joint is the same stack, built four times. The elbow board also drives three servos.</p>
+      </div>
+      <p class="closer label">Every part is off the shelf or 3D-printed</p>
+    </div>
+
+    <div class="parts" role="img" aria-label="Exploded view of the SixEyes parts: gearbox, motors (NEMA17 stepper and MG996R servo), joint board, ESP32 module, driver module and encoder.">
+      {parts.map((p, i) => {
+        const pl = plan[i]
+        const ex = pos(pl.t, pl.zig)
+        const keys = groups[p.glyph] ?? [p.glyph]
+        return (
+          <div class="part" data-i={i} data-t={pl.t} data-zig={pl.zig} data-mt={pl.mt} data-mz={pl.mz} data-d={pl.d} data-sp={pl.sp} data-ease={pl.ease} data-rot={pl.rot}
+            style={`--x:${ex.x}%;--y:${ex.y}%;--s:1;--r:0deg;--co:1;z-index:${i + 2}`}>
+            <div class="pics">
+              {keys.map((k) => <img src={art[k].url} alt="" style={`height:calc(var(--u) * var(--k, 1) * ${H[k]});aspect-ratio:${art[k].ratio}`} loading="eager" decoding="async" />)}
+            </div>
+            <div class="callout">
+              <b>{p.id}</b><span class="nm"> · {p.label}</span>
+              <span class="sp">{p.spec}</span>
+            </div>
+          </div>
+        )
+      })}
+    </div>
   </div>
 </div>
 
 <style>
-  .explode { --p: 1; position: relative; height: 280vh; }
-  .stick { position: sticky; top: 68px; min-height: calc(100vh - 68px); display: grid; gap: 12px; align-items: center; grid-template-columns: 1fr; padding: 16px 0; }
-  @media (min-width: 900px) { .stick { grid-template-columns: 5fr 7fr; gap: 40px; } }
-  svg { width: 100%; max-height: calc(100vh - 140px); }
-  .axis { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 7; }
-  .lead { fill: none; stroke: var(--ink); stroke-width: 1.5; }
-  .callout { opacity: clamp(0, calc((var(--p, 1) - 0.55) * 4), 1); }
-  .t1 { font: 500 13px var(--font-mono); letter-spacing: 0.08em; fill: var(--ink); text-transform: uppercase; }
-  .t2 { font: 500 11px var(--font-mono); letter-spacing: 0.08em; fill: var(--ink); opacity: 0.65; text-transform: uppercase; }
-  .closer { margin-top: 28px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 12px; display: inline-block; background: var(--fill); color: var(--on-fill); opacity: clamp(0, calc((var(--p, 1) - 0.85) * 8), 1); }
+  .explode { --u: clamp(5px, min(0.8vw, 1.3vh), 14px); position: relative; height: 340vh; }
+  .stick { position: sticky; top: 56px; height: calc(100svh - 56px); overflow: clip; }
+  .axis { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; }
+  .axis line { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 7; vector-effect: non-scaling-stroke; }
+
+  .overlay { position: absolute; inset: 0; left: 0; right: 0; pointer-events: none; z-index: 20; }
+  .copy { position: absolute; top: clamp(16px, 4vh, 48px); left: var(--gutter); max-width: 30rem; }
+  .copy h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); }
+  .copy .lede { font-size: 1.05rem; }
+  .closer { position: absolute; right: var(--gutter); bottom: clamp(16px, 4vh, 40px); max-width: 20rem; text-align: right; color: var(--muted); margin: 0; }
+
+  .part { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%) scale(var(--s)) rotate(var(--r)); will-change: transform, left, top; }
+  .pics { display: flex; align-items: center; gap: calc(var(--u) * 1.2); }
+  .pics img { display: block; width: auto; max-width: none; filter: drop-shadow(0 calc(var(--u) * 1.4) calc(var(--u) * 1.8) rgb(0 0 0 / 0.22)); }
+  .callout { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: calc(var(--u) * 0.6); width: calc(var(--u) * 15.5); text-align: center; opacity: var(--co); font: 500 0.68rem/1.35 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+  .callout::before { content: ''; display: block; width: 1px; height: 14px; background: var(--ink); margin: 0 auto 8px; opacity: 0.6; }
+  .callout .sp { display: block; color: var(--muted); }
+  @media (max-width: 700px) {
+    .explode { --k: 0.71; }
+    .callout { width: calc(var(--u) * 7); margin-top: 0; }
+    .callout::before { height: 8px; margin-bottom: 4px; }
+    .callout .nm, .callout .sp { display: none; }
+    .copy .lede { display: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .explode { height: auto; }
-    .stick { position: static; }
+    .stick { position: relative; top: 0; height: calc(100svh - 56px); min-height: 520px; }
   }
 </style>
 
 <script>
   const root = document.getElementById('exploded')
-  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const update = () => {
-      const r = root.getBoundingClientRect()
-      const span = root.offsetHeight - innerHeight
-      const raw = span > 0 ? -r.top / span : 1
-      // 12 hard steps, like a stepper counting clicks.
-      const p = Math.round(Math.max(0, Math.min(1, raw)) * 12) / 12
-      root.style.setProperty('--p', String(p))
+  if (root) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const parts = [...root.querySelectorAll<HTMLElement>('.part')]
+    const line = root.querySelector('.axis line') as SVGLineElement
+    const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+    const ease: Record<string, (x: number) => number> = {
+      out: (x) => 1 - Math.pow(1 - x, 3),
+      inout: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+      back: (x) => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2) },
     }
-    update()
-    addEventListener('scroll', update, { passive: true })
-    addEventListener('resize', update)
+    const cfg = parts.map((el) => ({
+      el, t: +el.dataset.t!, zig: +el.dataset.zig!, mt: +el.dataset.mt!, mz: +el.dataset.mz!, d: +el.dataset.d!, sp: +el.dataset.sp!, ease: ease[el.dataset.ease!] ?? ease.out, rot: +el.dataset.rot!,
+    }))
+
+    let shown = reduce ? 1 : 0
+    let target = shown
+    const render = (P: number) => {
+      const phone = matchMedia('(max-width: 700px)').matches
+      const ax = phone ? { sx: 16.5, sy: 78.2, ex: 84.4, ey: 31.3 } : { sx: 9.2, sy: 82.9, ex: 91.8, ey: 20.4 }
+      line.setAttribute('x1', String(ax.sx)); line.setAttribute('y1', String(ax.sy))
+      line.setAttribute('x2', String(ax.ex)); line.setAttribute('y2', String(ax.ey))
+      line.parentElement!.style.opacity = String(0.45 * clamp(P * 3))
+      for (const c of cfg) {
+        const raw = clamp((P - c.d) / c.sp)
+        const p = c.ease(raw)
+        // bunched in the middle, slightly fanned along the axis
+        const t = phone ? c.mt : c.t
+        const z = phone ? c.mz : c.zig
+        const ax0 = 50 + (t - 0.5) * 12
+        const ay0 = 52 - (t - 0.5) * 8
+        const ex = ax.sx + (ax.ex - ax.sx) * t
+        const ey = ax.sy + (ax.ey - ax.sy) * t + z
+        const s = c.el.style
+        s.setProperty('--x', (ax0 + (ex - ax0) * p) + '%')
+        s.setProperty('--y', (ay0 + (ey - ay0) * p) + '%')
+        s.setProperty('--s', String(0.55 + 0.45 * p))
+        s.setProperty('--r', c.rot * (1 - p) + 'deg')
+        s.setProperty('--co', String(clamp((raw - 0.82) / 0.18)))
+      }
+    }
+
+    const measure = () => {
+      const r = root.getBoundingClientRect()
+      const span = root.offsetHeight - (innerHeight - 56)
+      // everything is out by 85% of the scroll, then the scene holds
+      return reduce ? 1 : clamp((span > 0 ? -r.top / span : 1) / 0.85)
+    }
+    let raf = 0
+    const tick = () => {
+      shown += (target - shown) * 0.12
+      if (Math.abs(target - shown) < 0.0005) shown = target
+      render(shown)
+      raf = shown === target ? 0 : requestAnimationFrame(tick)
+    }
+    const onScroll = () => { target = measure(); if (!raf) raf = requestAnimationFrame(tick) }
+    shown = target = measure()
+    render(shown)
+    if (!reduce) { addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll) }
   }
 </script>

@@ -1,0 +1,46 @@
+---
+// The pause control and the shared look for the OpenACTR animated diagrams (ChainDiagram, PowerDiagram, BleDiagram).
+// Motion is a bonus: every diagram is fully readable as a still, and global.css already stops all animation when the
+// device asks for reduced motion. This button covers everyone else (WCAG 2.2.2: moving content needs a way to pause it).
+---
+<button class="pause label" type="button">Pause animation</button>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('.pause') as HTMLButtonElement | null
+    if (!b) return
+    const fig = b.closest('.anim')
+    if (!fig) return
+    const paused = fig.classList.toggle('is-paused')
+    b.textContent = paused ? 'Play animation' : 'Pause animation'
+  })
+</script>
+
+<style is:global>
+  .pause { justify-self: start; background: none; border: 1px solid var(--line-strong); color: var(--ink); padding: 6px 12px; border-radius: var(--radius); cursor: pointer; }
+  .pause:hover { background: var(--ink); color: var(--paper); }
+  .diagram { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+  .diagram rect.box { fill: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
+  .diagram .t { font: 500 11px var(--font-mono); letter-spacing: 0.06em; fill: var(--ink); stroke: none; }
+  .diagram .t.dim { fill: var(--muted); }
+  .diagram .t.cap { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; }
+  .diagram .rail { stroke-width: 2; }
+  .diagram .node { fill: var(--ink); stroke: none; }
+  .diagram .pkt { fill: var(--accent); stroke: none; }
+
+  @keyframes diagram-flow { to { stroke-dashoffset: -20; } }
+  @keyframes diagram-hop { 0% { transform: translateX(0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateX(var(--d, 55px)); opacity: 0; } }
+  @keyframes diagram-ring { 0% { transform: scale(0.3); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
+  @keyframes diagram-pick { 0%, 30% { stroke-width: 3.2; fill: color-mix(in srgb, var(--accent) 20%, var(--paper)); } 34%, 100% { stroke-width: 1.4; fill: color-mix(in srgb, var(--ink) 6%, var(--paper)); } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .diagram .flow { stroke-dasharray: 4 6; animation: diagram-flow 1.2s linear infinite; }
+    .diagram .pkt { animation: diagram-hop 2.4s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+    .diagram .ring { transform-box: fill-box; transform-origin: center; animation: diagram-ring 2s ease-out infinite; animation-delay: var(--delay, 0s); }
+    .diagram .pick { animation: diagram-pick 6s linear infinite; animation-delay: var(--delay, 0s); }
+  }
+  /* The still version: dashed rails stay dashed, packets sit on the bus, rings are faint. */
+  .diagram .flow { stroke-dasharray: 4 6; }
+  .diagram .ring { opacity: 0.35; }
+  .anim.is-paused .diagram * { animation-play-state: paused !important; }
+</style>

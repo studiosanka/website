@@ -6,7 +6,7 @@ const active = (href: string) => path === href || path.startsWith(href + '/')
 ---
 <header class="site-nav">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label={`${site.name}, home`}><Brand name="sanka" height={22} label="Studio Sanka" /></a>
+    <a class="brand" href="/" aria-label={`${site.name}, home`}><Brand name="sanka" height={20} label="Studio Sanka" /></a>
     <nav aria-label="Main">
       <!-- Desktop: links inline. -->
       <ul class="links">
@@ -16,7 +16,7 @@ const active = (href: string) => path === href || path.startsWith(href + '/')
       </ul>
       <!-- Phone: dropdown. -->
       <details class="menu">
-        <summary class="btn btn--small">Menu</summary>
+        <summary>Menu</summary>
         <ul>
           {nav.map((n) => (
             <li><a href={n.href} aria-current={active(n.href) ? 'page' : undefined}>{n.label}</a></li>
@@ -25,31 +25,32 @@ const active = (href: string) => path === href || path.startsWith(href + '/')
       </details>
     </nav>
     <button class="theme" type="button" aria-label="Toggle dark mode" title="Light / dark">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4 a8 8 0 0 1 0 16 z" fill="currentColor"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4 a8 8 0 0 1 0 16 z" fill="currentColor"/></svg>
     </button>
   </div>
 </header>
 
 <style>
-  .site-nav { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 2px solid var(--ink); }
-  .bar { display: flex; align-items: center; gap: 16px; min-height: 60px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
-  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
-  nav a { display: block; padding: 8px 12px 6px; border-radius: 8px; text-decoration: none; font: 400 1.05rem var(--font-pixel); letter-spacing: 0.04em; }
-  nav a:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
-  nav a[aria-current='page'] { background: var(--fill); color: var(--on-fill); }
-  .menu summary { list-style: none; }
+  .site-nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 28px; min-height: 56px; }
+  .brand { display: flex; align-items: center; text-decoration: none; margin-right: auto; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; }
+  nav a { position: relative; display: block; padding: 6px 0; text-decoration: none; font: 500 0.875rem var(--font-display); letter-spacing: -0.005em; color: var(--muted); transition: color 140ms ease; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--ink); }
+  nav a[aria-current='page']::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink); }
+  .menu summary { list-style: none; cursor: pointer; font: 500 0.875rem var(--font-display); padding: 6px 0; }
   .menu summary::-webkit-details-marker { display: none; }
-  .theme { background: none; border: 2px solid var(--ink); border-radius: 8px; width: 38px; height: 38px; display: grid; place-items: center; color: var(--ink); cursor: pointer; }
+  .theme { background: none; border: 0; width: 32px; height: 32px; display: grid; place-items: center; color: var(--ink); cursor: pointer; opacity: 0.7; }
+  .theme:hover { opacity: 1; }
   /* Desktop shows .links; phone shows the .menu dropdown. */
-  @media (min-width: 1000px) {
+  @media (min-width: 900px) {
     nav .menu { display: none; }
   }
-  @media (max-width: 999px) {
+  @media (max-width: 899px) {
     nav .links { display: none; }
-    .menu ul { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; background: var(--paper); border-bottom: 2px solid var(--ink); padding: 8px var(--gutter) 14px; }
+    .menu ul { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line-strong); padding: 8px var(--gutter) 18px; }
     .menu[open] ul { display: flex; }
-    .menu a { padding: 14px 12px 12px; font-size: 1.2rem; }
+    .menu a { padding: 14px 0; font-size: 1.25rem; color: var(--ink); border-bottom: 1px solid var(--line); }
   }
 </style>
 

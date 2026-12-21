@@ -1,0 +1,10 @@
+---
+// SixEyes, SK-01: the product's own address. The page is shared with / (see src/pages/index.astro).
+import Base from '../../layouts/Base.astro'
+import SixEyesHome from '../../components/SixEyesHome.astro'
+import Disclaimer from '../../components/Disclaimer.astro'
+---
+<Base product="sixeyes" title="SixEyes" description="An open-source robot arm you can build from hardware-store parts.">
+  <SixEyesHome />
+  <div class="wrap"><Disclaimer product="sixeyes" /></div>
+</Base>

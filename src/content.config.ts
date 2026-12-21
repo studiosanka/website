@@ -25,4 +25,15 @@ const projects = defineCollection({
   }),
 })
 
-export const collections = { guides, projects }
+// OpenACTR build guides: hand-adapted from the SixEyes guides (same board). Not synced, so edit them here.
+const openactrGuides = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/openactr' }),
+  schema: z.object({
+    title: z.string(),
+    slug: z.string(),
+    status: z.string().default(''),
+    source: z.string().url(),
+  }),
+})
+
+export const collections = { guides, projects, openactr: openactrGuides }

@@ -22,16 +22,16 @@ import Brand from './Brand.astro'
 <div class="toast" role="status" aria-live="polite"></div>
 
 <style>
-  .site-footer { border-top: 2px solid var(--ink); background: var(--paper); padding: 40px 0 56px; margin-top: 40px; }
-  .top { display: flex; gap: 20px; align-items: flex-start; }
+  .site-footer { background: var(--paper); border-top: 1px solid var(--line-strong); padding: clamp(40px, 6vw, 72px) 0 56px; }
+  .top { display: flex; gap: clamp(20px, 5vw, 64px); align-items: flex-start; }
   .logo-egg { background: none; border: 0; color: var(--ink); cursor: pointer; padding: 0; flex: none; }
-  .tag { font: 700 1.2rem/1.2 var(--font-display); margin: 0 0 6px; }
-  .one { max-width: 40rem; margin: 0; }
-  .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 24px 0 14px; }
-  .badges a { display: inline-block; border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; text-decoration: none; }
-  .meta { margin: 0 0 8px; }
-  .egg-hint { margin: 0; opacity: 0.55; }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); font: 400 1.2rem var(--font-pixel); padding: 12px 20px; border-radius: 12px; display: none; z-index: 100; }
+  .tag { font: 500 1.1rem/1.3 var(--font-display); letter-spacing: -0.01em; margin: 0 0 6px; }
+  .one { max-width: 40rem; margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 36px 0 14px; }
+  .badges a { display: inline-block; border: 0; border-bottom: 1px solid var(--line-strong); padding: 2px 0; text-decoration: none; }
+  .meta { margin: 0 0 8px; color: var(--muted); }
+  .egg-hint { margin: 0; opacity: 0.4; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); font: 500 0.95rem var(--font-display); padding: 12px 20px; border-radius: 2px; display: none; z-index: 100; }
   .toast.show { display: block; }
 </style>
 

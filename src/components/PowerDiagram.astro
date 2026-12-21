@@ -1,0 +1,45 @@
+---
+// Where the power goes on one OpenACTR board: one input, a protection diode, then three paths: the stepper driver at the
+// input voltage, the buck converter (servo rail) and, from that rail, the 5 V regulator; plus a pass-through to the next board.
+// Still readable without motion. See DiagramPause.astro for the shared look.
+import DiagramPause from './DiagramPause.astro'
+---
+<figure class="stage anim">
+  <svg class="diagram" viewBox="0 0 640 340" role="img" aria-label="Power flow on one board. The 12 to 24 volt input passes a protection diode and splits three ways: to the stepper driver and motor at the input voltage, to the buck converter that makes the servo rail of 6 to 8 volts, and out to the next board. The servo rail feeds the servo outputs and a 5 volt regulator that powers the CAN chip and microcontroller.">
+    <!-- input and protection -->
+    <rect class="box" x="10" y="135" width="80" height="50" />
+    <text x="50" y="157" class="t" text-anchor="middle">IN</text><text x="50" y="173" class="t dim" text-anchor="middle">12–24 V</text>
+    <line class="rail flow" x1="90" y1="160" x2="130" y2="160" />
+    <rect class="box" x="130" y="145" width="44" height="30" /><text x="152" y="164" class="t" text-anchor="middle">TVS</text>
+    <line class="rail flow" x1="174" y1="160" x2="196" y2="160" />
+    <circle class="node" cx="196" cy="160" r="3.5" />
+
+    <!-- up: stepper driver at the input voltage -->
+    <polyline class="rail flow" points="196,160 196,55 236,55" />
+    <rect class="box" x="236" y="35" width="150" height="40" /><text x="311" y="52" class="t" text-anchor="middle">STEPPER DRIVER</text><text x="311" y="66" class="t dim" text-anchor="middle">TMC2209 · input voltage</text>
+    <line class="rail flow" x1="386" y1="55" x2="436" y2="55" />
+    <rect class="box" x="436" y="35" width="110" height="40" /><text x="491" y="59" class="t" text-anchor="middle">NEMA17</text>
+
+    <!-- middle: buck converter, servo rail -->
+    <line class="rail flow" x1="196" y1="160" x2="236" y2="160" />
+    <rect class="box" x="236" y="140" width="140" height="40" /><text x="306" y="157" class="t" text-anchor="middle">BUCK</text><text x="306" y="171" class="t dim" text-anchor="middle">XL4016</text>
+    <line class="rail flow" x1="376" y1="160" x2="416" y2="160" />
+    <circle class="node" cx="416" cy="160" r="3.5" />
+    <text x="416" y="130" class="t cap" text-anchor="middle">SERVO RAIL</text>
+    <text x="416" y="146" class="t dim" text-anchor="middle">6–8 V</text>
+    <line class="rail flow" x1="416" y1="160" x2="456" y2="160" />
+    <rect class="box" x="456" y="140" width="110" height="40" /><text x="511" y="164" class="t" text-anchor="middle">SERVOS × 3</text>
+
+    <!-- down: 5 V regulator -->
+    <polyline class="rail flow" points="416,160 416,235 446,235" />
+    <rect class="box" x="446" y="215" width="76" height="40" /><text x="484" y="232" class="t" text-anchor="middle">5 V</text><text x="484" y="246" class="t dim" text-anchor="middle">LDO</text>
+    <line class="rail flow" x1="522" y1="235" x2="538" y2="235" />
+    <rect class="box" x="538" y="215" width="96" height="40" /><text x="586" y="232" class="t" text-anchor="middle">CAN + MCU</text><text x="586" y="246" class="t dim" text-anchor="middle">logic</text>
+
+    <!-- out to the next board -->
+    <polyline class="rail flow" points="196,160 196,300 96,300" />
+    <rect class="box" x="10" y="280" width="86" height="40" /><text x="53" y="297" class="t" text-anchor="middle">OUT</text><text x="53" y="311" class="t dim" text-anchor="middle">next board</text>
+  </svg>
+  <figcaption class="label">One board · the input is split three ways · schematic</figcaption>
+  <DiagramPause />
+</figure>

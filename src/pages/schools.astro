@@ -3,6 +3,7 @@
 // outcomes and contact are drafts for review (the brief lists this sheet as an open task).
 import Base from '../layouts/Base.astro'
 import NotACompany from '../components/NotACompany.astro'
+import Disclaimer from '../components/Disclaimer.astro'
 import { links } from '../data/site'
 import { sixeyes } from '../data/sixeyes'
 
@@ -14,16 +15,19 @@ const outcomes = [
 ]
 ---
 <Base title="For schools" description="One page for teachers and CCA coaches: what SixEyes costs, what's safe, what students learn.">
-  <section class="wrap head">
+  <section class="wrap pagehead">
     <p class="partno">For schools</p>
     <h1>Bring SixEyes to your school.</h1>
     <p class="lede">A robot arm a club can build itself, from parts you can buy locally and online. Free designs, no licence fees, no catch. Forward this page to your HOD.</p>
     <p><span class="stub-note">Draft</span> Not final: check it before using it as a handout. <button class="btn btn--small no-print" type="button" onclick="print()">Print this page</button></p>
   </section>
 
-  <section class="wrap"><NotACompany compact /></section>
+  <section class="wrap"><NotACompany compact /><Disclaimer product="schools" /></section>
 
   <section class="section">
+    <div class="wrap">
+      <span class="q"><i>01</i>What to know</span>
+    </div>
     <div class="wrap grid grid--2">
       <div class="card">
         <p class="partno">Cost</p>
@@ -38,7 +42,7 @@ const outcomes = [
       <div class="card">
         <p class="partno">Safety</p>
         <h2>Real hazards, written down</h2>
-        <p>Soldering needs a hot iron, ventilation and safety glasses. The arm runs from a 24 V supply, always through an inline fuse. The build guide has a safety section, and asks that a mentor watches the first power-up. <a href="/build/solder">Read the safety rules</a>.</p>
+        <p>Soldering needs a hot iron, ventilation and safety glasses. The arm runs from a 24 V supply, always through an inline fuse. The build guide has a safety section, and asks that a mentor watches the first power-up. <a href="/sixeyes/build/solder">Read the safety rules</a>.</p>
       </div>
       <div class="card">
         <p class="partno">Students will learn</p>
@@ -50,7 +54,7 @@ const outcomes = [
 
   <section class="section">
     <div class="wrap">
-      <p class="partno">Honest status</p>
+      <span class="q"><i>02</i>Honest status</span>
       <h2>It isn't finished.</h2>
       <p class="lede">The board design, firmware and some guides are written. The printable parts and the moving-arm firmware aren't. If you'd like to build it with a club, say so and we'll tell you where it really is. <a href="/sixeyes#status">Current status</a>.</p>
       <div class="btnrow">
@@ -64,7 +68,6 @@ const outcomes = [
 </Base>
 
 <style>
-  .head { padding-top: clamp(28px, 6vw, 64px); padding-bottom: 32px; }
   ul { padding-left: 1.2rem; margin: 0; }
   li { margin: 0.4em 0; }
 </style>

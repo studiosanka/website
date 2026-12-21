@@ -15,13 +15,29 @@ pnpm sync       # just the sync, and fail loudly
 
 | To change | Edit |
 |---|---|
-| Site name, one-liner, tagline, nav, links, licences, principles, team | `src/data/site.ts` |
+| Site name, one-liner, tagline, top nav, links, licences, principles, team | `src/data/site.ts` |
+| The list of products (names, part numbers, status, sub-nav sections) | `src/data/products.ts` |
+| OpenACTR copy, features, specs, status (hand-written from the SixEyes board docs, not synced) | `src/data/openactr.ts` and `src/pages/openactr/index.astro` |
+| OpenESC copy, targets, status, known limits (hand-copied from its README, not synced yet) | `src/data/openesc.ts` and `src/pages/openesc/index.astro` |
 | SixEyes specs, DOF wording, parts callouts, joint chain, cost receipt, build stages (time, difficulty, tools), comparison | `src/data/sixeyes.ts` |
 | Downloads cards, how-to-order steps | `src/data/downloads.ts` |
 | Accent colour, paper/ink, fonts, buttons | top of `src/styles/global.css` (CSS variables) |
 | A page's layout and copy | `src/pages/*.astro` |
 | Another project (e.g. teleop gripper) | copy `src/content/projects/_template.md` |
 | Phone controller build | `scripts/sync-drive.mjs`; the copy in `public/drive/app/` (do not edit) |
+
+## Site structure
+
+```
+/                  home: shows the SixEyes page until OpenESC launches, then becomes the studio catalogue
+/sixeyes           SixEyes product page   (+ /specs, /build, /build/<stage>, /drive, /downloads)
+/openactr          OpenACTR product page (SK-02)
+/openesc           OpenESC product page (SK-03)
+/schools /community /about   studio-level pages
+```
+
+Old addresses (`/build`, `/drive`, `/downloads`) redirect to `/sixeyes/...` (see `astro.config.mjs`). The phone controller app itself stays at `/drive/app/`.
+To add a product: add it to `src/data/products.ts`, create `src/pages/<slug>/`, pass `product="<slug>"` to `<Base>` so it gets the sub-nav.
 
 Anything not ready is a labelled stub (look for "Stub", "Draft", "TBC", `TODO`).
 

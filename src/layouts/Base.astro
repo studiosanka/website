@@ -1,19 +1,20 @@
 ---
 import '@fontsource-variable/space-grotesk'
-import '@fontsource-variable/montserrat'
 import '@fontsource-variable/jetbrains-mono'
 import '@fontsource-variable/inter'
 import '@fontsource/tiny5'
 import '../styles/global.css'
 import Nav from '../components/Nav.astro'
+import ProductNav from '../components/ProductNav.astro'
 import Footer from '../components/Footer.astro'
 import { site } from '../data/site'
 
 interface Props {
   title?: string
   description?: string
+  product?: string // a slug from src/data/products.ts: shows that product's sub-nav
 }
-const { title, description = site.oneLiner } = Astro.props
+const { title, description = site.oneLiner, product } = Astro.props
 const full = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline}`
 const canonical = new URL(Astro.url.pathname, Astro.site)
 ---
@@ -32,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="theme-color" content="#f2f0ea" />
     <!-- Apply a saved theme before first paint so there is no flash. -->
     <script is:inline>
       try {
@@ -41,9 +42,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
       } catch (e) {}
     </script>
   </head>
-  <body>
+  <body style={product ? '--chrome: 101px' : undefined}>
     <a class="skip label" href="#main">Skip to content</a>
     <Nav />
+    <ProductNav product={product} />
     <main id="main"><slot /></main>
     <Footer />
   </body>

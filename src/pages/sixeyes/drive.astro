@@ -2,19 +2,21 @@
 // The intro page for the phone controller. The controller itself is a separate app served at /drive/app/
 // (copied in by scripts/sync-drive.mjs). Copy this file to src/pages/drive.astro.
 // Honest-status wording follows the rest of the site: say what is not done yet.
-import Base from '../layouts/Base.astro'
-import drive from '../data/drive.json'
+import Base from '../../layouts/Base.astro'
+import drive from '../../data/drive.json'
+import Disclaimer from '../../components/Disclaimer.astro'
 
 const controller = '/drive/app/'
 const source = 'https://github.com/studiosanka/sixeyes-drive'
 const version = drive.tag && drive.tag !== 'local' && drive.tag !== 'file' ? drive.tag : null
 ---
-<Base title="Drive with your phone" description="Move your phone and the SixEyes arm follows. Record a movement and replay it. No laptop and no code.">
-  <section class="wrap head">
+<Base product="sixeyes" title="Drive with your phone" description="Move your phone and the SixEyes arm follows. Record a movement and replay it. No laptop and no code.">
+  <section class="wrap pagehead">
     <p class="partno">Drive</p>
     <h1>Drive the arm with your phone.</h1>
     <p class="lede">Open the controller on an Android phone, connect over Bluetooth, keep your thumb on the arc and move your phone: the gripper follows your hand, and sliding your thumb up or down the arc opens or closes it. Record a movement, then replay it. No laptop, no code.</p>
     <p><span class="stub-note">Draft</span> It works with a built-in practice arm. It has not been tried on a real phone or a real arm yet, because the arm's firmware and this page have not been run together on a real arm yet.</p>
+    <Disclaimer product="sixeyes" compact />
     <div class="btnrow">
       <a class="btn btn--accent" href={controller}>Open the controller</a>
     </div>
@@ -23,6 +25,9 @@ const version = drive.tag && drive.tag !== 'local' && drive.tag !== 'file' ? dri
   </section>
 
   <section class="section">
+    <div class="wrap">
+      <span class="q"><i>01</i>Before you start</span>
+    </div>
     <div class="wrap grid grid--2">
       <div class="card">
         <p class="partno">You need</p>

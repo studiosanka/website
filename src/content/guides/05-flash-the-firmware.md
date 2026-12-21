@@ -58,7 +58,7 @@ TMC2209Driver: initializing single-wire PDN_UART interface...
 
 The board is not ready, and the motor must not be used. Switch off and check, in order:
 
-1. The driver module is the right way round (EN marker) and has motor power (VM) connected. **The chip does not answer UART without VM.** See [Build the PCB, Step 5](/build/solder).
+1. The driver module is the right way round (EN marker) and has motor power (VM) connected. **The chip does not answer UART without VM.** See [Build the PCB, Step 5](/sixeyes/build/solder).
 2. No solder bridges on the headers.
 
 ## What works today
@@ -78,4 +78,4 @@ The Bluetooth link, the stop button and the saved motions are written but have n
 
 ## Next
 
-[Assemble and test](/build/assemble).
+[Assemble and test](/sixeyes/build/assemble).

@@ -30,12 +30,12 @@ export const links = {
   imbs: null as string | null,
 }
 
-// Seven top-level pages, in nav order (the brief's sitemap). Home is the logo.
+// Top-level nav: the products, then the studio pages. Each product's own sections (Build, Drive, ...) live in its
+// sub-nav, see src/data/products.ts. Home is the logo.
 export const nav = [
   { label: 'SixEyes', href: '/sixeyes' },
-  { label: 'Build', href: '/build' },
-  { label: 'Drive', href: '/drive' },
-  { label: 'Downloads', href: '/downloads' },
+  { label: 'OpenACTR', href: '/openactr' },
+  { label: 'OpenESC', href: '/openesc' },
   { label: 'For schools', href: '/schools' },
   { label: 'Community', href: '/community' },
   { label: 'About', href: '/about' },

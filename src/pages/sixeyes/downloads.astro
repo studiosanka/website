@@ -1,18 +1,21 @@
 ---
-import Base from '../layouts/Base.astro'
-import { downloads, orderSteps } from '../data/downloads'
-import { links } from '../data/site'
-import Notices from '../components/Notices.astro'
+import Base from '../../layouts/Base.astro'
+import { downloads, orderSteps } from '../../data/downloads'
+import { links } from '../../data/site'
+import Notices from '../../components/Notices.astro'
+import Disclaimer from '../../components/Disclaimer.astro'
 ---
-<Base title="Downloads" description="Everything you need to order and build SixEyes: BOM, Gerbers, STLs, firmware. One button per thing.">
-  <section class="wrap head">
+<Base product="sixeyes" title="Downloads" description="Everything you need to order and build SixEyes: BOM, Gerbers, STLs, firmware. One button per thing.">
+  <section class="wrap pagehead">
     <p class="partno">Downloads</p>
     <h1>One button per thing.</h1>
     <p class="lede">Each card says what the file is, which version, how big, and where to send it. Files that don't exist yet say so. Every download is a file in the GitHub repo, so nothing here goes stale.</p>
-    <p class="muted">Looking for the phone controller? It is a web app, not a download: <a href="/drive">Drive the arm with your phone</a>.</p>
+    <p class="muted">Looking for the phone controller? It is a web app, not a download: <a href="/sixeyes/drive">Drive the arm with your phone</a>.</p>
+    <Disclaimer product="sixeyes" compact />
     <Notices />
   </section>
 
+  <div class="wrap"><span class="q"><i>01</i>The files</span></div>
   <section class="wrap list">
     {downloads.map((d) => (
       <article class={`card dl ${d.state === 'soon' ? 'soon' : ''}`}>
@@ -33,7 +36,7 @@ import Notices from '../components/Notices.astro'
 
   <section class="section">
     <div class="wrap">
-      <p class="partno">How to order</p>
+      <span class="q"><i>02</i>How to order</span>
       <h2>Ordering is where first-timers get lost.</h2>
       <p class="lede"><span class="stub-note">Draft</span> A step-by-step with screenshots is still to come. Until then, the outline:</p>
       <div class="grid grid--2">
@@ -52,8 +55,8 @@ import Notices from '../components/Notices.astro'
 </Base>
 
 <style>
-  .head { padding-top: clamp(28px, 6vw, 64px); padding-bottom: 28px; }
   .list { display: grid; gap: 16px; padding-bottom: 56px; }
+  .list > .card:first-child { border-top: 0; padding-top: 0; }
   .dl { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   .dl h2 { font-size: 1.5rem; margin: 4px 0 6px; }
   .dl.soon { border-style: dashed; }

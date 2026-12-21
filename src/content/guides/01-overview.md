@@ -35,4 +35,4 @@ not counting the power supply and a computer (this is [still being verified](htt
 
 This is a work in progress. Expect gaps, and check the status of each guide before you buy parts.
 
-Next: [Order the parts](/build/order).
+Next: [Order the parts](/sixeyes/build/order).

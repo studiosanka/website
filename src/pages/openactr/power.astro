@@ -1,0 +1,124 @@
+---
+// OpenACTR power stage: the input, the rails, the servo voltage, using it as a buck converter, protection and chain power.
+// Content lives in src/data/openactr.ts. Limits are datasheet limits or design estimates unless the page says it was tested.
+import Base from '../../layouts/Base.astro'
+import PowerDiagram from '../../components/PowerDiagram.astro'
+import Disclaimer from '../../components/Disclaimer.astro'
+import { buck, chainLimits, servoVoltage } from '../../data/openactr'
+
+const power = chainLimits.filter((c) => ['Power through the board', 'Current budget', 'Boards in one chain'].includes(c.k))
+const rails = [
+  { k: 'Input', v: '12–24 V', note: 'Tested at 12 V and 24 V. Stay below about 26 V: the stepper driver and the input protection stop there.' },
+  { k: 'Motor (VM)', v: 'The input voltage', note: 'The stepper driver runs straight from the input. Motor current and step size are set in software.' },
+  { k: 'Servo rail', v: '6–8 V with the control parts fitted', note: 'XL4016 buck converter. 6.42 V as built. Set by resistors, see below.' },
+  { k: '5 V', v: 'LM2940 regulator from the servo rail', note: 'Powers the CAN chip and the microcontroller\'s 5 V pad. It stays on every board.' },
+  { k: '3.3 V', v: 'From the microcontroller module', note: 'Powers the encoder, the driver\'s logic side and the CAN chip\'s logic side.' },
+]
+---
+<Base product="openactr" title="OpenACTR power" description="How OpenACTR is powered: one 12 to 24 volt input, an adjustable servo rail, a 5 volt regulator, protection, and use as a buck converter.">
+  <section class="wrap pagehead">
+    <p class="partno">OpenACTR · Power</p>
+    <h1>Power stage.</h1>
+    <p class="lede">One input, and every other voltage is made on the board. Tested at 12 V and 24 V input.</p>
+  </section>
+
+  <div class="wrap"><Disclaimer compact /></div>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>01</i>Where the power goes</span>
+      <PowerDiagram />
+      <dl class="specs flush below">
+        {rails.map((r) => <div><dt class="label">{r.k}</dt><dd>{r.v}<small>{r.note}</small></dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="servo">
+    <div class="wrap">
+      <span class="q"><i>02</i>Servo voltage</span>
+      <div class="two">
+        <div>
+          <h2>Set it once,<br />to suit your servos.</h2>
+          <p class="lede">The servo rail voltage is set by one resistor, R2, when you build the board. Vout = 1.25 × (1 + R2 / R1), with R1 fixed at 1.5 kΩ. Use 1% resistors and change only R2.</p>
+          <p class="lede">Keep it at <b>6–8 V</b> when the microcontroller and CAN chip are fitted. Below about 5.5 V the 5 V regulator has no headroom. Above about 9 V it overheats without a heatsink (an estimate for about 0.3 A on the 5 V rail: measure yours).</p>
+          <p class="lede">Check your servo's rating first. An MG996R takes 4.8–7.2 V.</p>
+        </div>
+        <div class="scroll">
+          <table class="cmp" aria-label="Resistor R2 for each output voltage">
+            <thead><tr><th scope="col">Output</th><th scope="col">R2</th><th scope="col">Gives</th><th scope="col">Use</th></tr></thead>
+            <tbody>
+              {servoVoltage.map((v) => <tr><th scope="row">{v.out}</th><td>{v.r2}</td><td>{v.result}</td><td>{v.use}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buck-only">
+    <div class="wrap">
+      <span class="q"><i>03</i>As a buck converter</span>
+      <div class="two">
+        <div>
+          <h2>Or leave the<br />brains off.</h2>
+          <p class="lede">Fit only the power parts and leave out the microcontroller, CAN chip, driver and encoder, and the board is an adjustable buck converter with screw terminals. The output comes out at the servo header pins. The 5 V regulator stays on the board but idles.</p>
+          <p class="lede">Tested on its own at 12 V and 24 V input. The figures below are datasheet limits and design estimates, and the output range is a recommendation.</p>
+        </div>
+        <div class="scroll">
+          <table class="cmp" aria-label="XL4016 datasheet limits compared with this board">
+            <thead><tr><th scope="col"></th><th scope="col">XL4016 datasheet</th><th scope="col">This board</th></tr></thead>
+            <tbody>
+              {buck.map((b) => <tr><th scope="row">{b.k}</th><td>{b.ds || '—'}</td><td>{b.board}<small>{b.note}</small></td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>04</i>Protection</span>
+      <div class="two">
+        <div>
+          <h2>Fuse it.</h2>
+          <p class="lede">A one-way TVS diode sits across the input. It limits voltage surges but is <b>not</b> reverse-polarity protection: connected backwards, it conducts like a diode. Put an inline fuse in the power lead, and a current limit or a 3 A slow-blow fuse on the first power-up.</p>
+        </div>
+        <dl class="specs flush">
+          <div><dt class="label">TVS</dt><dd>P6KE30A<small>25.6 V standoff. It does not fully protect the driver (about 29 V maximum) or the buck converter (40 V maximum).</small></dd></div>
+          <div><dt class="label">Supply</dt><dd>Regulated, no higher than about 26 V<small>Add reverse-polarity protection at the supply end.</small></dd></div>
+          <div><dt class="label">Fuse</dt><dd>7.5–8 A for the four-board SixEyes arm<small>Size it to your chain: see below.</small></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>05</i>Power in a chain</span>
+      <div class="two">
+        <div>
+          <h2>How far can<br />it stretch?</h2>
+          <p class="lede">Power goes in at one terminal and out of the other, board to board. How long a chain can be depends on the supply, the wire and the copper. These are design estimates, not tested limits.</p>
+        </div>
+        <dl class="specs flush">
+          {power.map((c) => <div><dt class="label">{c.k}</dt><dd>{c.v}<small>{c.note}</small></dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .flush { margin-top: 0; }
+  .below { margin-top: clamp(24px, 4vw, 40px); }
+  .lede + .lede { margin-top: 12px; }
+  #servo .stage, .section .stage svg { max-width: 880px; margin-inline: auto; }
+  .scroll { overflow-x: auto; }
+  .cmp { border-collapse: collapse; width: 100%; }
+  .cmp th, .cmp td { border-bottom: 1px solid var(--line); padding: 12px 10px; text-align: left; vertical-align: top; }
+  .cmp thead th { font: 500 0.78rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line-strong); }
+  .cmp tbody th { font: 500 0.78rem/1.5 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; width: 22%; }
+  .cmp small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+</style>

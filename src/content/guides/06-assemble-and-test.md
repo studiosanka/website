@@ -8,7 +8,7 @@ source: "https://github.com/studiosanka/sixeyes/blob/main/docs/06-assemble-and-t
 
 **Status: draft.** Some of this is written from the design only, because the mechanical parts are not published and the firmware's motor movement and homing have not run on a real arm yet. Each step says what is real and what is still to come.
 
-Read the safety rules in [Build the PCB](/build/solder) first. They apply here too.
+Read the safety rules in [Build the PCB](/sixeyes/build/solder) first. They apply here too.
 
 ## 1. Mount the motor
 
@@ -35,7 +35,7 @@ Read the safety rules in [Build the PCB](/build/solder) first. They apply here t
 ## 3. First tests
 
 1. **USB only first.** Plug in USB without the 24 V supply. The board must start and print the boot messages.
-2. **Then power** from a bench supply with the current limit set to **1 A** (or with the inline fuse in, if your supply has no limit). Flash and check **"TMC2209 on UART: ok"** (see [Flash the firmware](/build/flash)). The driver needs the 24 V (VM) to answer.
+2. **Then power** from a bench supply with the current limit set to **1 A** (or with the inline fuse in, if your supply has no limit). Flash and check **"TMC2209 on UART: ok"** (see [Flash the firmware](/sixeyes/build/flash)). The driver needs the 24 V (VM) to answer.
 3. **Check the encoder:** the firmware reads the AS5600. Turning the motor shaft by hand should change the reading. This depends on the magnet being the right distance.
 
 ## 4. Moving the motor
@@ -45,7 +45,7 @@ Read the safety rules in [Build the PCB](/build/solder) first. They apply here t
 ## If something goes wrong
 
 - **Smell, smoke or a hot part:** switch off at the supply first.
-- **"UART not answering":** see the checklist in [Flash the firmware](/build/flash).
+- **"UART not answering":** see the checklist in [Flash the firmware](/sixeyes/build/flash).
 - **The motor hums but doesn't turn:** switch off. Check the four motor wires and the coil pairs with a meter (coil 1 on JDR3 pins 1 and 2, coil 2 on pins 3 and 4).
 
 ## Related

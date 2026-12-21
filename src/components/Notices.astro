@@ -4,23 +4,22 @@ const { show = 'both' } = Astro.props
 ---
 <div class="notices">
   {(show === 'both' || show === 'credit') && (
-    <aside class="notice" aria-label="Credit">
-      <span class="tag">Free, with credit</span>
+    <aside class="notice note-rule" aria-label="Credit">
+      <p class="label">Free, with credit</p>
       <p><b>The designs are free to use. If you sell something made from them, you must credit Studio Sanka for the design</b> on the product or its listing, and share your design files under the same licence.</p>
     </aside>
   )}
   {(show === 'both' || show === 'ai') && (
-    <aside class="notice" aria-label="How AI was used">
-      <span class="tag">How AI was used</span>
+    <aside class="notice note-rule" aria-label="How AI was used">
+      <p class="label">How AI was used</p>
       <p><b>The hardware designs are human-made</b> by the Studio Sanka team. <b>The firmware and the documentation were made with AI help</b> (Claude and GitHub Copilot) and reviewed by the team.</p>
     </aside>
   )}
 </div>
 
 <style>
-  .notices { display: grid; gap: 14px; margin: 24px 0; }
-  @media (min-width: 900px) { .notices:has(.notice + .notice) { grid-template-columns: 1fr 1fr; } }
-  .notice { border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); padding: 16px 20px; box-shadow: var(--shadow); }
-  .notice p { margin: 8px 0 0; }
-  .tag { display: inline-block; font: 400 1rem/1 var(--font-pixel); text-transform: uppercase; border: 2px solid var(--accent); color: var(--accent); border-radius: 6px; padding: 5px 8px 3px; }
+  .notices { display: grid; gap: 20px 28px; margin: 24px 0; max-width: 56rem; }
+  @media (min-width: 900px) { .notices:has(.notice + .notice) { grid-template-columns: 1fr 1fr; max-width: none; } }
+  .notice p { margin: 0; }
+  .notice .label { margin-bottom: 6px; }
 </style>

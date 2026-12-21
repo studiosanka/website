@@ -1,0 +1,54 @@
+---
+// OpenACTR full specification: everything that was trimmed from the overview. Content lives in src/data/openactr.ts.
+import Base from '../../layouts/Base.astro'
+import { specs, audiences, build } from '../../data/openactr'
+---
+<Base product="openactr" title="OpenACTR specifications" description="The full specification of the OpenACTR actuator controller: power, stepper, servos, encoder, CAN and construction.">
+  <section class="wrap pagehead">
+    <p class="partno">OpenACTR · Specs</p>
+    <h1>Specification.</h1>
+    <p class="lede">Parts and design facts from the v1.3 board, not measured performance. TBC means it has not been written down yet.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>01</i>Everything on the board</span>
+      <dl class="specs flush">
+        {specs.map((s) => <div><dt class="label">{s.k}</dt><dd>{s.v}{s.note && <small>{s.note}</small>}</dd></div>)}
+      </dl>
+      <div class="btnrow">
+        <a class="btn" href="/openactr/power">Power</a>
+        <a class="btn" href="/openactr/control">Control and firmware</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>02</i>The layout</span>
+      <div class="boards">
+        <figure><img src="/brand/web/bare-pcb-top.webp" alt="KiCad render of the bare v1.3 board, front, with the silkscreen labelling every part" loading="lazy" width="1122" height="1297" /><figcaption class="label">KiCad render · bare v1.3, front</figcaption></figure>
+        <figure><img src="/brand/web/bare-pcb-bottom.webp" alt="KiCad render of the bare v1.3 board, back, with the AS5600 module outline and the CAN and power terminals labelled" loading="lazy" width="1122" height="1297" /><figcaption class="label">KiCad render · bare v1.3, back</figcaption></figure>
+      </div>
+      <p class="label files"><a href={build.bom}>Bill of materials</a> · <a href={build.schematic}>Schematic (PDF)</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>03</i>Who it's for</span>
+      <dl class="specs flush">
+        {audiences.map((a) => <div><dt class="label">{a.who}</dt><dd>{a.why}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .flush { margin-top: 24px; }
+  .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 24px; }
+  .boards figure { margin: 0; }
+  .boards img { display: block; width: 100%; height: auto; }
+  .boards figcaption { margin-top: 8px; }
+  .files { margin-top: 20px; }
+</style>

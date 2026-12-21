@@ -1,0 +1,88 @@
+---
+// OpenACTR build: the stages, the tools and parts at a glance, and the choices you make per board.
+// Guides live in src/content/openactr/ (hand-adapted from the SixEyes guides: same board). Stage data is in src/data/openactr.ts.
+import Base from '../../../layouts/Base.astro'
+import Dots from '../../../components/Dots.astro'
+import Disclaimer from '../../../components/Disclaimer.astro'
+import { getCollection } from 'astro:content'
+import { stages, build, buildNext, youllNeed } from '../../../data/openactr'
+
+const guides = await getCollection('openactr')
+const byId = Object.fromEntries(guides.map((g) => [g.id, g]))
+---
+<Base product="openactr" title="Build OpenACTR" description="Build an OpenACTR board: order the parts, then solder the board. The same board as SixEyes, adapted for standalone use.">
+  <section class="wrap pagehead">
+    <p class="partno">OpenACTR · Build</p>
+    <h1>Build one.</h1>
+    <p class="lede">You'll need {youllNeed} The guides are adapted from the SixEyes build guides, because OpenACTR is the same board. They print cleanly for the workbench.</p>
+    <ol class="track">
+      {stages.map((s) => (
+        <li>
+          <a href={`/openactr/build/${s.slug}`}>
+            <span class="n label">{String(s.n).padStart(2, '0')}</span>
+            <b>{s.verb}</b>
+            <span class="label meta">{s.title}</span>
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={buildNext.href}>
+          <span class="n label">03</span>
+          <b>Flash</b>
+          <span class="label meta">{buildNext.label} (SixEyes guide)</span>
+        </a>
+      </li>
+    </ol>
+    <p class="label note">The guides are marked draft.</p>
+  </section>
+
+  <div class="wrap"><Disclaimer /></div>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>01</i>The stages</span>
+      <div class="grid grid--3">
+        {stages.map((s) => {
+          const g = byId[s.doc]
+          return (
+            <a class="card stage" href={`/openactr/build/${s.slug}`}>
+              <span class="partno">Stage {s.n} of 2</span>
+              <h3>{s.verb}: {s.title}</h3>
+              <p class="meta2"><Dots n={s.difficulty} /> <span class="label">time: {s.time}</span></p>
+              <p class="label state">{g ? (g.data.status || 'draft') : 'coming soon'}</p>
+            </a>
+          )
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>02</i>OpenACTR choices</span>
+      <div class="two">
+        <h2>What you decide<br />for your board.</h2>
+        <ul class="list">{build.differences.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .note { color: var(--muted); margin-top: 16px; }
+  .track { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid var(--line-strong); }
+  .track li { border-bottom: 1px solid var(--line); }
+  .track a { display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 22px 0; min-height: 150px; text-decoration: none; }
+  .track li:not(:first-child) a { padding-left: 18px; border-left: 1px solid var(--line); }
+  @media (max-width: 640px) { .track li:not(:first-child) a { padding-left: 0; border-left: 0; } .track a { min-height: 0; } }
+  .track a:hover b { text-decoration: underline; text-decoration-color: var(--accent); }
+  .n { color: var(--muted); }
+  .track b { font: 600 clamp(1.6rem, 2.6vw, 2.2rem)/1.05 var(--font-display); letter-spacing: -0.035em; margin-top: 28px; }
+  .meta { color: var(--muted); }
+  .stage { display: block; text-decoration: none; }
+  .stage:hover { background: color-mix(in srgb, var(--ink) 7%, var(--paper)); }
+  .stage h3 { margin: 6px 0 10px; }
+  .meta2 { display: flex; gap: 12px; align-items: center; margin: 0 0 10px; }
+  .state { margin: 0; color: var(--muted); }
+  .list { margin: 0; padding-left: 1.2rem; display: grid; gap: 10px; }
+</style>

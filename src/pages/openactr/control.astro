@@ -1,0 +1,117 @@
+---
+// OpenACTR control and firmware: start-up, closed loop, CAN, Bluetooth, servos and where the firmware lives.
+// Content lives in src/data/openactr.ts. The SixEyes docs still describe parts of the firmware as written but not run
+// on hardware: this page states what the team has tested and links to the source for the rest.
+import Base from '../../layouts/Base.astro'
+import ChainDiagram from '../../components/ChainDiagram.astro'
+import BleDiagram from '../../components/BleDiagram.astro'
+import { control, chainLimits, build } from '../../data/openactr'
+
+const canLimits = chainLimits.filter((c) => ['CAN nodes', 'Termination'].includes(c.k))
+---
+<Base product="openactr" title="OpenACTR control and firmware" description="How OpenACTR is controlled: closed-loop stepper, CAN daisy chain, Bluetooth per board, servos and firmware.">
+  <section class="wrap pagehead">
+    <p class="partno">OpenACTR · Control</p>
+    <h1>Control and firmware.</h1>
+    <p class="lede">A microcontroller on every board runs the stepper loop, the CAN link and the Bluetooth radio. Tested on the bench at 12 V and 24 V input. Talk to it from a phone over Bluetooth, or from a Raspberry Pi or Jetson over USB serial.</p>
+  </section>
+
+  <section class="section" id="loop">
+    <div class="wrap">
+      <span class="q"><i>01</i>Closed-loop stepper</span>
+      <div class="two">
+        <div>
+          <h2>Know where<br />the motor is.</h2>
+          <p class="lede">{control.loop}</p>
+        </div>
+        <dl class="specs flush">
+          <div><dt class="label">At power-up</dt><dd>The motor starts off<small>{control.boot[0]}</small></dd></div>
+          <div><dt class="label">Driver check</dt><dd>Refuses to enable without an answer<small>{control.boot[1]}</small></dd></div>
+          <div><dt class="label">Encoder</dt><dd>AS5600, 12-bit<small>About 0.09° per count on the motor shaft.</small></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="can">
+    <div class="wrap">
+      <span class="q"><i>02</i>CAN chain</span>
+      <ChainDiagram caption="Packets travel the bus · schematic, not a wiring diagram" />
+      <div class="two below">
+        <div>
+          <h2>Chain them.<br />Don't re-wire.</h2>
+          <p class="lede">{control.can}</p>
+        </div>
+        <dl class="specs flush">
+          {canLimits.map((c) => <div><dt class="label">{c.k}</dt><dd>{c.v}<small>{c.note}</small></dd></div>)}
+          <div><dt class="label">Node roles</dt><dd>One firmware for every board<small>{control.roles}</small></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ble">
+    <div class="wrap">
+      <span class="q"><i>03</i>Bluetooth</span>
+      <BleDiagram />
+      <div class="two below">
+        <div>
+          <h2>One board<br />at a time.</h2>
+          <p class="lede">{control.ble}</p>
+        </div>
+        <p class="lede">The SixEyes phone controller is a ready-made Bluetooth example. See <a href="/sixeyes/drive">Drive it with your phone</a> for what it does and its own status.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="usb">
+    <div class="wrap">
+      <span class="q"><i>04</i>USB serial</span>
+      <div class="two">
+        <div>
+          <h2>Plug in a Pi<br />or a Jetson.</h2>
+          <p class="lede">{control.usb}</p>
+        </div>
+        <dl class="specs flush">
+          <div><dt class="label">Link</dt><dd>USB-C, serial<small>The same port you flash through. Nothing to add to the board.</small></dd></div>
+          <div><dt class="label">Reach</dt><dd>One cable, every board<small>The board you plug into acts as host bridge to the CAN chain.</small></dd></div>
+          <div><dt class="label">Status</dt><dd>In the firmware; not tried with a Pi or Jetson<small>The host protocol is binary and is described in the SixEyes firmware source. A computer link exists in the SixEyes firmware, but it has not been run on a Pi or Jetson. Treat the message format as subject to change.</small></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>05</i>Servos and stopping</span>
+      <dl class="specs flush">
+        <div><dt class="label">Servo outputs</dt><dd>3 × PWM<small>{control.servos}</small></dd></div>
+        <div><dt class="label">Stop</dt><dd>BOOT button<small>{control.stop}</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>06</i>The firmware</span>
+      <div class="two">
+        <div>
+          <h2>Open source.<br />Read it, change it.</h2>
+          <p class="lede">The firmware lives in the SixEyes repository (Apache 2.0), because it is the same board. Each board is flashed over its own USB-C port. The OpenACTR repository is public, and its own documentation is still being written up.</p>
+          <div class="btnrow">
+            <a class="btn" href={control.source}>Firmware source</a>
+            <a class="btn" href={build.flash}>How to flash</a>
+            <a class="btn" href={control.reference}>PCB design reference</a>
+          </div>
+        </div>
+        <p class="lede">The SixEyes pages still mark some firmware as written but not run on hardware. The OpenACTR bench results above are not written up in those docs yet.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .flush { margin-top: 0; }
+  .below { margin-top: clamp(32px, 5vw, 56px); }
+  .section .stage svg { max-width: 880px; margin-inline: auto; }
+</style>

@@ -1,6 +1,7 @@
 ---
 // Every project besides SixEyes gets a page here, from a Markdown file in src/content/projects/.
 import Base from '../../layouts/Base.astro'
+import Disclaimer from '../../components/Disclaimer.astro'
 import { getCollection, render } from 'astro:content'
 
 export async function getStaticPaths() {
@@ -15,15 +16,17 @@ const states = { idea: 'Just an idea', 'in-progress': 'In progress', ready: 'Rea
 <Base title={project.data.title} description={project.data.summary}>
   <article class="wrap">
     <p class="partno">{project.data.partNo} · project</p>
-    <h1>{project.data.title}</h1>
+    <h1 class="ptitle">{project.data.title}</h1>
     <p class="lede">{project.data.summary}</p>
     <p><span class="stub-note">{states[project.data.state]}</span></p>
     <div class="prose"><Content /></div>
     {project.data.repo && <p><a class="btn" href={project.data.repo}>See on GitHub</a></p>}
     <p><a href="/sixeyes">← Back to SixEyes</a></p>
   </article>
+  <div class="wrap"><Disclaimer product="studio" compact /></div>
 </Base>
 
 <style>
+  .ptitle { font-size: clamp(2.2rem, 5.4vw, 4.2rem); max-width: 20ch; text-wrap: balance; margin: 10px 0 0.4em; }
   article { padding-top: clamp(28px, 6vw, 64px); padding-bottom: 56px; }
 </style>
