@@ -9,5 +9,12 @@ export default defineConfig({
     '/build/[slug]': '/sixeyes/build/[slug]',
     '/drive': '/sixeyes/drive',
     '/downloads': '/sixeyes/downloads',
+    // Renamed from OpenACTR to OpenActua.
+    '/openactr': '/openactua',
+    '/openactr/specs': '/openactua/specs',
+    '/openactr/power': '/openactua/power',
+    '/openactr/control': '/openactua/control',
+    '/openactr/build': '/openactua/build',
+    '/openactr/build/[slug]': '/openactua/build/[slug]',
   },
 })

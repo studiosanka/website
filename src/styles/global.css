@@ -2,7 +2,7 @@
    one grotesk plus one mono, almost no radius, no shadows. One accent, used as a signal. */
 
 :root {
-  --paper: #e9ebea; /* cool frosted grey, from the OpenACTR render */
+  --paper: #e9ebea; /* cool frosted grey, from the OpenActua render */
   --ink: #141516;
   --accent: #1d7a55; /* signal green: status dots and tiny marks only */
   --on-accent: #eef0ef;

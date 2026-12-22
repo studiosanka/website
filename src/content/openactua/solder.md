@@ -4,10 +4,10 @@ slug: solder
 status: "draft"
 source: "https://github.com/studiosanka/sixeyes/blob/main/docs/04-build-the-pcb.md"
 ---
-<!-- Hand-adapted from the SixEyes build guide (docs/04-build-the-pcb.md) for OpenACTR. Not auto-synced: edit here. -->
+<!-- Hand-adapted from the SixEyes build guide (docs/04-build-the-pcb.md) for OpenActua. Not auto-synced: edit here. -->
 
 
-**Status: draft.** Adapted from the SixEyes build guide, because OpenACTR is the same board. The photos are from a SixEyes build. Check every part name against the **silkscreen on your board**. The silkscreen is always right.
+**Status: draft.** Adapted from the SixEyes build guide, because OpenActua is the same board. The photos are from a SixEyes build. Check every part name against the **silkscreen on your board**. The silkscreen is always right.
 
 Every step starts with a table of the parts it needs, and each photo has its instructions beside it. Renders of the board and photos of the bare board are in the [board pictures](https://github.com/studiosanka/sixeyes/blob/main/docs/images/README.md).
 
@@ -252,6 +252,6 @@ Do this before any power. Use the magnifying glass.
 
 ## Step 7: next
 
-[Flash the firmware](/sixeyes/build/flash) and check the boot message says **"TMC2209 on UART: ok"**. How the board is controlled is on the [Control page](/openactr/control). The servo voltage is set by a resistor, see the [Power page](/openactr/power#servo).
+[Flash the firmware](/sixeyes/build/flash) and check the boot message says **"TMC2209 on UART: ok"**. How the board is controlled is on the [Control page](/openactua/control). The servo voltage is set by a resistor, see the [Power page](/openactua/power#servo).
 
 **What is on the board:** the circuit and pin details are in the [PCB design reference](https://github.com/studiosanka/sixeyes/blob/main/docs/reference/v1.3_PCB_Design_Reference.md). The module schematics are in [TMC2209 module schematics](https://github.com/studiosanka/sixeyes/blob/main/docs/reference/tmc2209-module-schematics.md).

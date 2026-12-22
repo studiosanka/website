@@ -1,22 +1,22 @@
 ---
-// OpenACTR, SK-02: the overview. Kept short on purpose: the detail lives on /specs, /power, /control and /build.
-// Content lives in src/data/openactr.ts. Every claim here must be one the team has seen working, or be labelled TBC.
+// OpenActua, SK-02: the overview. Kept short on purpose: the detail lives on /specs, /power, /control and /build.
+// Content lives in src/data/openactua.ts. Every claim here must be one the team has seen working, or be labelled TBC.
 import Base from '../../layouts/Base.astro'
 import ProductHero from '../../components/ProductHero.astro'
 import ProductIndex from '../../components/ProductIndex.astro'
 import Disclaimer from '../../components/Disclaimer.astro'
-import { openactr, uses, specs, overviewSpecs } from '../../data/openactr'
+import { openactua, uses, specs, overviewSpecs } from '../../data/openactua'
 
 const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(Boolean)
 ---
-<Base product="openactr" title="OpenACTR" description={openactr.summary}>
+<Base product="openactua" title="OpenActua" description={openactua.summary}>
   <ProductHero
-    title={openactr.headline}
-    image="/brand/web/openactr-banner.webp"
-    imageAlt="3D render of two OpenACTR boards in frosted cases, side by side: one with a NEMA17 stepper underneath, one turned over to show the encoder on the back"
+    title={openactua.headline}
+    image="/brand/web/openactua-banner.webp"
+    imageAlt="3D render of two OpenActua boards in frosted cases, side by side: one with a NEMA17 stepper underneath, one turned over to show the encoder on the back"
     dim={0.8}
     focus="50% 50%"
-    ctas={[{ label: 'What it does', href: '#uses' }, { label: 'Build one', href: '/openactr/build', solid: false }, { label: 'GitHub', href: openactr.repo, solid: false }]}
+    ctas={[{ label: 'What it does', href: '#uses' }, { label: 'Build one', href: '/openactua/build', solid: false }, { label: 'GitHub', href: openactua.repo, solid: false }]}
     stats={[
       { label: 'Input', value: '12–24', suffix: ' V' },
       { label: 'Stepper', value: '1', suffix: ' × NEMA17' },
@@ -29,10 +29,10 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
     <div class="wrap">
       <span class="q"><i>00</i>Why</span>
       <p class="big">Every mechanism needs a motor, a driver, an encoder and a wire back to the brain.</p>
-      <p class="lede">{openactr.why}</p>
-      <p class="aside label">{openactr.lineage}</p>
+      <p class="lede">{openactua.why}</p>
+      <p class="aside label">{openactua.lineage}</p>
     </div>
-    <img class="why-render" src="/brand/web/openactr-enclosure-iso.webp" alt="3D render of a board inside a frosted translucent enclosure with a sanka_ logo, the green PCB glowing through the shell" />
+    <img class="why-render" src="/brand/web/openactua-enclosure-iso.webp" alt="3D render of a board inside a frosted translucent enclosure with a sanka_ logo, the green PCB glowing through the shell" />
   </section>
 
   <section class="section" id="uses">
@@ -43,7 +43,7 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
           <h2>One input.<br />Six jobs.</h2>
           <p class="lede">Feed it 12–24 V and it makes every other voltage itself. Each job links to its page.</p>
           <figure class="board-shot jobs-shot">
-            <img src="/brand/web/openactr-six-jobs.webp" alt="3D render of a board in its clear case on a NEMA17 stepper: a four-wire lead runs from the board's JST header to the motor, a red and black power pair and a yellow and green twisted CAN pair leave the back terminals, and two three-wire servo plugs leave the front headers, all fading out" loading="lazy" />
+            <img src="/brand/web/openactua-six-jobs.webp" alt="3D render of a board in its clear case on a NEMA17 stepper: a four-wire lead runs from the board's JST header to the motor, a red and black power pair and a yellow and green twisted CAN pair leave the back terminals, and two three-wire servo plugs leave the front headers, all fading out" loading="lazy" />
             <figcaption class="label">3D render · power, CAN and servo leads off the board, motor lead on the left</figcaption>
           </figure>
         </div>
@@ -66,7 +66,7 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
     <div class="wrap">
       <span class="q"><i>02</i>One board per mechanism</span>
       <figure class="board-shot chain-shot">
-        <img src="/brand/web/openactr-board-chain.webp" alt="3D render of three OpenACTR boards in cases, linked in a row by short power and CAN leads. The first two each sit on a NEMA17 stepper and are joined to it by a JST lead. The first has a USB-C cable and a Bluetooth ring effect. The third has no motor and drives three servos." loading="lazy" />
+        <img src="/brand/web/openactua-board-chain.webp" alt="3D render of three OpenActua boards in cases, linked in a row by short power and CAN leads. The first two each sit on a NEMA17 stepper and are joined to it by a JST lead. The first has a USB-C cable and a Bluetooth ring effect. The third has no motor and drives three servos." loading="lazy" />
         <svg class="callouts" viewBox="0 0 1772 1011" aria-hidden="true">
           <g class="cl">
             <path d="M120 112 L120 160 L338 282" /><circle cx="338" cy="282" r="6" />
@@ -87,7 +87,7 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
         <div><dt class="label">Rings above board 1</dt><dd>Bluetooth<small>The ESP32-C6 on each board has Bluetooth LE built in.</small></dd></div>
         <div><dt class="label">Cable into board 1</dt><dd>USB-C to your laptop<small>Plug into the ESP32 to flash it or talk to the chain.</small></dd></div>
       </dl>
-      <div class="btnrow"><a class="btn" href="/openactr/control#can">How the chain works</a></div>
+      <div class="btnrow"><a class="btn" href="/openactua/control#can">How the chain works</a></div>
     </div>
   </section>
 
@@ -97,7 +97,7 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
       <div class="two repair-top">
         <div>
           <figure class="board-shot explode">
-            <img src="/brand/web/openactr-exploded.webp" alt="Exploded 3D render: the bare board in the middle, with the case, ESP32 and TMC2209 modules, through-hole parts and two M3 screws above it, and the encoder, standoffs, frame and NEMA17 motor below" loading="lazy" />
+            <img src="/brand/web/openactua-exploded.webp" alt="Exploded 3D render: the bare board in the middle, with the case, ESP32 and TMC2209 modules, through-hole parts and two M3 screws above it, and the encoder, standoffs, frame and NEMA17 motor below" loading="lazy" />
             <figcaption class="label">3D render · exploded, two M3 × 40 mm screws hold the board to the motor</figcaption>
           </figure>
         </div>
@@ -132,7 +132,7 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
       <div class="two">
         <div>
           <h2>The short<br />version.</h2>
-          <div class="btnrow"><a class="btn" href="/openactr/specs">Full specification</a><a class="btn" href="/openactr/power">Power</a></div>
+          <div class="btnrow"><a class="btn" href="/openactua/specs">Full specification</a><a class="btn" href="/openactua/power">Power</a></div>
         </div>
         <dl class="specs flush">
           {snapshot.map((s) => <div><dt class="label">{s.k}</dt><dd>{s.v}{s.note && <small>{s.note}</small>}</dd></div>)}
@@ -143,7 +143,7 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
 
   <div class="wrap"><Disclaimer /></div>
 
-  <ProductIndex exclude={['openactr']} index="06" />
+  <ProductIndex exclude={['openactua']} index="06" />
 
   <section class="section close">
     <div class="wrap">

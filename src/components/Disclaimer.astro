@@ -1,7 +1,7 @@
 ---
 // Build-at-your-own-risk notice for all three products. One wording per product, used on every product's overview and build pages.
 // Wording lives here only. It has NOT been reviewed by a lawyer: have it checked before any kit is sold or shipped.
-const { compact = false, product = 'openactr' } = Astro.props
+const { compact = false, product = 'openactua' } = Astro.props
 
 const common = {
   soldering: { h: 'Soldering is dangerous.', t: 'A hot iron, hot solder and fumes cause burns and eye injuries. Wear safety glasses and work with ventilation.' },
@@ -10,9 +10,9 @@ const common = {
 }
 const stop = { h: 'Supply power carefully.', t: 'The board runs from 12–24 V and has <b>no reverse-polarity protection</b>. Wiring the supply backwards can destroy it, and a fault can start a fire. Fuse the supply, check the polarity twice, and never leave a powered build unattended.' }
 const content = {
-  openactr: {
-    name: 'OpenACTR',
-    lead: 'OpenACTR is open-source hardware, shared as is, with no warranty of any kind.',
+  openactua: {
+    name: 'OpenActua',
+    lead: 'OpenActua is open-source hardware, shared as is, with no warranty of any kind.',
     items: [
       stop,
       { h: 'Moving machines can hurt.', t: 'Motors and servos can pinch, crush and throw things. Keep hands and faces clear. The BOOT button is a software stop only: put a real power switch or plug within reach.' },
@@ -33,7 +33,7 @@ const content = {
   },
   studio: {
     name: 'Studio Sanka',
-    lead: 'Everything Studio Sanka shares, including SixEyes, OpenACTR and OpenESC, is open-source and shared as is, with no warranty of any kind.',
+    lead: 'Everything Studio Sanka shares, including SixEyes, OpenActua and OpenESC, is open-source and shared as is, with no warranty of any kind.',
     items: [
       { h: 'Power carefully.', t: 'Several of our boards run from 12–24 V or from LiPo batteries and have <b>no reverse-polarity protection</b>. Wiring errors can destroy a board and a fault can start a fire. Fuse the supply, check polarity twice and never leave a powered build unattended.' },
       { h: 'Moving machines can hurt.', t: 'Motors, servos and robot arms pinch, crush and throw things. Keep hands and faces clear, and put a real power switch or plug within reach. A software stop is not an emergency stop.' },

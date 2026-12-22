@@ -1,11 +1,11 @@
 ---
-// OpenACTR full specification: everything that was trimmed from the overview. Content lives in src/data/openactr.ts.
+// OpenActua full specification: everything that was trimmed from the overview. Content lives in src/data/openactua.ts.
 import Base from '../../layouts/Base.astro'
-import { specs, audiences, build } from '../../data/openactr'
+import { specs, audiences, build } from '../../data/openactua'
 ---
-<Base product="openactr" title="OpenACTR specifications" description="The full specification of the OpenACTR actuator controller: power, stepper, servos, encoder, CAN and construction.">
+<Base product="openactua" title="OpenActua specifications" description="The full specification of the OpenActua actuator controller: power, stepper, servos, encoder, CAN and construction.">
   <section class="wrap pagehead">
-    <p class="partno">OpenACTR · Specs</p>
+    <p class="partno">OpenActua · Specs</p>
     <h1>Specification.</h1>
     <p class="lede">Parts and design facts from the v1.3 board, not measured performance. TBC means it has not been written down yet.</p>
   </section>
@@ -17,8 +17,8 @@ import { specs, audiences, build } from '../../data/openactr'
         {specs.map((s) => <div><dt class="label">{s.k}</dt><dd>{s.v}{s.note && <small>{s.note}</small>}</dd></div>)}
       </dl>
       <div class="btnrow">
-        <a class="btn" href="/openactr/power">Power</a>
-        <a class="btn" href="/openactr/control">Control and firmware</a>
+        <a class="btn" href="/openactua/power">Power</a>
+        <a class="btn" href="/openactua/control">Control and firmware</a>
       </div>
     </div>
   </section>

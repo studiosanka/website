@@ -17,7 +17,7 @@ pnpm sync       # just the sync, and fail loudly
 |---|---|
 | Site name, one-liner, tagline, top nav, links, licences, principles, team | `src/data/site.ts` |
 | The list of products (names, part numbers, status, sub-nav sections) | `src/data/products.ts` |
-| OpenACTR copy, features, specs, status (hand-written from the SixEyes board docs, not synced) | `src/data/openactr.ts` and `src/pages/openactr/index.astro` |
+| OpenActua copy, features, specs, status (hand-written from the SixEyes board docs, not synced) | `src/data/openactua.ts` and `src/pages/openactua/index.astro` |
 | OpenESC copy, targets, status, known limits (hand-copied from its README, not synced yet) | `src/data/openesc.ts` and `src/pages/openesc/index.astro` |
 | SixEyes specs, DOF wording, parts callouts, joint chain, cost receipt, build stages (time, difficulty, tools), comparison | `src/data/sixeyes.ts` |
 | Downloads cards, how-to-order steps | `src/data/downloads.ts` |
@@ -31,7 +31,7 @@ pnpm sync       # just the sync, and fail loudly
 ```
 /                  home: shows the SixEyes page until OpenESC launches, then becomes the studio catalogue
 /sixeyes           SixEyes product page   (+ /specs, /build, /build/<stage>, /drive, /downloads)
-/openactr          OpenACTR product page (SK-02)
+/openactua          OpenActua product page (SK-02)
 /openesc           OpenESC product page (SK-03)
 /schools /community /about   studio-level pages
 ```

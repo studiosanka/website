@@ -1,62 +1,62 @@
-// Everything the site says about OpenACTR (SK-02): the SixEyes Universal Joint PCB, marketed as a standalone
+// Everything the site says about OpenActua (SK-02): the SixEyes Universal Joint PCB, marketed as a standalone
 // open-source actuator controller. Hand-written from the SixEyes PCB design reference (docs/reference/v1.3_PCB_Design_Reference.md),
-// the XL4016 and MCP2562 datasheets, and what the team has told us. It is NOT synced: when the OpenACTR repo exists, add a sync script like sync-sixeyes.mjs.
-// WORKING NAME: change `name` here and the slug in src/data/products.ts and src/pages/openactr/ if the name changes.
+// the XL4016 and MCP2562 datasheets, and what the team has told us. It is NOT synced: when the OpenActua repo exists, add a sync script like sync-sixeyes.mjs.
+// WORKING NAME: change `name` here and the slug in src/data/products.ts and src/pages/openactua/ if the name changes.
 // Honest status rule: only what has been seen working is marked done. Everything else says TBC. Datasheet limits are labelled as datasheet limits.
 
-export const openactr = {
+export const openactua = {
   partNo: 'SK-02',
-  name: 'OpenACTR',
+  name: 'OpenActua',
   headline: 'One hub for every actuator.',
   summary:
-    'OpenACTR is an open-source actuator controller: a closed-loop stepper driver, adjustable servo power and a CAN bus on one hand-solderable board. Put one on each mechanism and daisy-chain them.',
-  why: 'A competition robot can have a dozen mechanisms, and each one wants a motor, a driver, an encoder and a way to talk to the rest of the robot. OpenACTR puts all of that on one board, so each mechanism gets one board and one two-wire bus.',
+    'OpenActua is an open-source actuator controller: a closed-loop stepper driver, adjustable servo power and a CAN bus on one hand-solderable board. Put one on each mechanism and daisy-chain them.',
+  why: 'A competition robot can have a dozen mechanisms, and each one wants a motor, a driver, an encoder and a way to talk to the rest of the robot. OpenActua puts all of that on one board, so each mechanism gets one board and one two-wire bus.',
   // Where the board comes from, so nobody thinks this is a new unproven design.
   lineage:
-    'The board is the Universal Joint PCB from SixEyes, where four of them drive the arm. OpenACTR is that same board, documented and offered on its own.',
-  repo: 'https://github.com/studiosanka/openACTR',
+    'The board is the Universal Joint PCB from SixEyes, where four of them drive the arm. OpenActua is that same board, documented and offered on its own.',
+  repo: 'https://github.com/studiosanka/actua',
 }
 
 // The uses, in the order the page shows them. `tag` is the honest status of the claim, shown on the card.
 export const uses = [
   {
     k: 'One power input',
-    href: '/openactr/power',
+    href: '/openactua/power',
     v: '12–24 V DC in. Every other rail is made on the board.',
     note: 'A buck converter makes the servo rail, an LDO makes 5 V, and the Super Mini makes 3.3 V. Keep the input at or below about 26 V: the stepper driver and the input protection stop there. Fuse the supply.',
     tag: 'Design',
   },
   {
     k: 'Closed-loop stepper',
-    href: '/openactr/control#loop',
+    href: '/openactua/control#loop',
     v: 'One NEMA17, with a magnetic encoder on the back of the board.',
     note: 'TMC2209 driver plus an AS5600 encoder read by the microcontroller. The encoder is meant to read a magnet on the rear shaft of an ordinary single-shaft NEMA17.',
     tag: 'Tested, 12 V and 24 V input',
   },
   {
     k: 'Three adjustable servo outputs',
-    href: '/openactr/power#servo',
+    href: '/openactua/power#servo',
     v: 'A servo supply you set to suit your servos: 6–8 V with the control parts fitted.',
     note: 'The voltage is set by two resistors on the buck converter, so you choose it when you build the board. v1.3 is built for 6.42 V. The same rail feeds the 5 V regulator for the CAN chip and microcontroller, so below about 5.5 V that regulator runs out of headroom, and above about 9 V it runs too hot without a heatsink. Set the voltage to your servo\'s rating before you plug a servo in: an MG996R is rated 4.8–7.2 V.',
     tag: 'Tested, 12 V and 24 V input. Range set by the 5 V regulator',
   },
   {
     k: 'Daisy-chain on CAN',
-    href: '/openactr/control#can',
+    href: '/openactua/control#can',
     v: 'Board to board on a two-wire bus, with power passed through.',
     note: 'The CAN chip (MCP2562) is rated for up to 112 nodes on one bus. How many boards you can chain in practice is limited by the supply, the wire and the firmware: see Chain limits below.',
     tag: 'Tested, 12 V and 24 V input. Longer chains not tried',
   },
   {
     k: 'Bluetooth, board by board',
-    href: '/openactr/control#ble',
+    href: '/openactua/control#ble',
     v: 'Each board has its own Bluetooth LE radio.',
     note: 'The ESP32-C6 Super Mini has Bluetooth LE built in, so each board can be reached on its own, for example from a phone while you tune one mechanism.',
     tag: 'Tested, 12 V and 24 V input',
   },
   {
     k: 'Or just a buck converter',
-    href: '/openactr/power#buck-only',
+    href: '/openactua/power#buck-only',
     v: 'Leave off the control parts and use it as an adjustable buck converter board.',
     note: 'The power stage is an XL4016 buck converter. See the table below for what the datasheet allows and what this board is built for.',
     tag: 'Tested on its own at 12 V and 24 V input. Output range being decided',
@@ -121,15 +121,15 @@ export const status = [
   { part: 'Closed-loop stepper control', level: 'done', note: 'Tested on the bench with 12 V and 24 V inputs.' },
   { part: 'Adjustable servo supply', level: 'done', note: 'Tested on the bench with 12 V and 24 V inputs. Output range beyond what is tested is TBC.' },
   { part: 'Buck converter on its own', level: 'done', note: 'Tested with 12 V and 24 V inputs. The output range is a recommendation, not yet measured as a limit.' },
-  { part: 'Standalone repo and docs', level: 'wip', note: 'The OpenACTR repository is public. Its own documentation is still being written up.' },
+  { part: 'Standalone repo and docs', level: 'wip', note: 'The OpenActua repository is public. Its own documentation is still being written up.' },
 ] as const
 
-// The rows shown on the overview page. The full list is on /openactr/specs.
+// The rows shown on the overview page. The full list is on /openactua/specs.
 export const overviewSpecs = ['Power input', 'Stepper', 'Servos', 'Encoder', 'Bus', 'Microcontroller', 'Servo rail', 'Construction']
 
 // The build page. Steps follow the SixEyes "Build the PCB" guide (the same board, v1.3). That guide is still marked draft in the SixEyes repo.
 export const build = {
-  guide: '/openactr/build/solder',
+  guide: '/openactua/build/solder',
   flash: '/sixeyes/build/flash',
   bom: 'https://github.com/studiosanka/sixeyes/blob/main/hardware/pcb/bom/v1.3_BOM_LCSC.csv',
   schematic: 'https://github.com/studiosanka/sixeyes/blob/main/hardware/pcb/drawings/SXE-PCB-v1.3-SCH.pdf',
@@ -175,7 +175,7 @@ export const servoVoltage = [
   { out: '12 V', r2: '12.9 kΩ', result: '11.98 V', use: 'Buck only, 24 V input. Not possible from 12 V in' },
 ]
 
-// Control page. From the PCB design reference and the SixEyes flash guide. SixEyes docs still describe some of this as written but not run on hardware: OpenACTR bench results are not written up there yet.
+// Control page. From the PCB design reference and the SixEyes flash guide. SixEyes docs still describe some of this as written but not run on hardware: OpenActua bench results are not written up there yet.
 export const control = {
   source: 'https://github.com/studiosanka/sixeyes/tree/main/firmware/joint_node',
   reference: 'https://github.com/studiosanka/sixeyes/blob/main/docs/reference/v1.3_PCB_Design_Reference.md',
@@ -193,12 +193,12 @@ export const control = {
   stop: 'The BOOT button on a board is a software stop. A real emergency stop must be a switch or plug in the power lead.',
 }
 
-// Build stages for /openactr/build. Each has a hand-adapted guide in src/content/openactr/. Flashing uses the SixEyes guide.
+// Build stages for /openactua/build. Each has a hand-adapted guide in src/content/openactua/. Flashing uses the SixEyes guide.
 export const stages = [
   { slug: 'order', n: 1, verb: 'Order', title: 'Order the parts', doc: 'order', time: 'TBC', difficulty: 1,
     tools: ['A web browser', 'A payment card'], parts: ['PCB from JLCPCB', 'LCSC parts (BOM v1.3)', 'ESP32-C6 Super Mini', 'TMC2209 module', 'AS5600 module'] },
   { slug: 'solder', n: 2, verb: 'Solder', title: 'Build the board', doc: 'solder', time: 'TBC', difficulty: 2,
-    tools: ['Soldering iron', 'Multimeter', 'Safety glasses', 'Flush cutters', 'Tweezers'], parts: ['OpenACTR board', 'ESP32-C6 Super Mini', 'TMC2209 module', 'AS5600 module'] },
+    tools: ['Soldering iron', 'Multimeter', 'Safety glasses', 'Flush cutters', 'Tweezers'], parts: ['OpenActua board', 'ESP32-C6 Super Mini', 'TMC2209 module', 'AS5600 module'] },
 ] as const
 export const buildNext = { label: 'Flash the firmware', href: '/sixeyes/build/flash' }
 export const youllNeed = 'a soldering iron and some patience.'
