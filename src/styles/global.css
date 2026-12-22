@@ -2,16 +2,20 @@
    one grotesk plus one mono, almost no radius, no shadows. One accent, used as a signal. */
 
 :root {
-  --paper: #f2f0ea;
-  --ink: #121212;
+  --paper: #e9ebea; /* cool frosted grey, from the OpenACTR render */
+  --ink: #141516;
   --accent: #1d7a55; /* signal green: status dots and tiny marks only */
-  --on-accent: #f2f0ea;
+  --on-accent: #eef0ef;
+  --glow: #5fc99a; /* the PCB light bleeding through the shell */
+  --glass: color-mix(in srgb, #fff 52%, transparent);
+  --glass-edge: color-mix(in srgb, #fff 70%, transparent);
+  --graphite: #2b2c2d;
   --fill: var(--ink);
   --on-fill: var(--paper);
   --line: color-mix(in srgb, var(--ink) 14%, transparent);
   --line-strong: color-mix(in srgb, var(--ink) 55%, transparent);
   --muted: color-mix(in srgb, var(--ink) 60%, var(--paper));
-  --stage: color-mix(in srgb, var(--ink) 6%, var(--paper)); /* the "photo studio" grey behind product shots */
+  --stage: radial-gradient(ellipse 90% 80% at 50% 38%, color-mix(in srgb, var(--ink) 3%, var(--paper)) 0%, color-mix(in srgb, var(--ink) 12%, var(--paper)) 100%); /* soft studio gradient behind product shots */
   --grid: color-mix(in srgb, var(--ink) 7%, transparent);
 
   --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
@@ -30,14 +34,22 @@
 /* Dark mode inverts paper and ink, keeps the accent. Follows the OS unless the toggle set data-theme. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #121212;
-    --ink: #f2f0ea;
+    --paper: #232425;
+    --ink: #eceeed;
+    --accent: #5fc99a;
+    --on-accent: #141516;
+    --glass: color-mix(in srgb, #fff 8%, transparent);
+    --glass-edge: color-mix(in srgb, #fff 16%, transparent);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --paper: #121212;
-  --ink: #f2f0ea;
+  --paper: #232425;
+  --ink: #eceeed;
+  --accent: #5fc99a;
+  --on-accent: #141516;
+  --glass: color-mix(in srgb, #fff 8%, transparent);
+  --glass-edge: color-mix(in srgb, #fff 16%, transparent);
   color-scheme: dark;
 }
 
@@ -277,5 +289,11 @@ body { overflow-x: clip; }
 .big .brand-mark { vertical-align: -0.04em; margin-right: 0.08em; }
 .aside { color: var(--muted); display: flex; gap: 24px; flex-wrap: wrap; }
 .aside a { color: var(--ink); }
-.dark { --ink: #f2f0ea; --paper: #121212; --muted: color-mix(in srgb, #f2f0ea 65%, transparent); --line: color-mix(in srgb, #f2f0ea 18%, transparent); --line-strong: color-mix(in srgb, #f2f0ea 50%, transparent); background: #121212; color: #f2f0ea; }
+.dark { --ink: #eceeed; --paper: var(--graphite); --accent: #5fc99a; --muted: color-mix(in srgb, #eceeed 65%, transparent); --line: color-mix(in srgb, #eceeed 18%, transparent); --line-strong: color-mix(in srgb, #eceeed 50%, transparent); background: radial-gradient(ellipse 70% 90% at 80% 0%, color-mix(in srgb, var(--glow) 10%, var(--graphite)) 0%, var(--graphite) 60%); color: #eceeed; }
+
+/* Frosted surface: use sparingly (nav, spec tables, callouts). */
+.glass { background: var(--glass); border: 1px solid var(--glass-edge); border-radius: var(--radius); backdrop-filter: blur(12px) saturate(1.3); -webkit-backdrop-filter: blur(12px) saturate(1.3); box-shadow: inset 0 1px 0 var(--glass-edge); }
+/* Soft green bleed behind a product shot, echoing the PCB light in the shell. */
+.stage, .shot { position: relative; isolation: isolate; }
+.stage::before, .shot::before { content: ''; position: absolute; z-index: -1; inset: 18% 12% 12%; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 28%, transparent), transparent); filter: blur(30px); pointer-events: none; }
 .close h2 { font-size: clamp(2.4rem, 7vw, 5.6rem); }

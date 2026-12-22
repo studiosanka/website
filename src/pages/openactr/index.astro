@@ -5,33 +5,34 @@ import Base from '../../layouts/Base.astro'
 import ProductHero from '../../components/ProductHero.astro'
 import ProductIndex from '../../components/ProductIndex.astro'
 import Disclaimer from '../../components/Disclaimer.astro'
-import StatusBoard from '../../components/StatusBoard.astro'
-import ChainDiagram from '../../components/ChainDiagram.astro'
-import { openactr, uses, specs, overviewSpecs, status } from '../../data/openactr'
+import { openactr, uses, specs, overviewSpecs } from '../../data/openactr'
 
 const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(Boolean)
 ---
 <Base product="openactr" title="OpenACTR" description={openactr.summary}>
   <ProductHero
     title={openactr.headline}
-    image="/bench.jpg"
-    imageAlt="Two OpenACTR boards, each mounted on a NEMA17 stepper, on a bench next to three MG996R servos"
+    image="/brand/web/openactr-banner.webp"
+    imageAlt="3D render of two OpenACTR boards in frosted cases, side by side: one with a NEMA17 stepper underneath, one turned over to show the encoder on the back"
+    dim={0.4}
+    focus="50% 50%"
     ctas={[{ label: 'What it does', href: '#uses' }, { label: 'Build one', href: '/openactr/build', solid: false }, { label: 'GitHub', href: openactr.repo, solid: false }]}
     stats={[
       { label: 'Input', value: '12–24', suffix: ' V' },
       { label: 'Stepper', value: '1', suffix: ' × NEMA17' },
       { label: 'Servos', value: '3' },
     ]}
-    note="Built and tested at 12 V and 24 V input. See Status for what is and is not covered."
+    note="Built and tested at 12 V and 24 V input."
   />
 
-  <section class="section statement" id="why">
+  <section class="section statement why" id="why">
     <div class="wrap">
       <span class="q"><i>00</i>Why</span>
       <p class="big">Every mechanism needs a motor, a driver, an encoder and a wire back to the brain.</p>
       <p class="lede">{openactr.why}</p>
       <p class="aside label">{openactr.lineage}</p>
     </div>
+    <img class="why-render" src="/brand/web/openactr-enclosure-iso.webp" alt="3D render of a board inside a frosted translucent enclosure with a sanka_ logo, the green PCB glowing through the shell" />
   </section>
 
   <section class="section" id="uses">
@@ -41,6 +42,10 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
         <div>
           <h2>One input.<br />Six jobs.</h2>
           <p class="lede">Feed it 12–24 V and it makes every other voltage itself. Each job links to its page.</p>
+          <figure class="board-shot jobs-shot">
+            <img src="/brand/web/openactr-six-jobs.webp" alt="3D render of a board in its clear case on a NEMA17 stepper: a four-wire lead runs from the board's JST header to the motor, a red and black power pair and a yellow and green twisted CAN pair leave the back terminals, and two three-wire servo plugs leave the front headers, all fading out" loading="lazy" />
+            <figcaption class="label">3D render · power, CAN and servo leads off the board, motor lead on the left</figcaption>
+          </figure>
         </div>
         <ul class="jobs">
           {uses.map((u) => (
@@ -60,7 +65,28 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
   <section class="section" id="chain">
     <div class="wrap">
       <span class="q"><i>02</i>One board per mechanism</span>
-      <ChainDiagram />
+      <figure class="board-shot chain-shot">
+        <img src="/brand/web/openactr-board-chain.webp" alt="3D render of three OpenACTR boards in cases, linked in a row by short power and CAN leads. The first two each sit on a NEMA17 stepper and are joined to it by a JST lead. The first has a USB-C cable and a Bluetooth ring effect. The third has no motor and drives three servos." loading="lazy" />
+        <svg class="callouts" viewBox="0 0 1772 1011" aria-hidden="true">
+          <g class="cl">
+            <path d="M120 112 L120 160 L338 282" /><circle cx="338" cy="282" r="6" />
+            <text x="120" y="60">USB-C to your laptop</text><text x="120" y="92" class="sub">flash it, or talk to the chain</text>
+            <path d="M120 560 L120 480 L179 346" /><circle cx="179" cy="346" r="6" />
+            <text x="120" y="600">Bluetooth</text><text x="120" y="632" class="sub">built into the ESP32-C6</text>
+            <path d="M640 120 L640 200 L726 394" /><circle cx="726" cy="394" r="6" />
+            <text x="640" y="60">Twisted yellow and green</text><text x="640" y="92" class="sub">the CAN bus between boards</text>
+            <path d="M1040 360 L1040 420 L1012 466" /><circle cx="1012" cy="466" r="6" />
+            <text x="1040" y="300">Red and black: power</text><text x="1040" y="332" class="sub">daisy-chained, in one end, out the other</text>
+          </g>
+        </svg>
+        <figcaption class="label">3D render · illustrative, three boards on one power and CAN bus, cables fade out</figcaption>
+      </figure>
+      <dl class="specs chain-key">
+        <div><dt class="label">Yellow and green, twisted</dt><dd>The CAN pair<small>Two wires carry the bus between boards. They are twisted to keep noise out.</small></dd></div>
+        <div><dt class="label">Red and black</dt><dd>Power, daisy-chained<small>Power goes in one end of a board and out the other, so one supply feeds the whole chain.</small></dd></div>
+        <div><dt class="label">Rings above board 1</dt><dd>Bluetooth<small>The ESP32-C6 on each board has Bluetooth LE built in.</small></dd></div>
+        <div><dt class="label">Cable into board 1</dt><dd>USB-C to your laptop<small>Plug into the ESP32 to flash it or talk to the chain.</small></dd></div>
+      </dl>
       <div class="btnrow"><a class="btn" href="/openactr/control#can">How the chain works</a></div>
     </div>
   </section>
@@ -68,36 +94,38 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
   <section class="section" id="repair">
     <div class="wrap">
       <span class="q"><i>03</i>Built to be fixed</span>
-      <div class="two">
+      <div class="two repair-top">
         <div>
+          <figure class="board-shot explode">
+            <img src="/brand/web/openactr-exploded.webp" alt="Exploded 3D render: the bare board in the middle, with the case, ESP32 and TMC2209 modules, through-hole parts and two M3 screws above it, and the encoder, standoffs, frame and NEMA17 motor below" loading="lazy" />
+            <figcaption class="label">3D render · exploded, two M3 × 40 mm screws hold the board to the motor</figcaption>
+          </figure>
+        </div>
+        <div class="repair-copy">
           <h2>Mostly through-hole.<br />Easy to fix.</h2>
           <p class="lede">Almost every part is a through-hole part you can see, probe and reach with an ordinary iron. When something fails, you replace one part or one module, not the whole board.</p>
         </div>
-        <dl class="specs flush">
-          <div><dt class="label">Swap a module</dt><dd>Not the board<small>The ESP32-C6, the TMC2209 driver and the AS5600 encoder sit in sockets. A dead driver is a part of about S$4 to 5 that pulls out and plugs back in.</small></dd></div>
-          <div><dt class="label">Probe it</dt><dd>Big pads, open leads<small>Through-hole parts have pads and legs a multimeter probe can reach. The one surface-mount part, the 22 µH inductor, is large with big pads.</small></dd></div>
-          <div><dt class="label">Reflash</dt><dd>Over USB-C<small>No programmer. Plug a cable into the Super Mini.</small></dd></div>
-          <div><dt class="label">Says what is wrong</dt><dd>A start-up check<small>If the stepper driver does not answer, the firmware refuses to enable it and prints an error, instead of failing quietly.</small></dd></div>
-        </dl>
       </div>
+      <dl class="specs repair-specs">
+        <div><dt class="label">Swap a module</dt><dd>Not the board<small>The ESP32-C6, the TMC2209 driver and the AS5600 encoder sit in sockets. A dead driver is a part of about S$4 to 5 that pulls out and plugs back in.</small></dd></div>
+        <div><dt class="label">Probe it</dt><dd>Big pads, open leads<small>Through-hole parts have pads and legs a multimeter probe can reach. The one surface-mount part, the 22 µH inductor, is large with big pads.</small></dd></div>
+        <div><dt class="label">Reflash</dt><dd>Over USB-C<small>No programmer. Plug a cable into the Super Mini.</small></dd></div>
+        <div><dt class="label">Says what is wrong</dt><dd>A start-up check<small>If the stepper driver does not answer, the firmware refuses to enable it and prints an error, instead of failing quietly.</small></dd></div>
+      </dl>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
       <span class="q"><i>04</i>The board</span>
-      <figure class="wide">
-        <img src="/board-in-hand.jpg" alt="A hand holding a populated board: green screw terminals, an ESP32-C6 Super Mini, electrolytic capacitors and a buck converter, over a soldering bench" loading="lazy" />
+      <figure class="wide photo">
+        <img src="/board-populated.webp" alt="A hand holding a populated board: green screw terminals, a blue-heatsinked TMC2209 driver, an ESP32-C6 Super Mini, yellow electrolytic capacitors and an inductor, with a motor cable plugged in" loading="lazy" />
         <figcaption class="label">Photo · a populated board in hand</figcaption>
       </figure>
-      <div class="boards">
-        <figure><img src="/brand/web/joint-board-top-iso.webp" alt="3D render of the board mounted on a NEMA17 stepper, seen from above" loading="lazy" /><figcaption class="label">3D render · top, on a NEMA17</figcaption></figure>
-        <figure><img src="/brand/web/joint-board-bottom-iso.webp" alt="3D render of the board seen from below, with the encoder module" loading="lazy" /><figcaption class="label">3D render · underside, with the encoder</figcaption></figure>
-      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section dark" id="specification">
     <div class="wrap">
       <span class="q"><i>05</i>Specification</span>
       <div class="two">
@@ -112,22 +140,9 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
     </div>
   </section>
 
-  <section class="section dark" id="status">
-    <div class="wrap">
-      <span class="q"><i>06</i>Status</span>
-      <div class="two">
-        <div>
-          <h2>Where it stands.</h2>
-          <p class="lede">The board is built and its features have been tested at 12 V and 24 V input. The repository is public; the written-up test results are still to come.</p>
-        </div>
-        <StatusBoard rows={status} source={null} />
-      </div>
-    </div>
-  </section>
-
   <div class="wrap"><Disclaimer /></div>
 
-  <ProductIndex exclude={['openactr']} index="07" />
+  <ProductIndex exclude={['openactr']} index="06" />
 
   <section class="section close">
     <div class="wrap">
@@ -157,10 +172,37 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
   @media (max-width: 640px) { .jobs a { grid-template-columns: 1fr; } .jobs .chip { grid-column: 1; } }
 
   #chain .stage svg { max-width: 880px; margin: 0 auto; }
-  .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 24px; }
-  .boards figure { margin: 0; }
-  .boards img { display: block; width: 100%; height: auto; }
-  .boards figcaption, .wide figcaption { margin-top: 8px; }
+  .board-shot { margin: 16px 0 0; max-width: 560px; }
+  .chain-shot { max-width: none; position: relative; }
+  .callouts { display: none; }
+  .callouts .cl path { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .callouts .cl circle { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
+  .callouts .cl text { fill: var(--ink); font: 500 24px var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+  .callouts .cl text.sub { fill: var(--muted); font-size: 20px; text-transform: none; letter-spacing: 0; }
+  @media (min-width: 900px) {
+    .callouts { display: block; position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1772 / 1011; pointer-events: none; }
+    .chain-key { display: none; }
+  }
+  .chain-key { margin-top: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 clamp(24px, 3vw, 40px); }
+  .chain-key > div { grid-template-columns: 1fr; }
+  .board-shot img { display: block; width: 100%; height: auto; }
+  .explode { max-width: 440px; }
+  .jobs-shot { max-width: none; }
+  .board-shot figcaption { margin-top: 8px; color: var(--muted); }
+  @media (min-width: 900px) { #uses .two > div:first-child { position: sticky; top: 88px; } }
+  .repair-top { align-items: center; }
+  .repair-specs { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 clamp(28px, 4vw, 56px); }
+  .repair-specs > div { grid-template-columns: 8rem 1fr; }
   .wide { margin: 24px 0 0; }
+  .wide.photo { max-width: 760px; }
+  .wide.photo img { aspect-ratio: 4 / 3; object-position: 50% 50%; }
   .wide img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 60% 50%; }
+  /* The enclosure render sits to the right of the Why text, faded into the page. Phones get it below the text. */
+  .why { position: relative; overflow: clip; }
+  .why .wrap { position: relative; z-index: 1; }
+  .why-render { display: block; width: min(640px, 100%); margin: 24px auto 0; aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgb(0 0 0 / 0.92) 38%, rgb(0 0 0 / 0.55) 62%, rgb(0 0 0 / 0.18) 82%, transparent 100%); mask-image: radial-gradient(closest-side, #000 0%, rgb(0 0 0 / 0.92) 38%, rgb(0 0 0 / 0.55) 62%, rgb(0 0 0 / 0.18) 82%, transparent 100%); }
+  @media (min-width: 1000px) {
+    .why-render { position: absolute; z-index: 0; right: 0; top: 50%; transform: translateY(-50%); width: min(60vw, 1000px); margin: 0; aspect-ratio: auto; object-fit: contain; }
+    .why .big, .why .lede, .why .aside { max-width: min(38rem, 46%); }
+  }
 </style>
