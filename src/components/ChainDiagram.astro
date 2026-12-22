@@ -1,11 +1,11 @@
 ---
 // Three OpenACTR boards on one bus. A power line runs along the top, two CAN wires run between the boards, and
-// small packets travel along the wires. Still readable without motion. See DiagramPause.astro for the shared look.
+// small packets travel along the wires. Boards 1 and 2 drive steppers, board 3 drives servos; USB-C and Bluetooth reach board 1. Still readable without motion. See DiagramPause.astro for the shared look.
 import DiagramPause from './DiagramPause.astro'
 const { caption = 'Three boards on one bus · schematic, not a wiring diagram' } = Astro.props
 ---
 <figure class="stage anim">
-  <svg class="diagram" viewBox="0 0 640 250" role="img" aria-label="Three OpenACTR boards in a row. A 12 to 24 volt power line and a two-wire CAN bus run through all three. The two boards at the ends carry a 120 ohm termination resistor. Each board drives one stepper and can also drive servos.">
+  <svg class="diagram" viewBox="-115 0 755 250" role="img" aria-label="Three OpenACTR boards in a row. A 12 to 24 volt power line and a two-wire CAN bus run through all three. The two boards at the ends carry a 120 ohm termination resistor. Boards 1 and 2 each drive a stepper and board 3 drives three servos. A laptop connects to board 1 over USB-C, and board 1 also shows a Bluetooth link.">
     <line class="rail flow" x1="20" y1="34" x2="620" y2="34" />
     <text x="20" y="22" class="t dim">12–24 V</text>
     {[115, 320, 525].map((x) => <line class="rail flow" x1={x} y1="34" x2={x} y2="78" />)}
@@ -25,15 +25,36 @@ const { caption = 'Three boards on one bus · schematic, not a wiring diagram' }
     <rect class="pkt" x="393" y="103" width="7" height="7" style="--delay:0.8s" />
     <rect class="pkt" x="188" y="121" width="7" height="7" style="--delay:1.6s" />
 
-    <!-- one stepper per board -->
-    {[115, 320, 525].map((x) => (
+    <!-- steppers on boards 1 and 2, servos on board 3 -->
+    {[115, 320].map((x) => (
       <g>
         <line x1={x} y1="154" x2={x} y2="186" />
         <rect class="box" x={x - 42} y="186" width="84" height="30" />
         <text x={x} y="205" class="t" text-anchor="middle">STEPPER</text>
-        <text x={x} y="172" class="t dim" text-anchor="middle">+ SERVOS</text>
       </g>
     ))}
+    <text x="525" y="172" class="t dim" text-anchor="middle">3 SERVOS</text>
+    {[473, 525, 577].map((x) => (
+      <g>
+        <line x1={x} y1="154" x2={x} y2="186" />
+        <rect class="box" x={x - 24} y="186" width="48" height="30" />
+        <text x={x} y="205" class="t" text-anchor="middle">SERVO</text>
+      </g>
+    ))}
+
+    <!-- USB-C from a laptop into board 1 -->
+    <rect class="box" x="-105" y="84" width="72" height="40" />
+    <text x="-69" y="108" class="t" text-anchor="middle">LAPTOP</text>
+    <line x1="-33" y1="104" x2="40" y2="104" />
+    <text x="3" y="96" class="t dim" text-anchor="middle">USB-C</text>
+
+    <!-- Bluetooth from board 1 -->
+    <g class="ble">
+      <path class="ring" style="--delay:0s" d="M50 70 A12 12 0 0 1 78 70" />
+      <path class="ring" style="--delay:0.5s" d="M42 62 A24 24 0 0 1 86 62" />
+      <path class="ring" style="--delay:1s" d="M34 54 A36 36 0 0 1 94 54" />
+    </g>
+    <text x="28" y="66" class="t dim" text-anchor="end">BLUETOOTH</text>
   </svg>
   <figcaption class="label">{caption}</figcaption>
   <DiagramPause />

@@ -14,7 +14,7 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
     title={openactr.headline}
     image="/brand/web/openactr-banner.webp"
     imageAlt="3D render of two OpenACTR boards in frosted cases, side by side: one with a NEMA17 stepper underneath, one turned over to show the encoder on the back"
-    dim={0.4}
+    dim={0.8}
     focus="50% 50%"
     ctas={[{ label: 'What it does', href: '#uses' }, { label: 'Build one', href: '/openactr/build', solid: false }, { label: 'GitHub', href: openactr.repo, solid: false }]}
     stats={[
@@ -122,6 +122,7 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
         <img src="/board-populated.webp" alt="A hand holding a populated board: green screw terminals, a blue-heatsinked TMC2209 driver, an ESP32-C6 Super Mini, yellow electrolytic capacitors and an inductor, with a motor cable plugged in" loading="lazy" />
         <figcaption class="label">Photo · a populated board in hand</figcaption>
       </figure>
+      <p class="photo-note"><strong>No servo headers on this one.</strong> This board was not used to control servos, so the servo headers were left off. The design has them, as the renders above show.</p>
     </div>
   </section>
 
@@ -195,7 +196,9 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
   .repair-specs > div { grid-template-columns: 8rem 1fr; }
   .wide { margin: 24px 0 0; }
   .wide.photo { max-width: 760px; }
-  .wide.photo img { aspect-ratio: 4 / 3; object-position: 50% 50%; }
+  .wide.photo { margin-inline: auto; text-align: center; }
+  .wide.photo img { aspect-ratio: 1090 / 860; object-position: 50% 50%; }
+  .photo-note { max-width: 46rem; margin: 14px auto 0; text-align: left; color: var(--muted); font-size: 0.95rem; }
   .wide img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 60% 50%; }
   /* The enclosure render sits to the right of the Why text, faded into the page. Phones get it below the text. */
   .why { position: relative; overflow: clip; }

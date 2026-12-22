@@ -74,6 +74,26 @@ const rails = [
           </table>
         </div>
       </div>
+      <figure class="board-shot buck-shot">
+        <img src="/brand/web/openactr-buck.webp" alt="3D render of an OpenACTR board in its case with the microcontroller and stepper driver left off. Red and black wires go into the power terminal, and a two-pin DuPont connector on one servo header carries red and black wires out." loading="lazy" />
+        <svg class="callouts" viewBox="0 0 1324 1042" aria-hidden="true">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" /></marker></defs>
+          <g class="cl">
+            <path class="arrow" d="M160 267 L300 396" marker-end="url(#ah)" />
+            <text x="40" y="70" class="big">IN</text><text x="40" y="108">12–24 V DC</text><text x="40" y="138" class="sub">power terminal</text>
+            <path class="arrow" d="M1010 690 L1120 790" marker-end="url(#ah)" />
+            <text x="1060" y="600" class="big">OUT</text><text x="1060" y="638">adjustable</text><text x="1060" y="668" class="sub">6.42 V as built</text>
+            <path d="M840 190 L700 322" /><circle cx="700" cy="322" r="6" />
+            <text x="840" y="150">TMC2209 and ESP32</text><text x="840" y="182" class="sub">left off, not connected</text>
+          </g>
+        </svg>
+        <figcaption class="label">3D render · the board as a buck converter, 12–24 V in, power and ground out of one servo header</figcaption>
+      </figure>
+      <dl class="specs buck-key">
+        <div><dt class="label">In</dt><dd>12–24 V DC<small>Into the 5 mm power terminal.</small></dd></div>
+        <div><dt class="label">Out</dt><dd>Adjustable, 6.42 V as built<small>Ground and power on one servo header, through a two-pin DuPont connector.</small></dd></div>
+        <div><dt class="label">Left off</dt><dd>TMC2209 and ESP32<small>Not fitted, so not connected.</small></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -116,6 +136,23 @@ const rails = [
   .lede + .lede { margin-top: 12px; }
   #servo .stage, .section .stage svg { max-width: 880px; margin-inline: auto; }
   .scroll { overflow-x: auto; }
+  .buck-shot { position: relative; margin: clamp(28px, 4vw, 48px) auto 0; max-width: 760px; }
+  .buck-shot img { display: block; width: 100%; height: auto; }
+  .buck-shot figcaption { margin-top: 8px; color: var(--muted); }
+  .buck-key { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 clamp(24px, 3vw, 40px); }
+  .buck-key > div { grid-template-columns: 1fr; }
+  .callouts { display: none; }
+  .callouts .cl path { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .callouts .cl path.arrow { stroke: var(--accent); stroke-width: 3; }
+  .callouts marker path { fill: var(--accent); stroke: none; }
+  .callouts .cl circle { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
+  .callouts .cl text { fill: var(--ink); font: 500 24px var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+  .callouts .cl text.big { fill: var(--accent); font-size: 40px; font-weight: 700; }
+  .callouts .cl text.sub { fill: var(--muted); font-size: 20px; text-transform: none; letter-spacing: 0; }
+  @media (min-width: 900px) {
+    .callouts { display: block; position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1324 / 1042; pointer-events: none; }
+    .buck-key { display: none; }
+  }
   .cmp { border-collapse: collapse; width: 100%; }
   .cmp th, .cmp td { border-bottom: 1px solid var(--line); padding: 12px 10px; text-align: left; vertical-align: top; }
   .cmp thead th { font: 500 0.78rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line-strong); }
