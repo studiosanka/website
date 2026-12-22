@@ -4,9 +4,9 @@ slug: order
 status: "draft"
 source: "https://github.com/studiosanka/sixeyes/blob/main/docs/02-parts-and-bom.md"
 ---
-<!-- Hand-adapted from the SixEyes order guide (docs/02-parts-and-bom.md) for OpenActua. Not auto-synced: edit here. -->
+<!-- Hand-adapted from the SixEyes order guide (docs/02-parts-and-bom.md) for Actua. Not auto-synced: edit here. -->
 
-**Status: draft.** Adapted from the SixEyes guide, because OpenActua is the same board. The screenshots are from a SixEyes order, and the prices come from the SixEyes price survey (October 2026), so treat them as rough estimates.
+**Status: draft.** Adapted from the SixEyes guide, because Actua is the same board. The screenshots are from a SixEyes order, and the prices come from the SixEyes price survey (October 2026), so treat them as rough estimates.
 
 Three orders: the **PCB** from JLCPCB (step 1), the **electronic parts** from LCSC (step 2), then **the modules and wire** (step 3). Build as many boards as you have mechanisms: one board for each stepper.
 
@@ -43,7 +43,7 @@ The board is 52 x 60 mm. Order the number you need, plus a spare. JLCPCB sells a
 
 Resistors, capacitors, regulators, the CAN chip, the inductor, terminals, headers and the two standoffs. Download the list for how many boards you are building. Each file already has the **minimum order quantities** (MOQs) applied, so you can upload it as it is:
 
-- [1 board](/openactua/OpenActua_v1.3_BOM_LCSC_1board.csv) · [5 boards](/openactua/OpenActua_v1.3_BOM_LCSC_5boards.csv) · [20 boards, for a club or class](/openactua/OpenActua_v1.3_BOM_LCSC_20boards.csv)
+- [1 board](/actua/Actua_v1.3_BOM_LCSC_1board.csv) · [5 boards](/actua/Actua_v1.3_BOM_LCSC_5boards.csv) · [20 boards, for a club or class](/actua/Actua_v1.3_BOM_LCSC_20boards.csv)
 
 Many small parts are only sold in packs (50 resistors, 10 capacitors and so on), so one board costs a lot more than a fifth of five. The **Spare** column shows what you will have left over. These files are made from the SixEyes [`v1.3_BOM_LCSC.csv`](https://github.com/studiosanka/sixeyes/blob/main/hardware/pcb/bom/v1.3_BOM_LCSC.csv) and its checked MOQs, with the servo parts marked optional.
 
@@ -86,9 +86,9 @@ Per board: an ESP32-C6 Super Mini, a TMC2209 driver module (**BIGTREETECH V1.2 o
 | Inline fuse holder and fuse | 1 per supply | 2 |
 | USB-C cable, for flashing | 1 | not priced |
 
-**The power supply** is not in the list. It must be regulated, between **12 V and 24 V**, and no higher than about 26 V. Each stepper board draws about 1 to 1.5 A at 24 V (an estimate), and servos add to that. Size the supply and the fuse to your chain. The [Power page](/openactua/power) has the details.
+**The power supply** is not in the list. It must be regulated, between **12 V and 24 V**, and no higher than about 26 V. Each stepper board draws about 1 to 1.5 A at 24 V (an estimate), and servos add to that. Size the supply and the fuse to your chain. The [Power page](/actua/power) has the details.
 
-**Your motor and servos.** They are not in the parts list. If you are buying a stepper, an ordinary single-shaft NEMA 17 works, because the encoder magnet (supplied with the AS5600 module) goes on the open rear shaft end. Check the rear shaft is reachable before you order. Servos are optional and are set by the servo voltage: see the [Power page](/openactua/power#servo).
+**Your motor and servos.** They are not in the parts list. If you are buying a stepper, an ordinary single-shaft NEMA 17 works, because the encoder magnet (supplied with the AS5600 module) goes on the open rear shaft end. Check the rear shaft is reachable before you order. Servos are optional and are set by the servo voltage: see the [Power page](/actua/power#servo).
 
 ## What it costs
 
@@ -115,4 +115,4 @@ How these were made:
 
 The LCSC and module lines are from the dated price survey in this guide (October 2026) and a scaled-up cart, not a fresh quote. Shipping, which was larger than the PCB price on the SixEyes order, is extra.
 
-Next: [Build the board](/openactua/build/solder).
+Next: [Build the board](/actua/build/solder).

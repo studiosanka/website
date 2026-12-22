@@ -34,7 +34,7 @@ export const links = {
 // sub-nav, see src/data/products.ts. Home is the logo.
 export const nav = [
   { label: 'SixEyes', href: '/sixeyes' },
-  { label: 'OpenActua', href: '/openactua' },
+  { label: 'Actua', href: '/actua' },
   { label: 'OpenESC', href: '/openesc' },
   { label: 'For schools', href: '/schools' },
   { label: 'Community', href: '/community' },

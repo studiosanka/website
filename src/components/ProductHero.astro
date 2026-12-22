@@ -3,9 +3,9 @@
 // moment), one or two actions, a strip of numbers. With an image it sits darkened behind the text; without one it is plain ink.
 interface Stat { label: string; value: string; prefix?: string; suffix?: string }
 interface Cta { label: string; href: string; solid?: boolean }
-interface Props { title: string; image?: string; imageAlt?: string; ctas?: Cta[]; stats?: Stat[]; note?: string; dim?: number; focus?: string }
+interface Props { title: string; image?: string; imageAlt?: string; ctas?: Cta[]; stats?: Stat[]; note?: string; tags?: string[]; dim?: number; focus?: string }
 // dim scales the dark overlay on the image (1 = default). A render that should stay visible uses a lower value.
-const { title, image, imageAlt = '', ctas = [], stats = [], note, dim = 1, focus = '60% 40%' } = Astro.props
+const { title, image, imageAlt = '', ctas = [], stats = [], note, tags = [], dim = 1, focus = '60% 40%' } = Astro.props
 ---
 <section class="hero" style={`--dim:${dim}`}>
   {image && <img class="hero-img" src={image} alt={imageAlt} fetchpriority="high" style={`object-position:${focus}`} />}
@@ -23,6 +23,7 @@ const { title, image, imageAlt = '', ctas = [], stats = [], note, dim = 1, focus
         ))}
       </dl>
     )}
+    {tags.length > 0 && <ul class="tags">{tags.map((t) => <li class="label">{t}</li>)}</ul>}
     {note && <p class="note label">{note}</p>}
   </div>
 </section>
@@ -49,5 +50,7 @@ const { title, image, imageAlt = '', ctas = [], stats = [], note, dim = 1, focus
   .strip dt { color: var(--muted); }
   .strip dd { margin: 8px 0 0; font: 500 clamp(1.7rem, 4vw, 3rem)/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
   .strip small { font-size: 0.5em; letter-spacing: 0; color: var(--muted); }
-  .note { color: var(--muted); margin: 28px 0 0; max-width: 40rem; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 28px 0 0; padding: 0; }
+  .tags li { border: 1px solid var(--line-strong); padding: 5px 12px; color: var(--ink); background: rgb(34 35 36 / 0.35); }
+  .note { color: var(--muted); margin: 16px 0 0; max-width: 40rem; }
 </style>

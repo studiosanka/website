@@ -1,10 +1,10 @@
 ---
-// OpenActua power stage: the input, the rails, the servo voltage, using it as a buck converter, protection and chain power.
-// Content lives in src/data/openactua.ts. Limits are datasheet limits or design estimates unless the page says it was tested.
+// Actua power stage: the input, the rails, the servo voltage, using it as a buck converter, protection and chain power.
+// Content lives in src/data/actua.ts. Limits are datasheet limits or design estimates unless the page says it was tested.
 import Base from '../../layouts/Base.astro'
 import PowerDiagram from '../../components/PowerDiagram.astro'
 import Disclaimer from '../../components/Disclaimer.astro'
-import { buck, chainLimits, servoVoltage } from '../../data/openactua'
+import { buck, chainLimits, servoVoltage } from '../../data/actua'
 
 const power = chainLimits.filter((c) => ['Power through the board', 'Current budget', 'Boards in one chain'].includes(c.k))
 const rails = [
@@ -15,9 +15,9 @@ const rails = [
   { k: '3.3 V', v: 'From the microcontroller module', note: 'Powers the encoder, the driver\'s logic side and the CAN chip\'s logic side.' },
 ]
 ---
-<Base product="openactua" title="OpenActua power" description="How OpenActua is powered: one 12 to 24 volt input, an adjustable servo rail, a 5 volt regulator, protection, and use as a buck converter.">
+<Base product="actua" title="Actua power" description="How Actua is powered: one 12 to 24 volt input, an adjustable servo rail, a 5 volt regulator, protection, and use as a buck converter.">
   <section class="wrap pagehead">
-    <p class="partno">OpenActua · Power</p>
+    <p class="partno">Actua · Power</p>
     <h1>Power stage.</h1>
     <p class="lede">One input, and every other voltage is made on the board. Tested at 12 V and 24 V input.</p>
   </section>
@@ -75,7 +75,7 @@ const rails = [
         </div>
       </div>
       <figure class="board-shot buck-shot">
-        <img src="/brand/web/openactua-buck.webp" alt="3D render of an OpenActua board in its case with the microcontroller and stepper driver left off. Red and black wires go into the power terminal, and a two-pin DuPont connector on one servo header carries red and black wires out." loading="lazy" />
+        <img src="/brand/web/actua-buck.webp" alt="3D render of an Actua board in its case with the microcontroller and stepper driver left off. Red and black wires go into the power terminal, and a two-pin DuPont connector on one servo header carries red and black wires out." loading="lazy" />
         <svg class="callouts" viewBox="0 0 1324 1042" aria-hidden="true">
           <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" /></marker></defs>
           <g class="cl">

@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro'
 import Dots from '../../../components/Dots.astro'
 import Disclaimer from '../../../components/Disclaimer.astro'
 import { getCollection, render } from 'astro:content'
-import { stages, buildNext } from '../../../data/openactua'
+import { stages, buildNext } from '../../../data/actua'
 import { links } from '../../../data/site'
 
 export function getStaticPaths() {
@@ -14,19 +14,19 @@ export function getStaticPaths() {
 }
 
 const { stage, prev, next } = Astro.props
-const guides = await getCollection('openactua')
+const guides = await getCollection('actua')
 const guide = stage.doc ? guides.find((g) => g.id === stage.doc) : undefined
 const Content = guide ? (await render(guide)).Content : null
 
 // "Stuck?" opens a GitHub issue pre-filled for this stage.
 const issue = new URL(`${links.repo}/issues/new`)
-issue.searchParams.set('title', `[OpenActua build: ${stage.verb}] `)
-issue.searchParams.set('body', `I'm stuck on stage ${stage.n} (${stage.title}) of the OpenActua build guide.\n\nPage: ${new URL(Astro.url.pathname, Astro.site)}\n\nWhat I tried:\n\nWhat happened:\n`)
+issue.searchParams.set('title', `[Actua build: ${stage.verb}] `)
+issue.searchParams.set('body', `I'm stuck on stage ${stage.n} (${stage.title}) of the Actua build guide.\n\nPage: ${new URL(Astro.url.pathname, Astro.site)}\n\nWhat I tried:\n\nWhat happened:\n`)
 ---
-<Base product="openactua" title={`${stage.n}. ${stage.title}`} description={`OpenActua build guide, stage ${stage.n}: ${stage.title}.`}>
+<Base product="actua" title={`${stage.n}. ${stage.title}`} description={`Actua build guide, stage ${stage.n}: ${stage.title}.`}>
   <article class="wrap" data-stage={stage.slug}>
     <header class="head">
-      <p class="partno"><a href="/openactua/build">Build</a> · stage {stage.n} of {stages.length}</p>
+      <p class="partno"><a href="/actua/build">Build</a> · stage {stage.n} of {stages.length}</p>
       <h1>{stage.verb}: {stage.title}</h1>
       <Disclaimer compact />
       {guide?.data.status && <p><span class="stub-note">Guide status: {guide.data.status}</span></p>}
@@ -70,8 +70,8 @@ issue.searchParams.set('body', `I'm stuck on stage ${stage.n} (${stage.title}) o
     </aside>
 
     <nav class="pager no-print" aria-label="Stages">
-      {prev ? <a class="btn" href={`/openactua/build/${prev.slug}`}>← {prev.verb}</a> : <span></span>}
-      {next ? <a class="btn btn--accent" href={`/openactua/build/${next.slug}`}>{next.verb} →</a> : <a class="btn btn--accent" href={buildNext.href}>{buildNext.label} →</a>}
+      {prev ? <a class="btn" href={`/actua/build/${prev.slug}`}>← {prev.verb}</a> : <span></span>}
+      {next ? <a class="btn btn--accent" href={`/actua/build/${next.slug}`}>{next.verb} →</a> : <a class="btn btn--accent" href={buildNext.href}>{buildNext.label} →</a>}
     </nav>
   </article>
 </Base>
@@ -104,7 +104,7 @@ issue.searchParams.set('body', `I'm stuck on stage ${stage.n} (${stage.title}) o
   const guide = document.getElementById('guide')
   const stage = document.querySelector<HTMLElement>('[data-stage]')?.dataset.stage
   if (guide && stage) {
-    const key = `openactua-ticks-${stage}`
+    const key = `actua-ticks-${stage}`
     let saved: Record<string, boolean> = {}
     try { saved = JSON.parse(localStorage.getItem(key) ?? '{}') } catch {}
     const persist = () => { try { localStorage.setItem(key, JSON.stringify(saved)) } catch {} }

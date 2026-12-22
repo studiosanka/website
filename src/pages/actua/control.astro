@@ -1,17 +1,17 @@
 ---
-// OpenActua control and firmware: start-up, closed loop, CAN, Bluetooth, servos and where the firmware lives.
-// Content lives in src/data/openactua.ts. The SixEyes docs still describe parts of the firmware as written but not run
+// Actua control and firmware: start-up, closed loop, CAN, Bluetooth, servos and where the firmware lives.
+// Content lives in src/data/actua.ts. The SixEyes docs still describe parts of the firmware as written but not run
 // on hardware: this page states what the team has tested and links to the source for the rest.
 import Base from '../../layouts/Base.astro'
 import ChainDiagram from '../../components/ChainDiagram.astro'
 import BleDiagram from '../../components/BleDiagram.astro'
-import { control, chainLimits, build } from '../../data/openactua'
+import { control, chainLimits, build } from '../../data/actua'
 
 const canLimits = chainLimits.filter((c) => ['CAN nodes', 'Termination'].includes(c.k))
 ---
-<Base product="openactua" title="OpenActua control and firmware" description="How OpenActua is controlled: closed-loop stepper, CAN daisy chain, Bluetooth per board, servos and firmware.">
+<Base product="actua" title="Actua control and firmware" description="How Actua is controlled: closed-loop stepper, CAN daisy chain, Bluetooth per board, servos and firmware.">
   <section class="wrap pagehead">
-    <p class="partno">OpenActua · Control</p>
+    <p class="partno">Actua · Control</p>
     <h1>Control and firmware.</h1>
     <p class="lede">A microcontroller on every board runs the stepper loop, the CAN link and the Bluetooth radio. Tested on the bench at 12 V and 24 V input. Talk to it from a phone over Bluetooth, or from a Raspberry Pi or Jetson over USB serial.</p>
   </section>
@@ -97,14 +97,14 @@ const canLimits = chainLimits.filter((c) => ['CAN nodes', 'Termination'].include
       <div class="two">
         <div>
           <h2>Open source.<br />Read it, change it.</h2>
-          <p class="lede">The firmware lives in the SixEyes repository (Apache 2.0), because it is the same board. Each board is flashed over its own USB-C port. The OpenActua repository is public, and its own documentation is still being written up.</p>
+          <p class="lede">The firmware lives in the SixEyes repository (Apache 2.0), because it is the same board. Each board is flashed over its own USB-C port. The Actua repository is public, and its own documentation is still being written up.</p>
           <div class="btnrow">
             <a class="btn" href={control.source}>Firmware source</a>
             <a class="btn" href={build.flash}>How to flash</a>
             <a class="btn" href={control.reference}>PCB design reference</a>
           </div>
         </div>
-        <p class="lede">The SixEyes pages still mark some firmware as written but not run on hardware. The OpenActua bench results above are not written up in those docs yet.</p>
+        <p class="lede">The SixEyes pages still mark some firmware as written but not run on hardware. The Actua bench results above are not written up in those docs yet.</p>
       </div>
     </div>
   </section>

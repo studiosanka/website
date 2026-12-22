@@ -1,11 +1,11 @@
 ---
-// Three OpenActua boards on one bus. A power line runs along the top, two CAN wires run between the boards, and
+// Three Actua boards on one bus. A power line runs along the top, two CAN wires run between the boards, and
 // small packets travel along the wires. Boards 1 and 2 drive steppers, board 3 drives servos; USB-C and Bluetooth reach board 1. Still readable without motion. See DiagramPause.astro for the shared look.
 import DiagramPause from './DiagramPause.astro'
 const { caption = 'Three boards on one bus · schematic, not a wiring diagram' } = Astro.props
 ---
 <figure class="stage anim">
-  <svg class="diagram" viewBox="-115 0 755 250" role="img" aria-label="Three OpenActua boards in a row. A 12 to 24 volt power line and a two-wire CAN bus run through all three. The two boards at the ends carry a 120 ohm termination resistor. Boards 1 and 2 each drive a stepper and board 3 drives three servos. A laptop connects to board 1 over USB-C, and board 1 also shows a Bluetooth link.">
+  <svg class="diagram" viewBox="-115 0 755 250" role="img" aria-label="Three Actua boards in a row. A 12 to 24 volt power line and a two-wire CAN bus run through all three. The two boards at the ends carry a 120 ohm termination resistor. Boards 1 and 2 each drive a stepper and board 3 drives three servos. A laptop connects to board 1 over USB-C, and board 1 also shows a Bluetooth link.">
     <line class="rail flow" x1="20" y1="34" x2="620" y2="34" />
     <text x="20" y="22" class="t dim">12–24 V</text>
     {[115, 320, 525].map((x) => <line class="rail flow" x1={x} y1="34" x2={x} y2="78" />)}

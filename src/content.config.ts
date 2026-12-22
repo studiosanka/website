@@ -25,9 +25,9 @@ const projects = defineCollection({
   }),
 })
 
-// OpenActua build guides: hand-adapted from the SixEyes guides (same board). Not synced, so edit them here.
-const openactuaGuides = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/openactua' }),
+// Actua build guides: hand-adapted from the SixEyes guides (same board). Not synced, so edit them here.
+const actuaGuides = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/actua' }),
   schema: z.object({
     title: z.string(),
     slug: z.string(),
@@ -36,4 +36,4 @@ const openactuaGuides = defineCollection({
   }),
 })
 
-export const collections = { guides, projects, openactua: openactuaGuides }
+export const collections = { guides, projects, actua: actuaGuides }

@@ -1,24 +1,24 @@
 ---
-// OpenActua build: the stages, the tools and parts at a glance, and the choices you make per board.
-// Guides live in src/content/openactua/ (hand-adapted from the SixEyes guides: same board). Stage data is in src/data/openactua.ts.
+// Actua build: the stages, the tools and parts at a glance, and the choices you make per board.
+// Guides live in src/content/actua/ (hand-adapted from the SixEyes guides: same board). Stage data is in src/data/actua.ts.
 import Base from '../../../layouts/Base.astro'
 import Dots from '../../../components/Dots.astro'
 import Disclaimer from '../../../components/Disclaimer.astro'
 import { getCollection } from 'astro:content'
-import { stages, build, buildNext, youllNeed } from '../../../data/openactua'
+import { stages, build, buildNext, youllNeed } from '../../../data/actua'
 
-const guides = await getCollection('openactua')
+const guides = await getCollection('actua')
 const byId = Object.fromEntries(guides.map((g) => [g.id, g]))
 ---
-<Base product="openactua" title="Build OpenActua" description="Build an OpenActua board: order the parts, then solder the board. The same board as SixEyes, adapted for standalone use.">
+<Base product="actua" title="Build Actua" description="Build an Actua board: order the parts, then solder the board. The same board as SixEyes, adapted for standalone use.">
   <section class="wrap pagehead">
-    <p class="partno">OpenActua · Build</p>
+    <p class="partno">Actua · Build</p>
     <h1>Build one.</h1>
-    <p class="lede">You'll need {youllNeed} The guides are adapted from the SixEyes build guides, because OpenActua is the same board. They print cleanly for the workbench.</p>
+    <p class="lede">You'll need {youllNeed} The guides are adapted from the SixEyes build guides, because Actua is the same board. They print cleanly for the workbench.</p>
     <ol class="track">
       {stages.map((s) => (
         <li>
-          <a href={`/openactua/build/${s.slug}`}>
+          <a href={`/actua/build/${s.slug}`}>
             <span class="n label">{String(s.n).padStart(2, '0')}</span>
             <b>{s.verb}</b>
             <span class="label meta">{s.title}</span>
@@ -45,7 +45,7 @@ const byId = Object.fromEntries(guides.map((g) => [g.id, g]))
         {stages.map((s) => {
           const g = byId[s.doc]
           return (
-            <a class="card stage" href={`/openactua/build/${s.slug}`}>
+            <a class="card stage" href={`/actua/build/${s.slug}`}>
               <span class="partno">Stage {s.n} of 2</span>
               <h3>{s.verb}: {s.title}</h3>
               <p class="meta2"><Dots n={s.difficulty} /> <span class="label">time: {s.time}</span></p>
@@ -59,7 +59,7 @@ const byId = Object.fromEntries(guides.map((g) => [g.id, g]))
 
   <section class="section">
     <div class="wrap">
-      <span class="q"><i>02</i>OpenActua choices</span>
+      <span class="q"><i>02</i>Actua choices</span>
       <div class="two">
         <h2>What you decide<br />for your board.</h2>
         <ul class="list">{build.differences.map((t) => <li>{t}</li>)}</ul>
