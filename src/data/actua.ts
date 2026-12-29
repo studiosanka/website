@@ -10,14 +10,14 @@ export const actua = {
   headline: 'One hub for every actuator.',
   summary:
     'Actua is an open-source actuator controller: a closed-loop stepper driver, adjustable servo power and a CAN bus on one hand-solderable board. Put one on each mechanism and daisy-chain them.',
-  why: 'A competition robot can have a dozen mechanisms, and each one wants a motor, a driver, an encoder and a way to talk to the rest of the robot. Actua puts all of that on one board, so each mechanism gets one board and one two-wire bus.',
+  why: 'A competition robot can have a dozen of them. Actua puts all of that on one board.',
   // Where the board comes from, so nobody thinks this is a new unproven design.
   lineage:
     'The board is the Universal Joint PCB from SixEyes, where four of them drive the arm. Actua is that same board, documented and offered on its own.',
   repo: 'https://github.com/studiosanka/actua',
 }
 
-// The uses, in the order the page shows them. `tag` is the honest status of the claim, shown on the card.
+// The uses, in the order the page shows them. `tag` flags only the exceptions (the hero note covers what is tested); empty means no chip.
 export const uses = [
   {
     k: 'One power input',
@@ -30,36 +30,36 @@ export const uses = [
     k: 'Closed-loop stepper',
     href: '/actua/control#loop',
     v: 'One NEMA17, with a magnetic encoder on the back of the board.',
-    note: 'TMC2209 driver plus an AS5600 encoder read by the microcontroller. The encoder is meant to read a magnet on the rear shaft of an ordinary single-shaft NEMA17.',
-    tag: 'Tested, 12 V and 24 V input',
+    note: 'TMC2209 driver plus an AS5600 encoder read by the microcontroller. The encoder reads a magnet on the rear shaft of an ordinary single-shaft NEMA17.',
+    tag: '',
   },
   {
     k: 'Three adjustable servo outputs',
     href: '/actua/power#servo',
     v: 'A servo supply you set to suit your servos: 6–8 V with the control parts fitted.',
     note: 'The voltage is set by two resistors on the buck converter, so you choose it when you build the board. v1.3 is built for 6.42 V. The same rail feeds the 5 V regulator for the CAN chip and microcontroller, so below about 5.5 V that regulator runs out of headroom, and above about 9 V it runs too hot without a heatsink. Set the voltage to your servo\'s rating before you plug a servo in: an MG996R is rated 4.8–7.2 V.',
-    tag: 'Tested, 12 V and 24 V input. Range set by the 5 V regulator',
+    tag: 'Range set by the 5 V regulator',
   },
   {
     k: 'Daisy-chain on CAN',
     href: '/actua/control#can',
     v: 'Board to board on a two-wire bus, with power passed through.',
     note: 'The CAN chip (MCP2562) is rated for up to 112 nodes on one bus. How many boards you can chain in practice is limited by the supply, the wire and the firmware: see Chain limits below.',
-    tag: 'Tested, 12 V and 24 V input. Longer chains not tried',
+    tag: 'Longer chains not tried',
   },
   {
     k: 'Bluetooth, board by board',
     href: '/actua/control#ble',
     v: 'Each board has its own Bluetooth LE radio.',
     note: 'The ESP32-C6 Super Mini has Bluetooth LE built in, so each board can be reached on its own, for example from a phone while you tune one mechanism.',
-    tag: 'Tested, 12 V and 24 V input',
+    tag: '',
   },
   {
     k: 'Or just a buck converter',
     href: '/actua/power#buck-only',
     v: 'Leave off the control parts and use it as an adjustable buck converter board.',
     note: 'The power stage is an XL4016 buck converter. See the table below for what the datasheet allows and what this board is built for.',
-    tag: 'Tested on its own at 12 V and 24 V input. Output range being decided',
+    tag: 'Output range being decided',
   },
 ]
 
@@ -97,7 +97,7 @@ export const specs = [
   { k: 'Stepper', v: 'NEMA 17 class', note: 'BIGTREETECH TMC2209 V1.2 or MKS TMC2209 V2.0 driver module' },
   { k: 'Servos', v: '3 outputs, adjustable supply', note: 'MG996R in SixEyes, fitted on the Elbow board only there; whether a standalone board ships with them fitted is TBC' },
   { k: 'Microcontroller', v: 'ESP32-C6 Super Mini', note: 'plugged into sockets, so it can be replaced or reflashed; its USB-C is used for flashing' },
-  { k: 'Encoder', v: 'AS5600 magnetic, 12-bit', note: 'module on the back of the board, behind the motor shaft magnet. Not yet checked on a real motor' },
+  { k: 'Encoder', v: 'AS5600 magnetic, 12-bit', note: 'module on the back of the board, behind the motor shaft magnet. Tested and working on a motor' },
   { k: 'Bus', v: 'CAN via MCP2562', note: '1 Mbps; 120 Ω termination fitted on the two end boards only' },
   { k: 'Servo rail', v: 'XL4016 buck from the input', note: '6.42 V as built; set by resistors. A 5 V LDO (LM2940) feeds the CAN chip and microcontroller from this rail, so keep it at 6–8 V when those are fitted' },
   { k: 'Construction', v: 'Through-hole and socketed modules', note: 'parts from LCSC; boards from JLCPCB. One exception: the 22 µH inductor is surface-mount, but large with big pads, so it hand-solders' },
@@ -123,9 +123,6 @@ export const status = [
   { part: 'Buck converter on its own', level: 'done', note: 'Tested with 12 V and 24 V inputs. The output range is a recommendation, not yet measured as a limit.' },
   { part: 'Standalone repo and docs', level: 'wip', note: 'The Actua repository is public. Its own documentation is still being written up.' },
 ] as const
-
-// The rows shown on the overview page. The full list is on /actua/specs.
-export const overviewSpecs = ['Power input', 'Stepper', 'Servos', 'Encoder', 'Bus', 'Microcontroller', 'Servo rail', 'Construction']
 
 // The build page. Steps follow the SixEyes "Build the PCB" guide (the same board, v1.3). That guide is still marked draft in the SixEyes repo.
 export const build = {

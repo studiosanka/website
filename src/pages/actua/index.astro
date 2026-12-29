@@ -5,9 +5,8 @@ import Base from '../../layouts/Base.astro'
 import ProductHero from '../../components/ProductHero.astro'
 import ProductIndex from '../../components/ProductIndex.astro'
 import Disclaimer from '../../components/Disclaimer.astro'
-import { actua, uses, specs, overviewSpecs } from '../../data/actua'
+import { actua, uses } from '../../data/actua'
 
-const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(Boolean)
 ---
 <Base product="actua" title="Actua" description={actua.summary}>
   <ProductHero
@@ -54,7 +53,7 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
               <a href={u.href}>
                 <span class="k">{u.k}</span>
                 <span class="v">{u.v}</span>
-                <span class="chip label">{u.tag}</span>
+                {u.tag && <span class="chip label">{u.tag}</span>}
               </a>
             </li>
           ))}
@@ -108,8 +107,8 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
         </div>
       </div>
       <dl class="specs repair-specs">
-        <div><dt class="label">Swap a module</dt><dd>Not the board<small>The ESP32-C6, the TMC2209 driver and the AS5600 encoder sit in sockets. A dead driver is a part of about S$4 to 5 that pulls out and plugs back in.</small></dd></div>
-        <div><dt class="label">Probe it</dt><dd>Big pads, open leads<small>Through-hole parts have pads and legs a multimeter probe can reach. The one surface-mount part, the 22 µH inductor, is large with big pads.</small></dd></div>
+        <div><dt class="label">Swap a module</dt><dd>Not the board<small>The ESP32-C6 and the TMC2209 driver sit in sockets. A dead driver is a part of about S$4 to 5 that pulls out and plugs back in.</small></dd></div>
+        <div><dt class="label">Probe it</dt><dd>Big pads, open leads<small>Through-hole parts have pads and legs a multimeter probe can reach.</small></dd></div>
         <div><dt class="label">Reflash</dt><dd>Over USB-C<small>No programmer. Plug a cable into the Super Mini.</small></dd></div>
         <div><dt class="label">Says what is wrong</dt><dd>A start-up check<small>If the stepper driver does not answer, the firmware refuses to enable it and prints an error, instead of failing quietly.</small></dd></div>
       </dl>
@@ -121,30 +120,16 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
       <span class="q"><i>04</i>The board</span>
       <figure class="wide photo">
         <img src="/board-populated.webp" alt="A hand holding a populated board: green screw terminals, a blue-heatsinked TMC2209 driver, an ESP32-C6 Super Mini, yellow electrolytic capacitors and an inductor, with a motor cable plugged in" loading="lazy" />
-        <figcaption class="label">Photo · a populated board in hand</figcaption>
+        <figcaption class="label">Photo · a populated board in hand, 52 × 60 mm</figcaption>
       </figure>
       <p class="photo-note"><strong>No servo headers on this one.</strong> This board was not used to control servos, so the servo headers were left off. The design has them, as the renders above show.</p>
-    </div>
-  </section>
-
-  <section class="section dark" id="specification">
-    <div class="wrap">
-      <span class="q"><i>05</i>Specification</span>
-      <div class="two">
-        <div>
-          <h2>The short<br />version.</h2>
-          <div class="btnrow"><a class="btn" href="/actua/specs">Full specification</a><a class="btn" href="/actua/power">Power</a></div>
-        </div>
-        <dl class="specs flush">
-          {snapshot.map((s) => <div><dt class="label">{s.k}</dt><dd>{s.v}{s.note && <small>{s.note}</small>}</dd></div>)}
-        </dl>
-      </div>
+      <div class="btnrow photo-links"><a class="btn" href="/actua/specs">Full specification</a><a class="btn" href="/actua/power">Power</a></div>
     </div>
   </section>
 
   <div class="wrap"><Disclaimer /></div>
 
-  <ProductIndex exclude={['actua']} index="06" />
+  <ProductIndex exclude={['actua']} index="05" />
 
   <section class="section close">
     <div class="wrap">
@@ -161,7 +146,6 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
 <style>
   .statement .lede { margin-top: -8px; }
   .statement .aside { margin-top: 20px; max-width: 40rem; }
-  .flush { margin-top: 0; }
 
   /* The six jobs: one ruled row each, the whole row is the link. */
   .jobs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
@@ -199,6 +183,7 @@ const snapshot = overviewSpecs.map((k) => specs.find((s) => s.k === k)!).filter(
   .wide.photo { max-width: 760px; }
   .wide.photo { margin-inline: auto; text-align: center; }
   .wide.photo img { aspect-ratio: 1090 / 860; object-position: 50% 50%; }
+  .photo-links { justify-content: center; margin-top: 28px; }
   .photo-note { max-width: 46rem; margin: 14px auto 0; text-align: left; color: var(--muted); font-size: 0.95rem; }
   .wide img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 60% 50%; }
   /* The enclosure render sits to the right of the Why text, faded into the page. Phones get it below the text. */
