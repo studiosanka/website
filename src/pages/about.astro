@@ -5,7 +5,7 @@ import Brand from '../components/Brand.astro'
 import PrincipleArt from '../components/PrincipleArt.astro'
 import Notices from '../components/Notices.astro'
 import Disclaimer from '../components/Disclaimer.astro'
-import { site, links, principles } from '../data/site'
+import { site, principles } from '../data/site'
 ---
 <Base title="About" description="Who Studio Sanka is, what we believe, and who built what.">
   <section class="hero">
@@ -17,6 +17,7 @@ import { site, links, principles } from '../data/site'
       <p class="partno">{site.tagline}</p>
       <p class="lede">{site.oneLiner}</p>
       <p>Free, forever. Not a company, not a shop, nothing to sign up for.</p>
+      <p class="where label">Photo: IMBS, SUTD Hostel · printing area</p>
     </div>
   </section>
 
@@ -48,19 +49,6 @@ import { site, links, principles } from '../data/site'
       <h2>{site.madeAt}.</h2>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap">
-      <span class="q"><i>04</i>The workshop</span>
-      <h2>Where it gets made.</h2>
-      <p class="lede imbs">
-        This is the {links.imbs ? <a href={links.imbs}><b>Innovation Maker Breaker Space (IMBS)</b></a> : <b>Innovation Maker Breaker Space (IMBS)</b>} at the <a href={links.sutd}><b>SUTD</b></a> Hostel: racks of 3D printers, a laser cutter area and a lot of filament. The SixEyes parts are printed and built here.
-      </p>
-      <div class="photos">
-        <figure class="card"><img src="/brand/web/IMG20261022223531.jpg" alt="The makerspace: racks of 3D printers, a laser cutter area and a workbench with vices" loading="lazy" width="1500" height="2000" /><figcaption class="label">IMBS, SUTD Hostel · printing area</figcaption></figure>
-        <figure class="card"><img src="/brand/web/IMG20261022223556.jpg" alt="Shelves of filament spools and a half-assembled printer on the floor" loading="lazy" width="1500" height="2000" /><figcaption class="label">IMBS, SUTD Hostel · filament, and a lot of it</figcaption></figure>
-      </div>
-    </div>
-  </section>
 
 </Base>
 
@@ -72,18 +60,13 @@ import { site, links, principles } from '../data/site'
     min-height: min(560px, calc(100svh - 68px)); display: flex; align-items: flex-end;
     padding-block: clamp(40px, 8vw, 96px);
   }
-  .hero-img { position: absolute; inset: 0; z-index: -1; background: url('/bench.jpg') 60% 55% / cover no-repeat; }
+  .hero-img { position: absolute; inset: 0; z-index: -1; background: url('/brand/web/IMG20261022223531.jpg') 50% 55% / cover no-repeat; }
   .hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(43 44 45 / 0.85) 0%, rgb(43 44 45 / 0.5) 55%, rgb(43 44 45 / 0.1) 100%), linear-gradient(0deg, rgb(43 44 45 / 0.7) 0%, transparent 45%); }
   .hero .copy { width: 100%; }
   .hero .copy > * { max-width: 44rem; }
   .hero h1 { margin-top: 10px; }
   .noco-row { padding-block: 24px; }
-  .imbs { margin: 6px 0 0; max-width: 60ch; }
-  .imbs b { font-weight: 700; }
-  .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
-  .photos figure { margin: 0; padding: 10px; }
-  .photos img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; }
-  .photos figcaption { margin-top: 8px; }
+  .hero .where { margin-top: 24px; color: var(--muted); }
   .two { display: grid; gap: 32px; }
   @media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } }
 </style>
