@@ -4,7 +4,7 @@
 import Base from '../../layouts/Base.astro'
 import PowerDiagram from '../../components/PowerDiagram.astro'
 import Disclaimer from '../../components/Disclaimer.astro'
-import { buck, chainLimits, servoVoltage } from '../../data/actua'
+import { chainLimits, servoVoltage } from '../../data/actua'
 
 const power = chainLimits.filter((c) => ['Power through the board', 'Current budget', 'Boards in one chain'].includes(c.k))
 const rails = [
@@ -63,16 +63,12 @@ const rails = [
         <div>
           <h2>Or leave the<br />brains off.</h2>
           <p class="lede">Fit only the power parts and leave out the microcontroller, CAN chip, driver and encoder, and the board is an adjustable buck converter with screw terminals. The output comes out at the servo header pins. The 5 V regulator stays on the board but idles.</p>
-          <p class="lede">Tested on its own at 12 V and 24 V input. The figures below are datasheet limits and design estimates, and the output range is a recommendation.</p>
+          <p class="lede">Tested on its own at 12 V and 24 V input. The output range is a recommendation, not a measured limit.</p>
         </div>
-        <div class="scroll">
-          <table class="cmp" aria-label="XL4016 datasheet limits compared with this board">
-            <thead><tr><th scope="col"></th><th scope="col">XL4016 datasheet</th><th scope="col">This board</th></tr></thead>
-            <tbody>
-              {buck.map((b) => <tr><th scope="row">{b.k}</th><td>{b.ds || '—'}</td><td>{b.board}<small>{b.note}</small></td></tr>)}
-            </tbody>
-          </table>
-        </div>
+        <dl class="specs flush">
+          <div><dt class="label">Specifications</dt><dd><a href="/actua#board-specs">Full board, with and without logic modules</a></dd></div>
+          <div><dt class="label">Heatsink tab</dt><dd>Live, not ground<small>The metal tab of the XL4016 is a switching node. Insulate any heatsink and never ground it.</small></dd></div>
+        </dl>
       </div>
       <figure class="board-shot buck-shot">
         <img src="/brand/web/actua-buck.webp" alt="3D render of an Actua board in its case with the microcontroller and stepper driver left off. Red and black wires go into the power terminal, and a two-pin DuPont connector on one servo header carries red and black wires out." loading="lazy" />

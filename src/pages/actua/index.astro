@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro'
 import ProductHero from '../../components/ProductHero.astro'
 import ProductIndex from '../../components/ProductIndex.astro'
 import Disclaimer from '../../components/Disclaimer.astro'
-import { actua, uses } from '../../data/actua'
+import { actua, uses, boardSpecs, boardNote } from '../../data/actua'
 
 ---
 <Base product="actua" title="Actua" description={actua.summary}>
@@ -19,16 +19,16 @@ import { actua, uses } from '../../data/actua'
     stats={[
       { label: 'Input', value: '12–24', suffix: ' V' },
       { label: 'Stepper', value: '1', suffix: ' × NEMA17' },
-      { label: 'Servos', value: '3' },
+      { label: 'Servos or ESCs', value: '3' },
     ]}
-    tags={['CAN bus', 'Bluetooth LE', 'USB-C control + programming']}
+    tags={['CAN bus', 'Bluetooth LE', 'Wi-Fi', 'USB-C control + programming']}
     note="Built and tested at 12 V and 24 V input."
   />
 
   <section class="section statement why" id="why">
     <div class="wrap">
       <span class="q"><i>00</i>Why</span>
-      <p class="big">Every mechanism needs a motor, a driver, an encoder and a wire back to the brain.</p>
+      <p class="big">Your robot has a lot of motors. Keep the wiring under control.</p>
       <p class="lede">{actua.why}</p>
       <p class="aside label">{actua.lineage}</p>
     </div>
@@ -66,26 +66,31 @@ import { actua, uses } from '../../data/actua'
     <div class="wrap">
       <span class="q"><i>02</i>One board per mechanism</span>
       <figure class="board-shot chain-shot">
-        <img src="/brand/web/actua-board-chain.webp" alt="3D render of three Actua boards in cases, linked in a row by short power and CAN leads. The first two each sit on a NEMA17 stepper and are joined to it by a JST lead. The first has a USB-C cable and a Bluetooth ring effect. The third has no motor and drives three servos." loading="lazy" />
-        <svg class="callouts" viewBox="0 0 1772 1011" aria-hidden="true">
+        <img src="/brand/web/actua-board-chain.webp" alt="3D render of three Actua boards in cases, linked in a row by short power and CAN leads. The first two each sit on a NEMA17 stepper and are joined to it by a JST lead. The first has a USB-C cable and a radio ring effect. The third has no motor and drives two servos and a Basic ESC with a T200 thruster. The ESC has its own red and black power leads." loading="lazy" />
+        <svg class="callouts" viewBox="0 0 1772 1110" aria-hidden="true">
           <g class="cl">
             <path d="M120 112 L120 160 L338 282" /><circle cx="338" cy="282" r="6" />
-            <text x="120" y="60">USB-C to your laptop</text><text x="120" y="92" class="sub">flash it, or talk to the chain</text>
+            <text x="120" y="60">USB-C to your laptop</text><text x="120" y="92" class="sub">flash it, or talk to the board</text>
             <path d="M120 560 L120 480 L179 346" /><circle cx="179" cy="346" r="6" />
-            <text x="120" y="600">Bluetooth</text><text x="120" y="632" class="sub">built into the ESP32-C6</text>
+            <text x="120" y="600">Bluetooth and Wi-Fi</text><text x="120" y="632" class="sub">built into the ESP32-C6</text>
             <path d="M640 120 L640 200 L726 394" /><circle cx="726" cy="394" r="6" />
             <text x="640" y="60">Twisted yellow and green</text><text x="640" y="92" class="sub">the CAN bus between boards</text>
             <path d="M1040 360 L1040 420 L1012 466" /><circle cx="1012" cy="466" r="6" />
             <text x="1040" y="300">Red and black: power</text><text x="1040" y="332" class="sub">daisy-chained, in one end, out the other</text>
+            <path d="M360 820 L470 820 L600 880" /><circle cx="600" cy="880" r="6" />
+            <text x="80" y="826">Basic ESC + T200</text><text x="80" y="858" class="sub">signal and ground from a servo header</text>
+            <path d="M1330 920 L1290 920 L1250 880" /><circle cx="1250" cy="880" r="6" />
+            <text x="1340" y="920">ESC supply</text><text x="1340" y="952" class="sub">its own red and black,</text><text x="1340" y="980" class="sub">not the chain's power</text>
           </g>
         </svg>
-        <figcaption class="label">3D render · illustrative, three boards on one power and CAN bus, cables fade out</figcaption>
+        <figcaption class="label">3D render · illustrative, three boards on one power and CAN bus, the ESC on its own supply. The firmware does not use Wi-Fi yet</figcaption>
       </figure>
       <dl class="specs chain-key">
         <div><dt class="label">Yellow and green, twisted</dt><dd>The CAN pair<small>Two wires carry the bus between boards. They are twisted to keep noise out.</small></dd></div>
         <div><dt class="label">Red and black</dt><dd>Power, daisy-chained<small>Power goes in one end of a board and out the other, so one supply feeds the whole chain.</small></dd></div>
-        <div><dt class="label">Rings above board 1</dt><dd>Bluetooth<small>The ESP32-C6 on each board has Bluetooth LE built in.</small></dd></div>
-        <div><dt class="label">Cable into board 1</dt><dd>USB-C to your laptop<small>Plug into the ESP32 to flash it or talk to the chain.</small></dd></div>
+        <div><dt class="label">Rings above board 1</dt><dd>Bluetooth and Wi-Fi<small>Both radios are built into the ESP32-C6.</small></dd></div>
+        <div><dt class="label">Cable into board 1</dt><dd>USB-C to your laptop<small>Plug into the ESP32 to flash it or talk to the board.</small></dd></div>
+        <div><dt class="label">Thruster off board 3</dt><dd>Basic ESC and T200<small>Signal and ground from a servo header. The ESC has its own red and black supply.</small></dd></div>
       </dl>
       <div class="btnrow"><a class="btn" href="/actua/control#can">How the chain works</a></div>
     </div>
@@ -103,14 +108,23 @@ import { actua, uses } from '../../data/actua'
         </div>
         <div class="repair-copy">
           <h2>Mostly through-hole.<br />Easy to fix.</h2>
-          <p class="lede">Almost every part is a through-hole part you can see, probe and reach with an ordinary iron. When something fails, you replace one part or one module, not the whole board.</p>
+          <p class="lede">Almost every part is a through-hole part you can see and probe. When something fails, you replace one part or one module, not the whole board.</p>
         </div>
+      </div>
+      <div class="board-specs" id="board-specs">
+        <table aria-label="Specifications of the board as built, with and without the logic modules">
+          <thead><tr><th scope="col"></th><th scope="col">With logic modules</th><th scope="col">Buck only</th></tr></thead>
+          <tbody>
+            {boardSpecs.map((r) => <tr><th scope="row">{r.k}</th><td>{r.full}</td><td>{r.bare}</td></tr>)}
+          </tbody>
+        </table>
+        <p>{boardNote}</p>
       </div>
       <dl class="specs repair-specs">
         <div><dt class="label">Swap a module</dt><dd>Not the board<small>The ESP32-C6 and the TMC2209 driver sit in sockets. A dead driver is a part of about S$4 to 5 that pulls out and plugs back in.</small></dd></div>
         <div><dt class="label">Probe it</dt><dd>Big pads, open leads<small>Through-hole parts have pads and legs a multimeter probe can reach.</small></dd></div>
         <div><dt class="label">Reflash</dt><dd>Over USB-C<small>No programmer. Plug a cable into the Super Mini.</small></dd></div>
-        <div><dt class="label">Says what is wrong</dt><dd>A start-up check<small>If the stepper driver does not answer, the firmware refuses to enable it and prints an error, instead of failing quietly.</small></dd></div>
+        <div><dt class="label">Says what is wrong</dt><dd>A start-up check<small>If the stepper driver does not answer, the firmware refuses to enable it, instead of failing quietly.</small></dd></div>
       </dl>
     </div>
   </section>
@@ -166,11 +180,18 @@ import { actua, uses } from '../../data/actua'
   .callouts .cl text { fill: var(--ink); font: 500 24px var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
   .callouts .cl text.sub { fill: var(--muted); font-size: 20px; text-transform: none; letter-spacing: 0; }
   @media (min-width: 900px) {
-    .callouts { display: block; position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1772 / 1011; pointer-events: none; }
-    .chain-key { display: none; }
+    .callouts { display: block; position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1772 / 1110; pointer-events: none; }
   }
   .chain-key { margin-top: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 clamp(24px, 3vw, 40px); }
   .chain-key > div { grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .chain-key { display: none; } }
+  .board-specs { margin-top: clamp(28px, 4vw, 48px); overflow-x: auto; }
+  .board-specs table { width: 100%; border-collapse: collapse; }
+  .board-specs th, .board-specs td { border-bottom: 1px solid var(--line); padding: 11px 10px; text-align: left; vertical-align: top; }
+  .board-specs thead th { font: 500 0.78rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line-strong); }
+  .board-specs tbody th { font: 500 0.78rem/1.6 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; width: 22%; }
+  .board-specs td { width: 39%; }
+  .board-specs p { margin: 12px 0 0; max-width: 46rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
   .board-shot img { display: block; width: 100%; height: auto; }
   .explode { max-width: 440px; }
   .jobs-shot { max-width: none; }

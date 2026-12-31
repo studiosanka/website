@@ -10,7 +10,7 @@ export const actua = {
   headline: 'One hub for every actuator.',
   summary:
     'Actua is an open-source actuator controller: a closed-loop stepper driver, adjustable servo power and a CAN bus on one hand-solderable board. Put one on each mechanism and daisy-chain them.',
-  why: 'A competition robot can have a dozen of them. Actua puts all of that on one board.',
+  why: 'Steppers, servos, brushless motors: each brings another controller and another perfboard. Actua runs a stepper and three servos or ESCs from one board, with signal and power daisy-chained to the next. Something broke? Fix it with an ordinary soldering iron.',
   // Where the board comes from, so nobody thinks this is a new unproven design.
   lineage:
     'The board is the Universal Joint PCB from SixEyes, where four of them drive the arm. Actua is that same board, documented and offered on its own.',
@@ -34,11 +34,11 @@ export const uses = [
     tag: '',
   },
   {
-    k: 'Three adjustable servo outputs',
+    k: 'Three servo or ESC outputs',
     href: '/actua/power#servo',
-    v: 'A servo supply you set to suit your servos: 6–8 V with the control parts fitted.',
+    v: 'Servos run from an on-board supply you set, 6–8 V. An ESC takes only signal and ground, with its own red and black supply.',
     note: 'The voltage is set by two resistors on the buck converter, so you choose it when you build the board. v1.3 is built for 6.42 V. The same rail feeds the 5 V regulator for the CAN chip and microcontroller, so below about 5.5 V that regulator runs out of headroom, and above about 9 V it runs too hot without a heatsink. Set the voltage to your servo\'s rating before you plug a servo in: an MG996R is rated 4.8–7.2 V.',
-    tag: 'Range set by the 5 V regulator',
+    tag: 'ESC output not tested yet',
   },
   {
     k: 'Daisy-chain on CAN',
@@ -63,14 +63,18 @@ export const uses = [
   },
 ]
 
-// The XL4016 on its own, versus how this board is built. Datasheet figures come from the XL4016 datasheet (revisions differ: see notes).
-export const buck = [
-  { k: 'Input voltage', ds: '8–40 V', board: '12–24 V (tested at both)', note: 'Some datasheet revisions say 8–36 V. Above about 26 V the input protection diode starts to conduct, so do not exceed that.' },
-  { k: 'Output voltage', ds: '1.25–36 V, adjustable', board: 'Buck only (microcontroller and CAN chip left out): about 3.3–9 V from 12 V in, up to about 12 V from 24 V in. With them fitted: 6–8 V. Set by resistors R1 and R2', note: 'v1.3 is built for 6.42 V. The output must sit a few volts below the input. The 16 V output capacitor is fine across this range. The 5 V regulator always stays on the board. With nothing on the 5 V rail it only idles, so it does not limit the output. With the microcontroller or CAN chip fitted it sets the limits: below about 5.5 V it has no headroom, and above about 9 V it overheats without a heatsink (estimate for about 0.3 A on the 5 V rail: measure yours). A recommended range, not a measured limit.' },
-  { k: 'Output current', ds: '8 A or 12 A, depending on the revision', board: '5–6 A continuous', note: 'The design reference treats 5–6 A as the usable limit and suggests a small heatsink for sustained load. The inductor is rated 9 A RMS. Estimate, not measured.' },
-  { k: 'Switching frequency', ds: '180 kHz', board: '180 kHz', note: 'Fixed. No enable pin: it runs whenever power is on.' },
-  { k: 'Heatsink tab', ds: '', board: 'Live switching node', note: 'The metal tab of the XL4016 is not ground. Insulate any heatsink and never ground it.' },
+// The whole board as built (v1.3), with the logic modules and without them. Currents are design estimates, not measurements.
+export const boardSpecs = [
+  { k: 'Power in', full: '12–24 V DC', bare: '12–24 V DC' },
+  { k: 'Adjustable output', full: '6.42 V as built, 6–8 V by resistor', bare: '6.42 V as built. About 3.3–9 V from 12 V in, up to 12 V from 24 V in' },
+  { k: 'Output current', full: '5–6 A continuous, shared by servos and the logic', bare: '5–6 A continuous' },
+  { k: 'Output on', full: '3 servo headers', bare: 'The same header pins' },
+  { k: 'Stepper', full: '1 × NEMA17: TMC2209 and AS5600 encoder', bare: 'None' },
+  { k: 'Signals', full: '3 × PWM for servos or ESCs', bare: 'None' },
+  { k: 'Links', full: 'CAN, USB-C, Bluetooth LE, Wi-Fi', bare: 'None' },
+  { k: 'Size', full: '52 × 60 mm', bare: '52 × 60 mm' },
 ]
+export const boardNote = 'Buck only means the ESP32-C6, CAN chip, driver and encoder are left off. Currents and the output range are design estimates, not measured limits. An ESC is never powered from the board. Wi-Fi is built into the ESP32-C6 but the firmware does not use it yet.'
 
 // What limits a long chain. Numbers here are datasheet limits or design estimates: nothing has been tried beyond the SixEyes four-board arm.
 export const chainLimits = [
@@ -95,7 +99,7 @@ export const specs = [
   { k: 'Power input', v: '12–24 V DC', note: 'one input; every other rail is made on the board. Stay below about 26 V. Fit an inline fuse: there is no reverse-polarity protection' },
   { k: 'Input protection', v: 'TVS diode, power in and out terminals', note: 'the TVS limits surges but is not reverse-polarity protection' },
   { k: 'Stepper', v: 'NEMA 17 class', note: 'BIGTREETECH TMC2209 V1.2 or MKS TMC2209 V2.0 driver module' },
-  { k: 'Servos', v: '3 outputs, adjustable supply', note: 'MG996R in SixEyes, fitted on the Elbow board only there; whether a standalone board ships with them fitted is TBC' },
+  { k: 'Servos', v: '3 outputs for servos or ESCs', note: 'ESCs need their own supply. MG996R in SixEyes, fitted on the Elbow board only there; whether a standalone board ships with them fitted is TBC' },
   { k: 'Microcontroller', v: 'ESP32-C6 Super Mini', note: 'plugged into sockets, so it can be replaced or reflashed; its USB-C is used for flashing' },
   { k: 'Encoder', v: 'AS5600 magnetic, 12-bit', note: 'module on the back of the board, behind the motor shaft magnet. Tested and working on a motor' },
   { k: 'Bus', v: 'CAN via MCP2562', note: '1 Mbps; 120 Ω termination fitted on the two end boards only' },
@@ -127,7 +131,7 @@ export const status = [
 // The build page. Steps follow the SixEyes "Build the PCB" guide (the same board, v1.3). That guide is still marked draft in the SixEyes repo.
 export const build = {
   guide: '/actua/build/solder',
-  flash: '/sixeyes/build/flash',
+  flash: 'https://github.com/studiosanka/actua/blob/main/docs/03-flash-the-firmware.md',
   bom: 'https://github.com/studiosanka/sixeyes/blob/main/hardware/pcb/bom/v1.3_BOM_LCSC.csv',
   schematic: 'https://github.com/studiosanka/sixeyes/blob/main/hardware/pcb/drawings/SXE-PCB-v1.3-SCH.pdf',
   tools: [
@@ -172,22 +176,39 @@ export const servoVoltage = [
   { out: '12 V', r2: '12.9 kΩ', result: '11.98 V', use: 'Buck only, 24 V input. Not possible from 12 V in' },
 ]
 
-// Control page. From the PCB design reference and the SixEyes flash guide. SixEyes docs still describe some of this as written but not run on hardware: Actua bench results are not written up there yet.
+// Control page. From studiosanka/actua: firmware/actua_core (HANDOFF.md and src/app/main.cpp), firmware 0.3.0.
+// CAN, Bluetooth and closed loop were bench tested with separate test firmware that is not in that repo.
 export const control = {
-  source: 'https://github.com/studiosanka/sixeyes/tree/main/firmware/joint_node',
-  reference: 'https://github.com/studiosanka/sixeyes/blob/main/docs/reference/v1.3_PCB_Design_Reference.md',
+  version: '0.3.0',
+  source: 'https://github.com/studiosanka/actua/tree/main/firmware/actua_core',
+  main: 'https://github.com/studiosanka/actua/blob/main/firmware/actua_core/src/app/main.cpp',
+  flash: 'https://github.com/studiosanka/actua/blob/main/docs/03-flash-the-firmware.md',
+  reference: 'https://github.com/studiosanka/actua/blob/main/docs/reference/v1.3_PCB_Design_Reference.md',
   boot: [
-    'The motor is held off at power-up.',
-    'The firmware checks that the stepper driver answers over its serial link. If it does not, it refuses to enable the driver and prints an error.',
-    'On a good start the console shows that the driver is on UART and ok.',
+    'The driver is disabled and the servo and ESC pins send no pulses.',
+    'The motor only enables if the TMC2209 answers over its serial link and no fault is latched.',
   ],
-  roles: 'The same firmware runs on every board. Each board is built for its role (for example base, shoulder or elbow in SixEyes), and the role sets its node ID.',
-  loop: 'Every board reads its AS5600 encoder (12-bit, about 0.09° per count on the motor shaft). The firmware compares where the motor really is with where it was told to go, which is how it catches a stalled or skipped motor.',
-  can: 'CAN at 1 Mbps through an MCP2562 transceiver. Boards are chained with in and out terminals, and the two end boards carry the 120 Ω termination resistor. One board can act as the bus master and host bridge over USB.',
-  usb: 'The Super Mini\'s USB-C port shows up on the computer as a serial port. A Raspberry Pi, a Jetson or a laptop can plug in, send commands and read the state back, with no extra hardware. Plug the computer into one board and that board bridges to the rest of the chain over CAN, so one cable reaches every mechanism.',
-  ble: 'Each board has its own Bluetooth LE radio (ESP32-C6), so you can reach one board on its own, for example from a phone while you tune a single mechanism.',
-  servos: 'Servo outputs are PWM only, with no position feedback. Each has a 1 kΩ series resistor on its signal line.',
-  stop: 'The BOOT button on a board is a software stop. A real emergency stop must be a switch or plug in the power lead.',
+  roles: 'One firmware image for every board. The node ID is stored on the board and set from the control page, never compiled in.',
+  loop: 'Every board carries an AS5600 encoder (12-bit, about 0.09° per count on the motor shaft), tested on the bench. The published firmware drives the stepper open loop and does not read the encoder yet.',
+  can: 'CAN at 1 Mbps through an MCP2562 transceiver. Boards are chained with in and out terminals, and the two end boards carry the 120 Ω termination resistor. Bench tested; the published firmware does not use CAN yet.',
+  usb: 'The Super Mini\'s USB-C port shows up on the computer as a serial port. The published firmware takes commands over it, and comes with a browser page (Chrome or Edge) to control a board, graph it and flash it.',
+  ble: 'Each board has Bluetooth LE and Wi-Fi radios built into the ESP32-C6. Bluetooth control has been tested on the bench. The published firmware uses neither yet: it talks over USB only.',
+  servos: 'Three outputs, each a servo or an ESC. PWM only, with no position feedback, and a 1 kΩ series resistor on each signal line. An ESC takes signal and ground from the header and its power from its own red and black supply. The ESC modes are not tested on hardware yet.',
+  stop: 'The BOOT button on a board is a software stop, not yet tested in the published firmware. A real emergency stop must be a switch or plug in the power lead.',
+  // The defaults people are most likely to change, copied from main.cpp. Update when the firmware changes.
+  defaults: `static uint16_t g_motor_ma = 500;       // low, for first power-up
+static uint8_t g_hold_pct = 30;
+static uint16_t g_microsteps = 16;
+static uint8_t g_stealth = 0;
+
+static float g_gear = 1.0f;             // motor turns per output turn
+static uint8_t g_invert = 0;
+static float g_vmax_dps = 90.0f, g_accel_dps2 = 360.0f;
+
+static uint16_t g_timeout_ms = 3000;    // stop if the host goes quiet
+
+static uint16_t g_out_freq = 50, g_servo_min = 500, g_servo_max = 2500,
+                g_esc_min = 1000, g_esc_max = 2000, g_esc_arm = 2000;`,
 }
 
 // Build stages for /actua/build. Each has a hand-adapted guide in src/content/actua/. Flashing uses the SixEyes guide.
@@ -197,5 +218,5 @@ export const stages = [
   { slug: 'solder', n: 2, verb: 'Solder', title: 'Build the board', doc: 'solder', time: 'TBC', difficulty: 2,
     tools: ['Soldering iron', 'Multimeter', 'Safety glasses', 'Flush cutters', 'Tweezers'], parts: ['Actua board', 'ESP32-C6 Super Mini', 'TMC2209 module', 'AS5600 module'] },
 ] as const
-export const buildNext = { label: 'Flash the firmware', href: '/sixeyes/build/flash' }
+export const buildNext = { label: 'Flash the firmware', href: build.flash }
 export const youllNeed = 'a soldering iron and some patience.'
