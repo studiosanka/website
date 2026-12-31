@@ -76,6 +76,11 @@ p { margin: 0 0 1em; }
 
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
 .section { padding: clamp(64px, 11vw, 144px) 0; }
+/* Section bands (Base `bands`): every other section takes a slightly lifted tone that fades in and out, so sections
+   read apart without hard edges. The fade replaces the ruled line on those sections. */
+.bands > .section { --fade: clamp(56px, 8vw, 112px); padding-block: clamp(56px, 7.5vw, 104px); }
+.bands > .section:nth-of-type(odd):not(.dark) { background-image: linear-gradient(to bottom, transparent, var(--band) var(--fade), var(--band) calc(100% - var(--fade)), transparent); --band: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
+.bands > .section:nth-of-type(odd):not(.dark) .q { border-top-color: transparent; }
 .section--tight { padding: clamp(32px, 6vw, 56px) 0; }
 .lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; max-width: 38rem; color: var(--muted); }
 .muted { color: var(--muted); }

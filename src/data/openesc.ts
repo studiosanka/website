@@ -1,5 +1,5 @@
 // Everything the site says about OpenESC (SK-03). Hand-copied from the OpenESC README and docs/ESC_Design_Spec.md
-// (README and spec v0.6, 2026-12-21). It is NOT synced yet: when the repo is public, add a sync script like sync-sixeyes.mjs.
+// (README and docs/TWO_BOARD.md as of 2026-12-31; circuit values from spec v0.6). It is NOT synced yet: add a sync script like sync-sixeyes.mjs.
 // Honest status rule: nothing here has been built or tested, and the copy must say so.
 
 export const openesc = {
@@ -29,24 +29,26 @@ export const specs = [
   { k: 'Microcontroller', v: 'ATmega328P-PU', note: 'DIP-28, 16 MHz crystal, 5 V logic. Programmed over a 6-pin ICSP header.' },
   { k: 'Gate drive', v: '3 × IR2110PBF, 6 or 12 × IRFB4110PBF', note: 'Supplies: L7812 (12 V) and L7805 (5 V) linear regulators.' },
   { k: 'Sensing', v: '1 mΩ shunt, op-amp, three back-EMF dividers', note: 'An LM358P amplifies the shunt signal (gain 11). A hardware comparator trips at about 41 A.' },
-  { k: 'Construction', v: 'Through-hole only', note: 'DIP and TO-220 parts, from LCSC. The board from JLCPCB.' },
+  { k: 'Construction', v: 'Through-hole only', note: 'DIP and TO-220 parts, from LCSC. Two 2-layer boards from JLCPCB.' },
+  { k: 'Size', v: '36.5 × 100 mm per board', note: 'Both boards are made on one 75 × 100 mm plate, then stacked.' },
 ]
 
-// Two axes: how the panel is built (card or stack) and the current rating (30 A or 50 A). Net names are the same in every build.
-export const builds = [
-  { k: 'Card', v: 'Leave the panel whole', note: 'Power and logic halves stay on one board, joined by tracks across the snap line.' },
-  { k: 'Stack', v: 'Snap the panel at the break line', note: 'A logic board over a power board, joined by 2.54 mm headers. Only signals cross them: no high current. Field repair: swap the power board.' },
+// The two stacked boards (docs/TWO_BOARD.md) and the two current ratings.
+export const boards = [
+  { k: 'Logic board', v: 'Microcontroller, gate drivers, supplies', note: 'ATmega328P, three IR2110 drivers, the 12 V and 5 V regulators, back-EMF dividers and the shunt amplifier.' },
+  { k: 'Base board', v: 'Battery, MOSFETs, motor wires', note: 'XT60 input, signal input, all the FETs, the shunt, bus capacitors and the TVS.' },
+  { k: 'Joined by', v: 'One 2 × 8 header and two standoffs', note: 'A long-pin header soldered to both boards, no socket, with two M3 × 8 mm standoffs.' },
 ]
 export const ratings = [
   { k: '30 A', v: 'Six MOSFETs', note: 'One IRFB4110 per switch. The other six footprints stay empty.' },
-  { k: '50 A', v: 'Twelve MOSFETs', note: 'Two in parallel per switch, each with its own gate resistor. This build also needs a different shunt and sensing: that part of the design is open.' },
+  { k: '50 A', v: 'Twelve MOSFETs', note: 'Two in parallel per switch, each with its own gate resistor. This build also needs a different shunt: that part of the design is open.' },
 ]
 
 // Cost. Parts prices were checked against live LCSC data on 2026-12-21 (OpenESC repo: docs/PRICE_VERIFICATION.md). PCB and connectors are estimates.
 export const cost = {
   target: 'About S$30 per board at 5 boards (about US$23–24).',
   rows: [
-    { k: 'LCSC parts, 30 A build', v: 'US$18.05 per board at 5 boards', note: 'US$27.75 for one board, US$14.41 each at 20. Checked on live LCSC prices with their minimum order quantities. Draft BOM, before the extra parts in the schematic (about US$0.5–1).' },
+    { k: 'LCSC parts, 30 A build', v: 'US$18.05 per board at 5 boards', note: 'US$27.75 for one board, US$14.41 each at 20. Checked on live LCSC prices with their minimum order quantities. Draft BOM: it lists two bulk capacitors since removed, and not the extra parts in the schematic (about US$0.5–1).' },
     { k: 'LCSC parts, 50 A build', v: 'US$20.95 per board at 5 boards', note: 'Before the shunt change, heavier connectors and extra bulk capacitors.' },
     { k: 'PCB and connectors', v: 'About US$5–6 per board', note: 'Estimate, not a quote.' },
   ],
@@ -54,11 +56,12 @@ export const cost = {
 }
 
 export const status = [
-  { part: 'Schematic (design B, v0.6)', level: 'done', note: 'One A3 sheet. ERC: 0 violations. Netlist cross-check passes.' },
+  { part: 'Schematic (two-board design)', level: 'done', note: 'One A2 sheet. ERC: 0 violations. Netlist cross-check passes.' },
   { part: 'Parts library', level: 'done', note: 'From the LCSC and JLCPCB data. The LM358P has no LCSC part yet.' },
   { part: 'Datasheet verification', level: 'done', note: 'Done for the critical parts. Some items are still open.' },
   { part: 'Price check', level: 'done', note: 'Parts prices checked against live LCSC data on 2026-12-21.' },
-  { part: 'PCB layout and routing', level: 'wip', note: 'In progress, by hand in KiCad. The board file is not updated from the schematic yet.' },
+  { part: 'PCB placement', level: 'wip', note: 'Both boards placed by hand. Design rule check is not clean yet (about 168 errors).' },
+  { part: 'PCB routing', level: 'todo', note: 'Not started.' },
   { part: 'Thermal simulation', level: 'todo', note: 'Not started.' },
   { part: 'Firmware', level: 'todo', note: 'Not started. There is a plan.' },
   { part: 'Built and tested', level: 'todo', note: 'No. Nothing has been built yet.' },

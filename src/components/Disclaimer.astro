@@ -11,6 +11,7 @@ const common = {
 const stop = { h: 'Supply power carefully.', t: 'The board runs from 12–24 V and has <b>no reverse-polarity protection</b>. Wiring the supply backwards can destroy it, and a fault can start a fire. Fuse the supply, check the polarity twice, and never leave a powered build unattended.' }
 const content = {
   actua: {
+    key: 'No reverse-polarity protection, so fuse the supply. Keep clear of moving parts. Not for safety-critical use.',
     name: 'Actua',
     lead: 'Actua is open-source hardware, shared as is, with no warranty of any kind.',
     items: [
@@ -21,6 +22,7 @@ const content = {
     licence: 'The hardware designs are licensed under CERN-OHL-S-2.0 and the firmware under Apache 2.0, both of which carry their own disclaimers of warranty and liability.',
   },
   sixeyes: {
+    key: 'No reverse-polarity protection, so fuse the supply. The arm can pinch, swing and drop. Not for safety-critical use.',
     name: 'SixEyes',
     lead: 'SixEyes is an open-source robot arm, shared as is, with no warranty of any kind.',
     items: [
@@ -32,6 +34,7 @@ const content = {
     licence: 'The hardware designs are licensed under CERN-OHL-S-2.0, the firmware and software under Apache 2.0 and the documentation under CC-BY-4.0, each of which carries its own disclaimer of warranty and liability.',
   },
   studio: {
+    key: 'Our boards have no reverse-polarity protection, so fuse the supply. Keep clear of moving parts. Not for safety-critical use.',
     name: 'Studio Sanka',
     lead: 'Everything Studio Sanka shares, including SixEyes, Actua and OpenESC, is open-source and shared as is, with no warranty of any kind.',
     items: [
@@ -42,6 +45,7 @@ const content = {
     licence: 'Each project\'s hardware, firmware and documentation carry open licences (for example CERN-OHL-S-2.0, Apache 2.0 and CC-BY-4.0), each of which has its own disclaimer of warranty and liability.',
   },
   schools: {
+    key: 'Supervise students at all times. No reverse-polarity protection, so fuse the supply. Not for safety-critical use.',
     name: 'Studio Sanka',
     lead: 'Everything Studio Sanka shares is open-source and shared as is, with no warranty of any kind. Teachers and coaches use it at their own risk.',
     items: [
@@ -53,6 +57,7 @@ const content = {
     licence: 'Each project\'s hardware, firmware and documentation carry open licences, each of which has its own disclaimer of warranty and liability.',
   },
   openesc: {
+    key: 'Not built or tested. LiPo batteries can burn. No reverse-polarity protection. Keep clear of spinning parts.',
     name: 'OpenESC',
     lead: 'OpenESC is an open-source speed controller design, shared as is, with no warranty of any kind. It has not been built or tested yet.',
     items: [
@@ -67,21 +72,26 @@ const content = {
 ---
 <aside class:list={['disclaimer', { compact }]} aria-labelledby="disc-h">
   <p id="disc-h" class="label">Build at your own risk</p>
-  <p class="lead"><b>{content.lead}</b> You build, wire, power and use it at your own risk. Studio Sanka and its contributors are not responsible for damage, injury or loss that comes from building or using it.</p>
+  <p class="sum">Open source and shared as is, with no warranty. {content.key}</p>
   {!compact && (
-    <ul>
-      {content.items.map((i) => <li><b>{i.h}</b> <Fragment set:html={i.t} /></li>)}
-    </ul>
-    <p class="legal">To the fullest extent the law allows, Studio Sanka and its contributors disclaim all warranties, express or implied, including fitness for a particular purpose, and accept no liability for any direct or indirect loss from building or using these designs, any kit or part we supply, or this documentation. {content.licence} By building one you accept this.</p>
+    <details>
+      <summary class="label">Full safety notes and terms</summary>
+      <p><b>{content.lead}</b> You build, wire, power and use it at your own risk. Studio Sanka and its contributors are not responsible for damage, injury or loss that comes from building or using it.</p>
+      <ul>
+        {content.items.map((i) => <li><b>{i.h}</b> <Fragment set:html={i.t} /></li>)}
+      </ul>
+      <p>To the fullest extent the law allows, Studio Sanka and its contributors disclaim all warranties, express or implied, including fitness for a particular purpose, and accept no liability for any direct or indirect loss from building or using these designs, any kit or part we supply, or this documentation. {content.licence} By building one you accept this.</p>
+    </details>
   )}
 </aside>
 
 <style>
-  .disclaimer { margin: clamp(24px, 4vw, 40px) 0; padding: 18px 0 20px; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--line-strong); max-width: 52rem; }
-  .disclaimer .label { margin: 0 0 8px; color: var(--ink); font-weight: 700; }
-  .disclaimer .lead { margin: 0; font-size: 1.1rem; line-height: 1.5; }
-  .disclaimer ul { margin: 14px 0 0; padding-left: 1.2em; display: grid; gap: 8px; line-height: 1.5; }
-  .disclaimer .legal { margin: 14px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
-  .disclaimer.compact { padding: 12px 0 14px; }
-  .disclaimer.compact .lead { font-size: 1rem; }
+  .disclaimer { margin: clamp(24px, 4vw, 40px) 0; padding: 12px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+  .disclaimer p { margin: 0; max-width: 52rem; }
+  .disclaimer .label { color: var(--ink); }
+  .disclaimer .sum { margin-top: 4px; }
+  .disclaimer details { margin-top: 8px; }
+  .disclaimer summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: 3px; }
+  .disclaimer details p, .disclaimer ul { margin: 10px 0 0; }
+  .disclaimer ul { padding-left: 1.2em; display: grid; gap: 6px; max-width: 52rem; }
 </style>

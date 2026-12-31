@@ -33,9 +33,9 @@ export const links = {
 // Top-level nav: the products, then the studio pages. Each product's own sections (Build, Drive, ...) live in its
 // sub-nav, see src/data/products.ts. Home is the logo.
 export const nav = [
-  { label: 'SixEyes', href: '/sixeyes' },
   { label: 'Actua', href: '/actua' },
   { label: 'OpenESC', href: '/openesc' },
+  { label: 'SixEyes', href: '/sixeyes' },
   { label: 'For schools', href: '/schools' },
   { label: 'Community', href: '/community' },
   { label: 'About', href: '/about' },
@@ -83,7 +83,7 @@ export const team = [
 export const notCompany = {
   stamp: 'Not a company',
   headline: "We're not a company. Nobody makes a cent from this.",
-  body: "Studio Sanka is a group of people making free designs. We don't sell anything, we don't take payment, and none of us receive any profit from SixEyes. Whatever you save by building it yourself stays with you.",
+  body: "Studio Sanka is a group of people making free designs. We don't sell anything, we don't take payment, and none of us receive any profit from any of it. Whatever you save by building it yourself stays with you.",
   credit: 'The designs are free to use. If you sell something made from them, you must credit Studio Sanka for the design.',
   short: 'Not a company. No profit. Free, forever.',
 }

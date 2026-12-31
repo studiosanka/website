@@ -6,18 +6,22 @@ import ProductHero from '../../components/ProductHero.astro'
 import ProductIndex from '../../components/ProductIndex.astro'
 import StatusBoard from '../../components/StatusBoard.astro'
 import Disclaimer from '../../components/Disclaimer.astro'
-import { openesc, intent, specs, builds, ratings, cost, status, limits } from '../../data/openesc'
+import { openesc, intent, specs, boards, ratings, cost, status, limits } from '../../data/openesc'
 ---
 <Base product="openesc" title="OpenESC" description={openesc.summary}>
   <ProductHero
     title={openesc.headline}
+    image="/brand/web/openesc-banner.webp"
+    imageAlt="3D render of the two OpenESC boards stacked, a logic board over a base board, joined by a long-pin header and two standoffs"
+    dim={0.8}
+    focus="50% 50%"
     ctas={[{ label: 'How it works', href: '#why' }, { label: 'GitHub', href: openesc.repo, solid: false }]}
     stats={[
       { label: 'Input', value: '3S–6S' },
       { label: 'Current target', value: '30–50', suffix: ' A' },
       { label: 'Every part', value: 'Through-hole' },
     ]}
-    note="Design B: schematic done, layout in progress. Nothing is built or tested yet."
+    note="Schematic done, boards placed but not routed. Nothing is built or tested yet."
   />
 
   <section class="section statement" id="why">
@@ -42,38 +46,18 @@ import { openesc, intent, specs, builds, ratings, cost, status, limits } from '.
 
   <section class="section" id="builds">
     <div class="wrap">
-      <span class="q"><i>02</i>Four builds</span>
-      <figure class="stage">
-          <svg viewBox="0 0 640 250" role="img" aria-label="Left: the card build, one flat board with a snap line between the power and logic halves. Right: the stack build, a logic board above a power board, joined by four header pins. Not to scale.">
-            <g class="draw">
-              <!-- Card: top view -->
-              <rect x="20" y="70" width="250" height="120" />
-              <line class="snap" x1="140" y1="70" x2="140" y2="190" /><line class="snap" x1="150" y1="70" x2="150" y2="190" />
-              <text x="80" y="134" class="t" text-anchor="middle">POWER</text>
-              <text x="210" y="134" class="t" text-anchor="middle">LOGIC</text>
-              <text x="145" y="208" class="t dim" text-anchor="middle">SNAP LINE</text>
-              <text x="145" y="236" class="t cap" text-anchor="middle">CARD</text>
-
-              <!-- Stack: side view -->
-              <rect x="376" y="96" width="110" height="9" />
-              <rect x="368" y="170" width="134" height="9" />
-              <line x1="392" y1="105" x2="392" y2="170" /><line x1="404" y1="105" x2="404" y2="170" />
-              <line x1="458" y1="105" x2="458" y2="170" /><line x1="470" y1="105" x2="470" y2="170" />
-              <text x="431" y="86" class="t" text-anchor="middle">LOGIC</text>
-              <text x="435" y="200" class="t" text-anchor="middle">POWER</text>
-              <text x="514" y="141" class="t dim">HEADERS</text>
-              <text x="435" y="236" class="t cap" text-anchor="middle">STACK</text>
-            </g>
-          </svg>
-          <figcaption class="label">Same panel, two builds · schematic, not to scale · side view for the stack</figcaption>
-        </figure>
+      <span class="q"><i>02</i>Two boards</span>
+      <figure class="board-render">
+        <img src="/brand/web/openesc-two-board.webp" alt="3D render of the two OpenESC boards pulled apart: the logic board with the microcontroller and gate drivers above, the base board with the MOSFETs and header pins below" loading="lazy" width="1400" height="1340" />
+        <figcaption class="label">3D render · boards pulled apart. Work in progress, part models from the EasyEDA library</figcaption>
+      </figure>
       <div class="two below">
         <div>
-          <h2>One design.<br />Four builds.</h2>
-          <p class="lede">One PCB panel and one KiCad project. Leave the panel whole for a card, or snap it at the break line for a stack. Then fit six MOSFETs for 30 A or twelve for 50 A.</p>
+          <h2>Stacked.<br />30 A or 50 A.</h2>
+          <p class="lede">A logic board sits over a base board that carries the high current. Fit six MOSFETs for 30 A or twelve for 50 A. Both current figures are targets.</p>
         </div>
         <dl class="specs flush">
-          {builds.map((b) => <div><dt class="label">{b.k}</dt><dd>{b.v}<small>{b.note}</small></dd></div>)}
+          {boards.map((b) => <div><dt class="label">{b.k}</dt><dd>{b.v}<small>{b.note}</small></dd></div>)}
           {ratings.map((b) => <div><dt class="label">{b.k}</dt><dd>{b.v}<small>{b.note}</small></dd></div>)}
         </dl>
       </div>
@@ -86,7 +70,7 @@ import { openesc, intent, specs, builds, ratings, cost, status, limits } from '.
       <div class="two">
         <div>
           <h2>Design targets.</h2>
-          <p class="lede">From spec v0.6. These are what the design aims for. None of it has been measured.</p>
+          <p class="lede">These are what the design aims for. None of it has been measured.</p>
         </div>
         <dl class="specs flush">
           {specs.map((s) => <div><dt class="label">{s.k}</dt><dd>{s.v}{s.note && <small>{s.note}</small>}</dd></div>)}
@@ -132,7 +116,7 @@ import { openesc, intent, specs, builds, ratings, cost, status, limits } from '.
       <div class="two">
         <div>
           <h2>Where it stands.</h2>
-          <p class="lede">The schematic is done and checked. Layout, firmware and a first build are still ahead.</p>
+          <p class="lede">The schematic is done and checked. Routing, firmware and a first build are still ahead.</p>
         </div>
         <StatusBoard rows={status} source={null} />
       </div>
@@ -158,14 +142,9 @@ import { openesc, intent, specs, builds, ratings, cost, status, limits } from '.
 <style>
   .statement .lede { margin-top: -8px; }
   .flush { margin-top: 0; }
-  .draw { fill: none; stroke: var(--ink); stroke-width: 1.4; }
-  .draw rect { fill: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
-  .draw .snap { stroke-dasharray: 4 4; stroke-width: 1.2; }
-  .draw .dimline { stroke-width: 1; opacity: 0.55; }
-  .draw .t { font: 500 11px var(--font-mono); letter-spacing: 0.06em; fill: var(--ink); stroke: none; }
-  .draw .t.dim { fill: var(--muted); }
-  .draw .t.cap { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; }
-  #builds .stage svg { max-width: 880px; margin: 0 auto; }
+  .board-render { margin: 16px auto 0; max-width: 640px; }
+  .board-render img { display: block; width: 100%; height: auto; }
+  .board-render figcaption { margin-top: 8px; color: var(--muted); }
   .below { margin-top: clamp(32px, 5vw, 56px); }
   .costnote { max-width: 46rem; margin-top: 24px; }
 </style>

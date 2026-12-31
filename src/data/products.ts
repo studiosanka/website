@@ -15,21 +15,6 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    slug: 'sixeyes',
-    partNo: 'SK-01',
-    name: 'SixEyes',
-    line: 'An open-source robot arm you can build from hardware-store parts.',
-    status: 'Work in progress',
-    href: '/sixeyes',
-    tabs: [
-      { label: 'Overview', href: '/sixeyes' },
-      { label: 'Specs', href: '/sixeyes/specs' },
-      { label: 'Build', href: '/sixeyes/build' },
-      { label: 'Drive', href: '/sixeyes/drive' },
-      { label: 'Downloads', href: '/sixeyes/downloads' },
-    ],
-  },
-  {
     slug: 'actua',
     partNo: 'SK-02',
     name: 'Actua',
@@ -52,5 +37,20 @@ export const products: Product[] = [
     status: 'In development',
     href: '/openesc',
     tabs: [{ label: 'Overview', href: '/openesc' }],
+  },
+  {
+    slug: 'sixeyes',
+    partNo: 'SK-01',
+    name: 'SixEyes',
+    line: 'An open-source robot arm you can build from hardware-store parts.',
+    status: 'Work in progress',
+    href: '/sixeyes',
+    tabs: [
+      { label: 'Overview', href: '/sixeyes' },
+      { label: 'Specs', href: '/sixeyes/specs' },
+      { label: 'Build', href: '/sixeyes/build' },
+      { label: 'Drive', href: '/sixeyes/drive' },
+      { label: 'Downloads', href: '/sixeyes/downloads' },
+    ],
   },
 ]

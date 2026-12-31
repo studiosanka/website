@@ -1,11 +1,127 @@
 ---
-// Home. At launch this is the SixEyes page, because SixEyes ships first. When OpenESC is ready, replace the
-// component below with a studio home (statement + <ProductIndex /> listing every product); /sixeyes keeps working.
+// Home: the studio. Leads with Actua, which ships first; OpenESC and SixEyes follow (order from src/data/products.ts).
 import Base from '../layouts/Base.astro'
-import SixEyesHome from '../components/SixEyesHome.astro'
+import ProductHero from '../components/ProductHero.astro'
+import Brand from '../components/Brand.astro'
+import PrincipleArt from '../components/PrincipleArt.astro'
+import NotACompany from '../components/NotACompany.astro'
 import Disclaimer from '../components/Disclaimer.astro'
+import { principles, links } from '../data/site'
+import { products } from '../data/products'
+
+// The picture for each product, and for the lead product the honest small print.
+const art: Record<string, { img: string; alt: string }> = {
+  actua: { img: '/brand/web/actua-board-chain.webp', alt: '3D render of three Actua boards daisy-chained, driving two steppers, two servos and a thruster' },
+  openesc: { img: '/brand/web/openesc-two-board.webp', alt: '3D render of the two OpenESC boards pulled apart' },
+  sixeyes: { img: '/bench.jpg', alt: 'SixEyes parts on a workbench' },
+}
+const [lead, ...rest] = products
 ---
 <Base>
-  <SixEyesHome />
-  <div class="wrap"><Disclaimer product="sixeyes" /></div>
+  <ProductHero
+    title="Your robot has a lot of motors. Keep the wiring under control."
+    image="/brand/web/actua-banner.webp"
+    imageAlt="3D render of two Actua boards in frosted cases, side by side"
+    dim={0.8}
+    focus="50% 50%"
+    ctas={[{ label: 'Meet Actua', href: '/actua' }, { label: 'GitHub', href: links.github, solid: false }]}
+    note="Actua: one board for a stepper and three servos or ESCs. Hardware built and tested."
+  />
+
+  <section class="section statement">
+    <div class="wrap">
+      <span class="q"><i>00</i>Studio Sanka</span>
+      <p class="big">Open-source hardware you can build yourself, and fix yourself.</p>
+      <p class="lede">We are an open-source hardware collective from Singapore. We design robot parts from ordinary components and give the designs away.</p>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="wrap">
+      <span class="q"><i>01</i>Products</span>
+      <a class="lead-product" href={lead.href}>
+        <div class="head">
+          <span class="pn label">{lead.partNo}</span>
+          <h2>{lead.name}</h2>
+          <span class="st label">{lead.status}</span>
+        </div>
+        <img src={art[lead.slug].img} alt={art[lead.slug].alt} loading="lazy" />
+        <p class="lede">{lead.line}</p>
+        <p class="fine">Hardware tested on the bench. The published firmware talks over USB only; CAN and wireless are not in it yet.</p>
+        <span class="btn">See {lead.name}</span>
+      </a>
+      <ul class="others">
+        {rest.map((p) => (
+          <li>
+            <a href={p.href}>
+              <img src={art[p.slug].img} alt={art[p.slug].alt} loading="lazy" />
+              <div class="head">
+                <span class="pn label">{p.partNo}</span>
+                <h3>{p.name}</h3>
+                <span class="st label">{p.status}</span>
+              </div>
+              <p>{p.line}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="q"><i>02</i>How we design</span>
+      <h2 class="principles-h">What makes it a <Brand name="sanka" height="0.95em" label="Sanka" /> design</h2>
+      <ul class="principles">
+        {principles.map((p) => (
+          <li><PrincipleArt name={p.doodle} /><h3>{p.title}</h3><p>{p.body}</p></li>
+        ))}
+      </ul>
+      <NotACompany />
+    </div>
+  </section>
+
+  <div class="wrap"><Disclaimer product="studio" /></div>
+
+  <section class="section close">
+    <div class="wrap">
+      <h2>Build it<br />with us.</h2>
+      <div class="btnrow">
+        <a class="btn btn--accent" href="/community">Join the community</a>
+        <a class="btn" href="/about">About the studio</a>
+      </div>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .statement .lede { margin-top: -8px; }
+
+  .lead-product { display: block; margin-top: 16px; padding-bottom: 32px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); text-decoration: none; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; padding-top: 20px; }
+  .head h2, .head h3 { margin: 0; }
+  .head h2 { font-size: clamp(2.6rem, 7vw, 5rem); }
+  .head .pn { color: var(--muted); }
+  .head .st { margin-left: auto; border: 1px solid var(--line-strong); padding: 3px 8px; border-radius: 2px; }
+  .lead-product img { display: block; width: 100%; max-width: 900px; height: auto; margin: 8px auto 0; }
+  .lead-product .lede { max-width: 40rem; }
+  .fine { max-width: 40rem; color: var(--muted); font-size: 0.9rem; }
+  .lead-product:hover .btn { background: var(--ink); color: var(--paper); }
+
+  .others { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 clamp(24px, 4vw, 56px); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .others a { display: block; padding: 24px 0; border-bottom: 1px solid var(--line-strong); text-decoration: none; height: 100%; }
+  .others img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+  .others h3 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+  .others p { margin: 8px 0 0; color: var(--muted); }
+  .others a:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); }
+
+  /* The three principles define the studio, so they get the room and the type size. */
+  /* A quiet lead-in, deliberately smaller than the block titles below. */
+  .principles-h { text-align: center; font: 300 clamp(1.3rem, 2vw, 1.7rem)/1.4 var(--font-display); letter-spacing: 0; color: var(--muted); margin: 0 0 clamp(32px, 4vw, 48px); }
+  .principles-h :global(.brand-mark) { vertical-align: baseline; margin: 0 0.1em; color: var(--ink); }
+  .principles { list-style: none; margin: 0 0 clamp(48px, 7vw, 88px); padding: 0; display: grid; gap: 0 clamp(24px, 3vw, 48px); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .principles li { display: flex; flex-direction: column; align-items: center; text-align: center; border-top: 2px solid var(--ink); padding: 32px 8px; }
+  .principles :global(.principle-art) { height: clamp(150px, 16vw, 210px); margin: 0 0 28px; object-position: center; }
+  .principles h3 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
+  .principles p { margin: 0; max-width: 22rem; font-size: clamp(1.15rem, 1.5vw, 1.3rem); line-height: 1.55; text-wrap: balance; }
+</style>
