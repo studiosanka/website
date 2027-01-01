@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro'
 import NotACompany from '../components/NotACompany.astro'
 import Brand from '../components/Brand.astro'
-import PrincipleArt from '../components/PrincipleArt.astro'
+import Principles from '../components/Principles.astro'
 import Notices from '../components/Notices.astro'
 import Disclaimer from '../components/Disclaimer.astro'
-import { site, principles } from '../data/site'
+import { site } from '../data/site'
 ---
 <Base title="About" description="Who Studio Sanka is, what we believe, and who built what.">
   <section class="hero">
@@ -27,11 +27,7 @@ import { site, principles } from '../data/site'
     <div class="wrap">
       <span class="q"><i>01</i>What we believe</span>
       <h2>Three rules.</h2>
-      <div class="grid grid--3">
-        {principles.map((p) => (
-          <article class="card"><p class="partno">Principle {p.n}</p><PrincipleArt name={p.doodle} /><h3>{p.title}</h3><p>{p.body}</p></article>
-        ))}
-      </div>
+      <Principles />
     </div>
   </section>
 

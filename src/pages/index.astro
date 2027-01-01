@@ -3,10 +3,10 @@
 import Base from '../layouts/Base.astro'
 import ProductHero from '../components/ProductHero.astro'
 import Brand from '../components/Brand.astro'
-import PrincipleArt from '../components/PrincipleArt.astro'
+import Principles from '../components/Principles.astro'
 import NotACompany from '../components/NotACompany.astro'
 import Disclaimer from '../components/Disclaimer.astro'
-import { principles, links } from '../data/site'
+import { links } from '../data/site'
 import { products } from '../data/products'
 
 // The picture for each product, and for the lead product the honest small print.
@@ -72,11 +72,7 @@ const [lead, ...rest] = products
     <div class="wrap">
       <span class="q"><i>02</i>How we design</span>
       <h2 class="principles-h">What makes it a <Brand name="sanka" height="0.95em" label="Sanka" /> design</h2>
-      <ul class="principles">
-        {principles.map((p) => (
-          <li><PrincipleArt name={p.doodle} /><h3>{p.title}</h3><p>{p.body}</p></li>
-        ))}
-      </ul>
+      <Principles />
       <NotACompany />
     </div>
   </section>
@@ -119,9 +115,4 @@ const [lead, ...rest] = products
   /* A quiet lead-in, deliberately smaller than the block titles below. */
   .principles-h { text-align: center; font: 300 clamp(1.3rem, 2vw, 1.7rem)/1.4 var(--font-display); letter-spacing: 0; color: var(--muted); margin: 0 0 clamp(32px, 4vw, 48px); }
   .principles-h :global(.brand-mark) { vertical-align: baseline; margin: 0 0.1em; color: var(--ink); }
-  .principles { list-style: none; margin: 0 0 clamp(48px, 7vw, 88px); padding: 0; display: grid; gap: 0 clamp(24px, 3vw, 48px); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-  .principles li { display: flex; flex-direction: column; align-items: center; text-align: center; border-top: 2px solid var(--ink); padding: 32px 8px; }
-  .principles :global(.principle-art) { height: clamp(150px, 16vw, 210px); margin: 0 0 28px; object-position: center; }
-  .principles h3 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
-  .principles p { margin: 0; max-width: 22rem; font-size: clamp(1.15rem, 1.5vw, 1.3rem); line-height: 1.55; text-wrap: balance; }
 </style>

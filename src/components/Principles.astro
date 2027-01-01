@@ -1,0 +1,19 @@
+---
+// The three design principles, shared by the home page and About.
+import PrincipleArt from './PrincipleArt.astro'
+import { principles } from '../data/site'
+---
+<ul class="principles">
+  {principles.map((p) => (
+    <li><PrincipleArt name={p.doodle} /><h3>{p.title}</h3><p>{p.body}</p></li>
+  ))}
+</ul>
+
+<style>
+  .principles { list-style: none; margin: 0 0 clamp(48px, 7vw, 88px); padding: 0; display: grid; gap: 0 clamp(24px, 3vw, 48px); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .principles li { display: flex; flex-direction: column; align-items: center; text-align: center; border-top: 2px solid var(--ink); padding: 32px 8px; }
+  .principles :global(.principle-art) { height: clamp(150px, 16vw, 210px); margin: 0 0 28px; object-position: center; }
+  .principles h3 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
+  .principles p { margin: 0; max-width: 22rem; font-size: clamp(1.15rem, 1.5vw, 1.3rem); line-height: 1.55; text-wrap: balance; }
+  .principles:last-child { margin-bottom: 0; }
+</style>
